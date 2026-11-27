@@ -1095,8 +1095,8 @@ async function postJob0(btn){
   if(daily&&jf&&jo){ var a=hmMin(jf), b=hmMin(jo), dur=(b>a?b-a:b+1440-a); if(dur>720) warn.push(t("chk_long").replace("{h}",String(Math.round(dur/6)/10).replace(".",","))); }
   if(pay>0&&MINPAY[unit]&&pay<MINPAY[unit]) warn.push(t("chk_pay").replace("{p}",String(pay).replace(".",",")+" "+L(UNIT[unit])).replace("{m}",String(MINPAY[unit]).replace(".",",")+" "+L(UNIT[unit])));
   if(pay>0&&MAXPAY[unit]&&pay>MAXPAY[unit]) warn.push(t("chk_high").replace("{p}",String(pay).replace(".",",")+" "+L(UNIT[unit])));
-  var dq=await db.from("jobs").select("id").eq("owner",me.id).eq("job_role",el("jr").value).eq("city",el("jc").value).eq("work_date",jd).eq("active",true).limit(1);
-  if(dq.data&&dq.data.length){ msg(el("m3"),t("dup_job")); return; }
+  var dq=await db.from("jobs").select("id,time_from").eq("owner",me.id).eq("job_role",el("jr").value).eq("city",el("jc").value).eq("work_date",jd).eq("job_type",el("jt").value).eq("active",true).limit(3);
+  if(dq.data&&dq.data.some(function(x){ return String(x.time_from||"")===String(jf||""); })){ msg(el("m3"),t("dup_job")); return; }
   if(warn.length&&!(await askConfirm(warn))) return;
   btn.disabled=true;
   var row={owner:me.id,job_role:el("jr").value,city:el("jc").value,job_type:el("jt").value,when_text:whenStr(jd,jf,jo,"sq"),work_date:jd,time_from:jf,time_to:jo,place:el("jl").value.trim(),pay:parseFloat(el("jp").value)||0,unit:el("ju").value,spots:parseInt(el("js").value,10)||1,student:el("jst").checked,urgent:el("jug").checked}, jab=(el("jab")&&el("jab").value.trim())||"";
