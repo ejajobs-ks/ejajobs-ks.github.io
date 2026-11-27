@@ -259,6 +259,11 @@ var ROLECAT={}; Object.keys(CAT).forEach(function(c){ CAT[c].roles.forEach(funct
 var SHORT={logi:{sq:"Transport",en:"Transport"},events:{sq:"Evente",en:"Events"},home:{sq:"Shtëpi",en:"Home"},food:{sq:"Restorant",en:"Food"}};
 var BIG=["pr","pz","pe","gk","fz","gj","mt"], TILES=["food","events","build","home","retail","logi","clean","farm"];
 var UNIT={h:{sq:"€/orë",en:"€/hour"},d:{sq:"€/ditë",en:"€/day"},m:{sq:"€/muaj",en:"€/month"}};
+/* Njësitë e pagës sipas llojit të punës: punë mujore paguhet vetëm në muaj */
+var TYPE_UNITS={d:["d","h"],w:["d","h"],m:["m"]}, UNIT_DEF_PAY={h:7,d:30,m:500}, UNIT_WORD={h:{sq:"në orë",en:"per hour"},d:{sq:"në ditë",en:"per day"},m:{sq:"në muaj",en:"per month"}};
+function unitOpts(type){ return (TYPE_UNITS[type]||["d","h"]).map(function(u){ return '<option value="'+u+'">'+esc(L(UNIT[u]))+'</option>'; }).join(""); }
+function payHint(){ var p=el("jp"), u=el("ju"), x=el("jpx"); if(!p||!u||!x) return; var v=parseFloat(p.value); x.textContent=v>0?String(v).replace(".",",")+" € "+L(UNIT_WORD[u.value]):""; }
+function syncUnits(){ var jt=el("jt"), u=el("ju"), p=el("jp"); if(!jt||!u) return; var cur=u.value, ok=TYPE_UNITS[jt.value]||["d","h"]; u.innerHTML=unitOpts(jt.value); u.value=ok.indexOf(cur)>=0?cur:ok[0]; if(p&&!p.dataset.touched) p.value=UNIT_DEF_PAY[u.value]; payHint(); }
 var TYPE={d:{sq:"Ditore",en:"Daily"},w:{sq:"Javore",en:"Weekly"},m:{sq:"Mujore",en:"Monthly"}};
 var ROLENAME={firm:{sq:"Firmë",en:"Firm"},worker:{sq:"Punëtor",en:"Worker"},private:{sq:"Person privat",en:"Private person"}};
 var STAT={pending:{sq:"Në pritje",en:"Pending"},accepted:{sq:"Pranuar",en:"Accepted"},rejected:{sq:"Refuzuar",en:"Declined"}};
@@ -986,7 +991,7 @@ async function renderAccount(){
     '<label for="jr">'+esc(t("what"))+'</label><select id="jr">'+opts(ROLE,profile.role==="private"?"hclean":"waiter")+'</select>'+
     '<label for="jd" id="jdl">'+esc(t("date"))+'</label><input id="jd" type="date" required min="'+today()+'" value="'+(nowMin()<480?today():dayPlus(1))+'">'+
     '<div class="two" id="jtime"><div><label for="jf">'+esc(t("t_from"))+'</label><select id="jf">'+hours("08:00")+'</select></div><div><label for="jo">'+esc(t("t_to"))+'</label><select id="jo"><option value="">–</option>'+hours("16:00")+'</select></div></div>'+
-    '<div class="two"><div><label for="jp">'+esc(t("pay"))+'</label><input id="jp" type="number" min="0" step="0.5" required value="7"></div><div><label for="ju">'+esc(t("unit"))+'</label><select id="ju">'+opts(UNIT,"h")+'</select></div></div>'+
+    '<div class="two"><div><label for="jp">'+esc(t("pay"))+'</label><input id="jp" type="number" min="0" step="0.5" required value="30"></div><div><label for="ju">'+esc(t("unit"))+'</label><select id="ju">'+unitOpts("d")+'</select></div></div><p class="muted small" id="jpx" style="margin:6px 0 0"></p>'+
     '<div class="two"><div><label for="jc">'+esc(t("city"))+'</label><select id="jc">'+opts(CITY,profile.city||"pr")+'</select></div><div><label for="js">'+esc(t("people"))+'</label><input id="js" type="number" min="1" max="50" required value="1"></div></div>'+
     '<label for="jl">'+esc(t("place"))+'</label><input id="jl" required maxlength="60" placeholder="'+esc(t("place_ph"))+'">'+
     '<p class="muted small" style="margin:6px 0 0">'+esc(t("place_hint"))+'</p>'+
@@ -1016,7 +1021,7 @@ async function renderAccount(){
       }).join("")+'</div>';
   }).join("");
   var nudge=profile.role==="firm"&&!profile.logo_url?'<div class="card nudge">'+avatar(profile.name,null)+'<p style="margin:0">'+esc(t("logo_add"))+'</p><button class="btn alt sm" data-act="editprof">'+esc(t("logo_pick"))+'</button></div>':'';
-  el("acc").innerHTML=phoneBox()+nudge+form+'<h2 style="margin-top:28px">'+esc(t("mine_h"))+'</h2>'+list+accFoot();
+  el("acc").innerHTML=phoneBox()+nudge+form+'<h2 style="margin-top:28px">'+esc(t("mine_h"))+'</h2>'+list+accFoot(); payHint();
   adminBox();
 }
 async function renderMyApps(){
@@ -1105,6 +1110,7 @@ async function postJob0(btn){
   if(dq.data&&dq.data.some(function(x){ return String(x.time_from||"")===String(jf||""); })){ msg(el("m3"),t("dup_job")); return; }
   if(warn.length&&!(await askConfirm(warn))) return;
   btn.disabled=true;
+  if((TYPE_UNITS[el("jt").value]||[]).indexOf(el("ju").value)<0) syncUnits();
   var row={owner:me.id,job_role:el("jr").value,city:el("jc").value,job_type:el("jt").value,when_text:whenStr(jd,jf,jo,"sq"),work_date:jd,time_from:jf,time_to:jo,place:el("jl").value.trim(),pay:parseFloat(el("jp").value)||0,unit:el("ju").value,spots:parseInt(el("js").value,10)||1,student:el("jst").checked,urgent:el("jug").checked}, jab=(el("jab")&&el("jab").value.trim())||"";
   if(jab) row.about=jab;
   var r=await db.from("jobs").insert(row).select("id").single();
@@ -1181,7 +1187,8 @@ document.addEventListener("submit",function(e){
   else if(f.id==="fRep") sendReport(f,b);
   else if(f.id==="fHelp"){ var hv=el("hIn").value.trim(); if(hv){ el("hIn").value=""; helpAnswer(null,hv); } }
 });
-document.addEventListener("change",function(e){ if(e.target.id==="logoIn"&&e.target.files[0]){ uploadLogo(e.target.files[0]); e.target.value=""; return; } if(e.target.id==="pr"&&el("rf")) el("rf").innerHTML=roleFields(e.target.value); if(e.target.id==="jt"&&el("jtime")){ var dd=e.target.value==="d"; el("jtime").hidden=!dd; el("jdl").textContent=t(dd?"date":"date_start"); }
+document.addEventListener("input",function(e){ if(e.target.id==="jp"){ e.target.dataset.touched="1"; payHint(); } });
+document.addEventListener("change",function(e){ if(e.target.id==="logoIn"&&e.target.files[0]){ uploadLogo(e.target.files[0]); e.target.value=""; return; } if(e.target.id==="pr"&&el("rf")) el("rf").innerHTML=roleFields(e.target.value); if(e.target.id==="ju"){ var pj=el("jp"); if(pj&&!pj.dataset.touched) pj.value=UNIT_DEF_PAY[e.target.value]; payHint(); } if(e.target.id==="jt") syncUnits(); if(e.target.id==="jt"&&el("jtime")){ var dd=e.target.value==="d"; el("jtime").hidden=!dd; el("jdl").textContent=t(dd?"date":"date_start"); }
  if(e.target.id==="pr"&&el("pnl")) el("pnl").textContent=L(NAMELBL[e.target.value]); });
 document.addEventListener("click",async function(e){
   if(e.target.id==="jobDlg"||e.target.id==="notifDlg"){ e.target.close(); return; }
