@@ -60,7 +60,8 @@ p{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:14px}
 .job.urgent{border-color:var(--bad);border-left:5px solid var(--bad);background:linear-gradient(90deg,var(--bad-bg),var(--surface) 55%)}
 .jtop{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:start}
 .jmain{min-width:0}.jmain .role{margin:0;font-size:18px;line-height:1.25}
-.jtags{display:flex;gap:6px;margin-bottom:4px}.jtags .tag{margin:0}
+.avw{position:relative;width:56px}.avw .jtags{position:absolute;left:50%;top:-9px;bottom:-9px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin:0;z-index:1;pointer-events:none}.avw .jtags:has(.tag+.tag){justify-content:space-between}.avw .jtags .tag{margin:0;font-size:10px;line-height:1;padding:3px 6px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.jmain .role .rfirm{font-weight:800}.jmain .role .rsep{opacity:.6;font-weight:400}.jmain .role .rname{font-weight:500}
 .jmeta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:14px}.jmeta span{display:inline-flex;align-items:center;gap:4px}.jmeta svg{flex:none}
 .jbot{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .jbtn{display:flex;gap:8px;align-items:center;flex:none}
@@ -843,9 +844,9 @@ function jobCard(j){
   var tags=(isUrg(j)?'<span class="tag red">'+esc(t("urgent"))+'</span>':'')+(fresh?'<span class="tag new">'+esc(t("is_new"))+'</span>':'');
   JOBMAP[j.id]=j;
   return '<article class="card job'+(isUrg(j)?" urgent":"")+'" data-job="'+esc(j.id)+'">'+
-    '<div class="jtop">'+avatar(f.name,f.logo_url)+'<div class="jmain">'+(tags?'<div class="jtags">'+tags+'</div>':'')+
-      '<h3 class="role">'+esc(L(ROLE[j.job_role])||j.job_role)+'</h3>'+
-      '<div class="owner"><strong>'+esc(f.name||"")+'</strong>'+(f.verified?'<span class="tag">✓ '+esc(t("verified"))+'</span>':'')+rate(RT[j.owner])+'</div>'+
+    '<div class="jtop"><div class="avw">'+avatar(f.name,f.logo_url)+(tags?'<div class="jtags">'+tags+'</div>':'')+'</div><div class="jmain">'+
+      '<h3 class="role">'+(f.name?'<span class="rfirm">'+esc(f.name)+'</span> <span class="rsep">–</span> ':'')+'<span class="rname">'+esc(L(ROLE[j.job_role])||j.job_role)+'</span></h3>'+
+      ((f.verified||RT[j.owner])?'<div class="owner">'+(f.verified?'<span class="tag">✓ '+esc(t("verified"))+'</span>':'')+rate(RT[j.owner])+'</div>':'')+
       '<div class="jmeta"><span>'+PIN+esc(fmtPlace(j))+'</span><span>'+(fmtWhen(j)?CAL+esc(fmtWhen(j)):'')+'</span></div></div>'+
       (!own&&canSave()?'<button type="button" class="heart'+(sv?" on":"")+'" data-act="save" data-id="'+j.id+'" aria-pressed="'+sv+'" aria-label="'+esc(t(sv?"unsave_job":"save_job"))+'">'+HEART+'</button>':'')+'</div>'+
     '<div class="jbot"><div class="jpay">'+(payNeg(j)?'<div class="pay" style="font-size:16px">'+esc(t("pay_neg_s"))+'</div>':'<div class="pay">'+esc(Number(j.pay))+' <small>'+esc(L(UNIT[j.unit]))+'</small></div>')+'<div class="jsub">'+esc(L(TYPE[j.job_type]))+' · '+esc(spots(j.spots))+(j.student?' · <b>'+esc(t("stu"))+'</b>':'')+'</div></div><div class="jbtn">'+shareBtn(j,1)+btn+'</div></div></article>'; }
@@ -1075,6 +1076,7 @@ async function adminBox(){
   var r=await db.rpc("admin_reports"), sr=await db.rpc("admin_stats"); if(!el("acc")||r.error) return;
   var old=el("adm"); if(old) old.remove();
   var rows=r.data||[], st=(!sr.error&&sr.data)||null;
+  if(st){ try{ var rj=await fetchJobs(); var arr=(rj&&rj.data)||null; if(arr){ st=Object.assign({},st,{jobs:arr.filter(function(j){ return !jobEnded(j); }).length}); } }catch(_){ } }
   var stats=st?'<h2>'+esc(t("st_h"))+'</h2><div class="card"><div class="stats">'+["users","firms","workers","privates","week","jobs","apps","accepted","reviews"].map(function(k){ return '<div><b>'+esc(st[k]==null?"–":st[k])+'</b><span>'+esc(t("st_"+k))+'</span></div>'; }).join("")+'</div></div>':'';
   var pf=null; try{ var rp=await db.rpc("admin_pay_flags"); if(!rp.error) pf=rp.data||[]; }catch(_){}
   var pays=pf===null?"":'<h2>'+esc(t("adm_pay_h"))+'</h2><p class="muted small">'+esc(t("adm_pay_p"))+'</p>'+(!pf.length?'<p class="muted">'+esc(t("adm_pay_none"))+'</p>':pf.map(function(x){
