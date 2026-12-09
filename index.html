@@ -398,6 +398,7 @@ function errText(e){var m=(e&&e.message)||String(e);
   if(/duplicate key/i.test(m)) return t("e_dup");
   if(/minor_heavy/.test(m)) return t("minor_no");
   if(/minor role/.test(m)) return t("of_minor");
+  if(/bad photo|bad logo/.test(m)) return t("logo_bad");
   if(/^blocked$|"blocked"|: blocked/.test(m)||m==="blocked") return t("blk_msg");
   if(/age_required/.test(m)) return t("age_first");
   if(/Failed to fetch|NetworkError/i.test(m)) return t("e_net");
