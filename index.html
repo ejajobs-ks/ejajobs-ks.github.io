@@ -164,7 +164,7 @@ textarea{width:100%;font:500 17px var(--fb);padding:12px 14px;border-radius:12px
 .fcols div{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
 .fcols b{color:var(--ink);font-size:13px;margin-bottom:6px}
 .fcols button,.fcols a{font:500 15px var(--fb);color:var(--ink);background:none;border:0;padding:5px 0;text-decoration:none;cursor:pointer;text-align:left}
-.fbot{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:16px}
+.fbot{display:flex;flex-direction:column;gap:8px;border:1.5px solid var(--signal);border-radius:18px;padding:18px 18px 16px;margin-top:8px;background:var(--card,rgba(255,255,255,.04))}
 .fbot a{color:var(--ink);font-weight:600}
 .flogo svg{height:26px;width:auto}
 .skwrap{display:flex;flex-direction:column;gap:0}
@@ -519,7 +519,7 @@ function renderAuth(){
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false"); });
   renderNav(); document.documentElement.lang=lang; el("helpLbl").textContent=ht("title"); setTitle(); el("foot").innerHTML='<div class="fcols"><div><b>'+esc(t("ft_w"))+'</b><button type="button" data-act="gojobs">'+esc(t("ft_find"))+'</button><button type="button" data-act="help">'+esc(t("ft_how"))+'</button><button type="button" data-act="helpfaq">'+esc(t("ft_faq"))+'</button></div>'+
     '<div><b>'+esc(t("ft_e"))+'</b><button type="button" data-act="navpost">'+esc(t("ft_post"))+'</button><button type="button" data-act="helpprice">'+esc(t("ft_price"))+'</button><a href="kushtet.html">'+esc(t("terms"))+'</a><a href="privatesia.html">'+esc(t("privacy"))+'</a></div></div>'+
-    '<div class="fbot"><span class="flogo">'+(el("home")?el("home").innerHTML:"")+'</span><a href="mailto:info@ejajobs.com">info@ejajobs.com</a><a href="https://wa.me/'+WA_BIZ+'" target="_blank" rel="noopener">WhatsApp +383 44 197 556</a><span>© 2026 EJA JOBS &amp; SBBB L.L.C. · NUI 812518770 · '+esc(t("foot_pay"))+'</span></div>';
+    '<div class="fbot"><span class="flogo">'+(el("home")?el("home").innerHTML:"")+'</span><a href="mailto:info@ejajobs.com">info@ejajobs.com</a><a href="https://wa.me/'+WA_BIZ+'" target="_blank" rel="noopener">WhatsApp +383 44 197 556</a><span>© 2026 EJA JOBS &amp; SBBB L.L.C. · '+esc(t("foot_pay"))+'</span></div>';
 }
 function syncHash(){
   var want=(view==="account"&&me&&profile)?"#llogaria":"";
