@@ -453,7 +453,7 @@ function t(k){ var v=T[k]; return v?v[lang==="en"?1:0]:k; }
 function L(o){ return o?(o[lang]||o.sq||""):""; }
 var db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 var TERMS_OK=true, JOBMAP={}, NOTIF=[], NT_OK=false, ntTimer=null, BASE_TITLE=document.title;
-var me=null, profile=null, myPhone=null, myCon={}, myDet={}, editing=false, view=(location.hash==="#llogaria"?"account":"home"), fCity="all", fCat="all", fStu=false, fWhen="all", fQ="", showAll=false, JOBS=[], RT={}, MINE={}, pendingApply=null, manual=false;
+var me=null, profile=null, myPhone=null, myCon={}, myDet={}, editing=false, view=(location.hash==="#llogaria"?"account":location.hash==="#punetore"?"workers":"home"), fCity="all", fCat="all", fStu=false, fWhen="all", fQ="", showAll=false, JOBS=[], RT={}, MINE={}, pendingApply=null, manual=false;
 var obRole=null; function setIntent(r){ try{ localStorage.setItem("eja-intent",r); }catch(e){} } function getIntent(){ try{ return localStorage.getItem("eja-intent"); }catch(e){ return null; } }
 function savePending(){ try{ if(pendingApply) localStorage.setItem("eja-apply",pendingApply); else localStorage.removeItem("eja-apply"); }catch(e){} }
 try{ pendingApply=localStorage.getItem("eja-apply")||null; }catch(e){}
@@ -632,6 +632,7 @@ async function boot(){
   }catch(e){ showSlow(); return; }
   if(me&&el("dlg").open) el("dlg").close();
   if(me&&profile&&profile.role==="worker"&&pendingApply){ var id=pendingApply; pendingApply=null; savePending(); await apply(id); return; }
+  if(view==="workers"&&!canHire()) view="home";
   render();
 }
 db.auth.onAuthStateChange(function(ev,session){
@@ -692,7 +693,8 @@ async function delNotifs(){
   NOTIF=[]; updateBell(); openNotifs(); ejToast(t("nt_deleted"));
 }
 function syncHash(){
-  var want=(view==="account"&&me&&profile)?"#llogaria":"";
+  if(view==="workers"&&!(me&&profile)) return;
+  var want=(view==="account"&&me&&profile)?"#llogaria":(view==="workers"&&me&&profile)?"#punetore":"";
   if(location.hash===want||(!want&&!location.hash)) return;
   try{ if(want) location.hash=want; else history.pushState(null,"",location.pathname+location.search); }catch(e){}
 }
@@ -704,6 +706,7 @@ function render(){
   if(me&&profile&&!TERMS_OK) return renderTermsGate();
   if(me&&editing) return renderProfileForm(true);
   if(view==="account"&&!me) view="home";
+  if(view==="workers"&&me&&profile&&!canHire()) view="home";
   syncHash();
   if(view==="account") return renderAccount();
   if(view==="workers"&&me&&profile) return renderWorkers();
@@ -759,11 +762,11 @@ function closeDlgHold(){ var d=el("dlg"); if(d&&d.open){ HOLD_UNTIL=Date.now()+6
 function onRoute(e){
   var od=document.querySelector("dialog[open]");
   if(od&&e&&e.type==="popstate"){ backClose=true; od.close(); backClose=false; return; }
-  var v=location.hash==="#llogaria"?"account":"home"; if(Date.now()<HOLD_UNTIL) return; if(view==="workers"&&v==="home"&&!editing) return; if((v!==view||editing)&&!(me&&!profile)){ view=v; editing=false; render(); toTop(); } }
+  var v=location.hash==="#llogaria"?"account":location.hash==="#punetore"?"workers":"home"; if(Date.now()<HOLD_UNTIL) return; if(v==="workers"&&!canHire()) v="home"; if((v!==view||editing)&&!(me&&!profile)){ view=v; editing=false; render(); toTop(); } }
 function toTop(){ try{ window.scrollTo({top:0,left:0,behavior:"instant"}); }catch(e){ window.scrollTo(0,0); } }
 function goHome(){ var ud=el("udrop"); if(ud) ud.hidden=true; editing=false; view="home"; render(); toTop(); }
 /* Kur faqja hapet direkt te #llogaria, vendos faqen kryesore para saj, që butoni "prapa" i telefonit të kthejë atje. */
-if(location.hash==="#llogaria"){ try{ history.replaceState(null,"",location.pathname+location.search); history.pushState(null,"",location.pathname+location.search+"#llogaria"); }catch(e){} }
+if(location.hash==="#llogaria"||location.hash==="#punetore"){ var h0=location.hash; try{ history.replaceState(null,"",location.pathname+location.search); history.pushState(null,"",location.pathname+location.search+h0); }catch(e){} }
 window.addEventListener("hashchange",onRoute); window.addEventListener("popstate",onRoute);
 
 /* ---------- Pranimi i kushteve (për llogaritë e vjetra) ---------- */
