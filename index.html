@@ -387,7 +387,7 @@ var ROLENAME={firm:{sq:"Firmë",en:"Firm"},worker:{sq:"Punëtor",en:"Worker"},pr
 var STAT={pending:{sq:"Në pritje",en:"Pending"},accepted:{sq:"Pranuar",en:"Accepted"},rejected:{sq:"Refuzuar",en:"Declined"}};
 var NAMELBL={firm:{sq:"Emri i firmës",en:"Firm name"},worker:{sq:"Emri dhe mbiemri",en:"Full name"},private:{sq:"Emri yt",en:"Your name"}};
 var T={
- login:["Hyr ose regjistrohu","Sign in or register"],logout:["Dil","Sign out"],loading:["Duke u ngarkuar…","Loading…"],
+ login:["Hyr ose regjistrohu","Sign in or register"],ema_h:["Email për çdo aplikim","Email for every application"],ema_p:["Sa herë që aplikon një punëtor, të vjen një email. Kështu s'të humbet asnjë aplikim.","Every time a worker applies, you get an email, so you never miss an application."],ema_lbl:["Email-i ku vjen njoftimi","Email for notifications"],ema_on:["Më dërgo email për aplikimet e reja","Email me about new applications"],ema_ok:["U ruajt","Saved"],ema_bad:["Shkruaj një email të saktë","Enter a valid email"],logout:["Dil","Sign out"],loading:["Duke u ngarkuar…","Loading…"],
  c1:["Falas për punëtorët","Free for workers"],c2:["Vlerësim nga të dy anët","Reviews from both sides"],
  stu:["Për studentë","For students"],board_h:["Punët e hapura","Open jobs"],
  search:["Kërko punë ose firmë…","Search job or firm…"],all_kos:["Gjithë Kosova","All of Kosovo"],clear_cat:["Hiq kategorinë","Clear category"],
@@ -1365,11 +1365,25 @@ function phoneBox(){
   return myPhone?'<p class="muted small">'+esc(t("your_phone"))+': '+esc(myPhone)+'</p>'
     :'<form id="fPhone" class="card" style="max-width:520px"><p class="role">'+esc(t("add_phone"))+'</p><p class="muted small">'+esc(t("phone_note"))+'</p><label for="ph2">'+esc(t("phone"))+'</label><input id="ph2" type="tel" required minlength="8" maxlength="20" placeholder="044 123 456"><div id="m4"></div><button class="btn" type="submit" style="margin-top:14px">'+esc(t("save"))+'</button></form>';
 }
+var EMP=null;
+function mailBox(){
+  if(!EMP) return "";
+  var def=(me&&me.email&&!/@tel\.ejajobs\.com$/i.test(me.email))?me.email:"", v=EMP.email||def, on=EMP.apps!==false;
+  return '<form id="fMail" class="card" style="max-width:520px"><p class="role">'+BELL_I+' '+esc(t("ema_h"))+'</p><p class="muted small">'+esc(t("ema_p"))+'</p><label for="emA">'+esc(t("ema_lbl"))+'</label><input id="emA" type="email" maxlength="120" autocomplete="email" placeholder="info@firma.com" value="'+esc(v)+'"><label class="ntog" style="margin:12px 0 0"><span><b>'+esc(t("ema_on"))+'</b></span><input type="checkbox" id="emOn"'+(on?" checked":"")+'></label><div id="m9"></div><button class="btn" type="submit" style="margin-top:14px">'+esc(t("save"))+'</button></form>';
+}
+async function saveMail(btn){
+  var v=el("emA").value.trim(), on=el("emOn").checked;
+  if(v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ msg(el("m9"),t("ema_bad")); return; }
+  btn.disabled=true; var r=await db.from("email_prefs").upsert({id:me.id,email:v||null,apps:on}); btn.disabled=false;
+  if(r.error){ msg(el("m9"),errText(r.error)); return; }
+  EMP={email:v||null,apps:on}; ejToast(t("ema_ok"));
+}
 async function myReviews(){ var m={}; var r=await db.from("reviews").select("job_id,target_id").eq("author_id",me.id); (r.data||[]).forEach(function(x){ m[x.job_id+"|"+x.target_id]=1; }); return m; }
 async function renderAccount(){
   JOBS_P=null;
   el("main").innerHTML='<p class="muted small">'+esc(t("acc"))+' · '+esc(L(ROLENAME[profile.role]))+'</p><h1 style="font-size:clamp(28px,5vw,44px)">'+esc(profile.name)+'</h1><div class="accnav"><button class="btn alt sm" data-act="home">← '+esc(t("back"))+'</button><button class="btn alt sm" data-act="editprof">'+esc(t("edit_prof"))+'</button><button class="btn alt sm" data-act="logout">'+esc(t("logout"))+'</button></div>'+((profile.role==="worker"||profile.role==="private")&&!nameOk(profile.name)?'<div class="card nmfix"><b>'+esc(t("nm_fix_h"))+'</b><p class="muted small" style="margin:6px 0 12px">'+esc(t(profile.role==="worker"?"nm_fix_p":"nm_bad"))+'</p><button class="btn sm" data-act="editprof">'+esc(t("nm_fix_btn"))+'</button></div>':'')+'<div id="acc">'+skel(2,true)+'</div>';
   if(profile.role==="worker") return renderMyApps();
+  try{ var er=await db.from("email_prefs").select("email,apps").eq("id",me.id).maybeSingle(); EMP=er.error?null:(er.data||{}); }catch(e){ EMP=null; }
   var r=await db.from("jobs").select("*, applications(id,status,worker_id,worker:profiles(name,city))").eq("owner",me.id).order("created_at",{ascending:false});
   var jobs=r.data||[], wAll=[], wAcc=[];
   jobs.forEach(function(j){ (j.applications||[]).forEach(function(a){ wAll.push(a.worker_id); if(a.status==="accepted"){ wAcc.push(a.worker_id); } }); });
@@ -1411,7 +1425,7 @@ async function renderAccount(){
       }).join("")+'</div>';
   }).join("");
   var nudge=profile.role==="firm"&&!profile.logo_url?'<div class="card nudge">'+avatar(profile.name,null)+'<p style="margin:0">'+esc(t("logo_add"))+'</p><button class="btn alt sm" data-act="editprof">'+esc(t("logo_pick"))+'</button></div>':'';
-  el("acc").innerHTML=phoneBox()+nudge+'<div class="wkban acc"><div><b>'+esc(t("wk_ban_h"))+'</b><span>'+esc(t("wk_ban_p"))+'</span></div><button type="button" class="btn" data-act="workers">'+esc(t("wk_ban_btn"))+'</button></div><div id="ofOut"></div>'+form+'<h2 style="margin-top:28px">'+esc(t("mine_h"))+'</h2>'+list+accFoot(); payHint();
+  el("acc").innerHTML=phoneBox()+mailBox()+nudge+'<div class="wkban acc"><div><b>'+esc(t("wk_ban_h"))+'</b><span>'+esc(t("wk_ban_p"))+'</span></div><button type="button" class="btn" data-act="workers">'+esc(t("wk_ban_btn"))+'</button></div><div id="ofOut"></div>'+form+'<h2 style="margin-top:28px">'+esc(t("mine_h"))+'</h2>'+list+accFoot(); payHint();
   offersHtml(false).then(function(x){ var b=el("ofOut"); if(b) b.innerHTML=x; });
   adminBox();
 }
@@ -1812,6 +1826,7 @@ document.addEventListener("submit",function(e){
   else if(f.id==="fTerms") acceptTerms(b);
   else if(f.id==="fJob") postJob(b);
   else if(f.id==="fPhone") savePhone(b);
+  else if(f.id==="fMail") saveMail(b);
   else if(f.id==="fPw") pwLogin(b);
   else if(f.id==="fQp") sendQuickPost();
   else if(f.id==="fOffer") sendOffer(f,b);
