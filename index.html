@@ -141,10 +141,10 @@ body.kb .bnav,body.kb .helpbtn{display:none!important} .helpbtn{position:fixed;r
 @media (prefers-color-scheme:dark){:root{--ic-bg:#163A2F;--ic:#F6F3EA}}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:#fff;color:#1f1f1f;border:1.5px solid #747775}
 .skills{display:flex;flex-wrap:wrap;gap:6px}.skills label{margin:0;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--ink);font-weight:600;cursor:pointer}.skills input{width:18px;height:18px}
-.skills.cmp{gap:6px}.skills.cmp label{position:relative;padding:7px 12px;font-size:13px;border-width:1px;line-height:1.2}
-.skills.cmp input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-.skills.cmp label:has(input:checked){background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}
-.skills.cmp label:has(input:focus-visible){outline:2px solid var(--signal);outline-offset:2px}
+.skills{gap:6px}.skills label{position:relative;padding:7px 12px;font-size:13px;border-width:1px;line-height:1.2}
+.skills input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.skills label:has(input:checked){background:var(--signal);color:var(--signal-ink);border-color:var(--signal)}
+.skills label:has(input:focus-visible){outline:2px solid var(--signal);outline-offset:2px}
 .dayb.cmp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.dayb.cmp label{justify-content:center;padding:8px 0}
 textarea{width:100%;font:500 17px var(--fb);padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);min-height:84px}
 .job[data-job]{cursor:pointer}
