@@ -360,6 +360,113 @@ a.btn{text-decoration:none!important;display:inline-flex;align-items:center;just
 .dcell.wide{grid-column:1/-1}.dci{flex:none;margin-top:1px;opacity:.85}
 .dcl{font-size:.72rem;font-weight:700;color:var(--muted)}.dcv{font-size:.88rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
 @media (max-width:340px){.dgrid{grid-template-columns:1fr}}
+
+/* Kontrolli i pamjes (dhjetor 2026): me pak forma te njejta, vetem e gjelber dhe krem */
+.card{border-radius:14px}
+.card.job{box-shadow:none}
+.card.urgent{background:var(--surface);border-color:var(--line);border-left:4px solid var(--signal)}
+.tag.new{display:none!important}
+.tag.red,.jtags .tag.red{background:var(--signal);color:var(--signal-ink);text-transform:none;letter-spacing:0;box-shadow:none}
+.wa,.wabiz,.btn.wabiz{background:transparent!important;color:var(--signal)!important;border:1.5px solid var(--signal)!important;box-shadow:none}
+.wa:hover,.wabiz:hover{background:transparent!important;opacity:.85}
+.fcon a.g svg{color:inherit}
+.ini0,.ini1,.ini2,.ini3{background:#E9E4D6;color:#0E4A37;border:1px solid #D9D3C2}
+.hero::before{display:none!important}
+.hero{background:linear-gradient(160deg,var(--brand),var(--brand2))!important}
+.hero h1.hh,.hh{text-transform:none;letter-spacing:-.015em}
+.avcard .chips{flex-wrap:wrap;overflow:visible}
+.fmin{padding:16px 18px;align-items:stretch;text-align:left}
+.fmin .fcon{flex-direction:row;flex-wrap:wrap;gap:4px 18px}
+.fmin .fcon a{font-size:14px}
+.flinks{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;padding-top:10px;border-top:1px solid #E2DED2}
+.flinks button,.flinks a{font:500 13px var(--fb);color:#0B2E24;background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fmin .fco{margin-top:10px;text-align:left}
+
+/* ===== Pamja e re (dhjetor 2026) ===== */
+:root{--nh-sh:rgba(10,54,40,.35);--nh-soft:#F1EDE2;--nh-pay:#E6EFE9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nh-sh:rgba(0,0,0,.55);--nh-soft:#0F2A22;--nh-pay:#1D4437}}
+:root[data-theme="dark"]{--nh-sh:rgba(0,0,0,.55);--nh-soft:#0F2A22;--nh-pay:#1D4437}
+/* faqja kryesore */
+.nh{margin:0 -16px;background:radial-gradient(120% 90% at 100% 0%,#1C6A50 0%,#0E4A37 45%,#0A3628 100%);color:#F6F3EA;border-radius:0 0 28px 28px;padding:26px 20px 86px;position:relative;overflow:hidden}
+.nh:after{content:"";position:absolute;right:-60px;top:-40px;width:240px;height:240px;border-radius:50%;border:34px solid rgba(246,243,234,.05);pointer-events:none}
+.nh-in{position:relative;z-index:1;max-width:640px}
+.nh-free{display:inline-block;background:#F6F3EA;color:#0E4A37;font:700 12.5px var(--fb);border-radius:999px;padding:6px 12px;margin:0 0 14px}
+.nh-h{font:800 clamp(30px,7vw,44px)/1.08 var(--fd);letter-spacing:-.025em;margin:0;color:#F6F3EA;text-wrap:balance}
+.nh-p{margin:8px 0 0;font-size:15px;color:rgba(246,243,234,.8)}
+.nh-st{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;background:rgba(246,243,234,.08);border:1px solid rgba(246,243,234,.14);border-radius:16px}
+.nh-st div{padding:11px 6px;text-align:center;min-width:0}.nh-st div+div{border-left:1px solid rgba(246,243,234,.14)}
+.nh-st b{display:block;font:800 22px/1.1 var(--fd);color:#F6F3EA}.nh-st span{font-size:11.5px;color:rgba(246,243,234,.75)}
+.nh-card{position:relative;z-index:2;margin:-66px 0 0;background:var(--surface);border-radius:20px;box-shadow:0 18px 40px -14px var(--nh-sh),0 2px 6px rgba(10,54,40,.08);padding:8px}
+.nh-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--nh-soft);border-radius:14px;padding:4px;gap:4px}
+.nh-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;border-radius:11px;padding:10px 4px;font:700 14px var(--fb);color:var(--muted);cursor:pointer;min-width:0;--ic:currentColor}
+.nh-tabs button svg{width:18px;height:18px;stroke:currentColor;flex:none}
+.nh-tabs .on{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(10,54,40,.12)}
+.nh-f{display:flex;flex-direction:column;padding:6px 6px 4px}
+.nh-fl{display:flex;align-items:center;gap:12px;padding:11px 6px;border-bottom:1px solid var(--line);color:var(--ink);margin:0;cursor:text}
+.nh-fl svg{flex:none}
+.nh-fl span{display:flex;flex-direction:column;flex:1;min-width:0}
+.nh-fl small{font-size:11.5px;color:var(--muted);font-weight:600}
+.nh-fl input,.nh-fl select{border:0!important;padding:2px 0!important;background:transparent!important;font:600 16px var(--fb)!important;color:var(--ink)!important;box-shadow:none!important;min-height:0!important;outline:0;width:100%}
+.nh-fl:focus-within{border-bottom-color:var(--signal)}
+.nh-go{margin-top:10px;width:100%;padding:14px;border-radius:14px;font-size:16px}
+.nh-cats{margin:22px -16px 0;padding:0 16px}
+.nh-cats .catrow{flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:2px 0 6px;scrollbar-width:none;margin:0}
+.nh-cats .catrow::-webkit-scrollbar{display:none}
+.nh-cats .catchip{position:relative;flex-direction:column;gap:6px;border:0!important;background:none!important;padding:0;width:78px;min-width:78px;font-size:12.5px;font-weight:600;color:var(--ink)!important;box-shadow:none!important}
+.nh-cats .catchip svg{width:30px;height:30px;padding:17px;box-sizing:content-box;background:var(--surface);border-radius:50%;box-shadow:0 6px 16px -8px var(--nh-sh);stroke:var(--brand);border:1px solid var(--line)}
+.nh-cats .catchip[aria-pressed="true"] svg{background:var(--brand);stroke:#F6F3EA;border-color:var(--brand)}
+.nh-cats .catchip span:not(.cnt){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;text-align:center;line-height:1.2}
+.nh-cats .catchip .cnt{position:absolute;top:-2px;left:50%;margin-left:20px;background:var(--brand)!important;color:#F6F3EA!important;border:2px solid var(--bg)!important}
+.nh-cats .catchip.zero{opacity:1}.nh-cats .catchip.zero svg{opacity:.7}
+.nh-wk{display:flex;align-items:center;gap:12px;margin-top:18px;background:var(--surface);border-radius:18px;padding:14px;box-shadow:0 10px 26px -16px var(--nh-sh);border:1px solid var(--line)}
+.nh-av{display:flex;flex:none}.nh-av i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--fd);font-style:normal;background:var(--nh-soft);color:var(--brand);border:2px solid var(--surface);margin-left:-10px}
+.nh-av i:first-child{margin-left:0}.nh-av i svg{width:20px;height:20px;stroke:currentColor}
+.nh-av i:last-child{background:var(--brand);color:#F6F3EA}.nh-av i:last-child:empty{display:none}
+.nh-wt{flex:1;min-width:0}.nh-wt b{display:block;font:800 15px var(--fd)}.nh-wt span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block}
+.nh-wk .btn{padding:9px 16px;border-radius:12px;flex:none}
+#board{margin-top:26px}
+#board .bhead{font:800 22px var(--fd)}
+.card.job{border:1px solid var(--line)!important;box-shadow:0 10px 26px -18px var(--nh-sh)!important;border-radius:18px}
+.card.job .pay{display:inline-block;background:var(--nh-pay);color:var(--ink);border-radius:10px;padding:3px 10px}
+/* punetore te lire */
+.wkhero.nwk{background:none;color:var(--ink);padding:0;margin:4px 0 14px;border-radius:0;overflow:visible}
+.wkhero.nwk::after{display:none}
+.wkhero.nwk .wkh{color:var(--ink);font:800 30px/1.1 var(--fd);margin:4px 0 6px}
+.wkhero.nwk .wkh span{color:var(--ink)}
+.wkhero.nwk p{color:var(--muted);opacity:1;font-size:14px}
+.wkhero.nwk .wkfil{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.wkhero.nwk .wkfil>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 10px 4px;min-width:0}
+.wkhero.nwk label{color:var(--muted);font-size:11.5px;font-weight:600;opacity:1;margin:0}
+.wkhero.nwk select{border:0;background:transparent;color:var(--ink);padding:2px 0;font-weight:600;font-size:15px;width:100%;min-height:0;box-shadow:none}
+.wkhero.nwk .chip{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:7px 13px;font-size:14px}
+.wkhero.nwk .chip[aria-pressed="true"]{background:var(--brand);color:#F6F3EA;border-color:var(--brand)}
+.wkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:700px){.wkgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wkc.g{margin:0;padding:10px;border-radius:16px;display:flex;flex-direction:column;gap:2px;box-shadow:0 10px 26px -18px var(--nh-sh);border:1px solid var(--line)}
+.wkc.g .gp{width:100%;height:auto;aspect-ratio:1/.85;border-radius:12px;font-size:36px;margin-bottom:8px;object-fit:cover}
+.wkc.g .wknm{font:800 15.5px/1.25 var(--fd);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wkc.g .vfi{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--brand);color:#F6F3EA;font-size:10px;vertical-align:2px}
+.wkc.g .small{font-size:12.5px}
+.wkpf{font-size:13px;font-weight:700;color:var(--ink);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wkdot{font-size:12.5px;font-weight:600;color:var(--brand);margin-top:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wkdot{color:var(--ok)}}
+:root[data-theme="dark"] .wkdot{color:var(--ok)}
+.wkdot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.wksc{font-size:12px;margin-top:2px}.wksc .rate{font-size:12.5px}
+.wkc.g .btn{margin-top:auto;width:100%;margin-top:10px;border-radius:10px}
+/* llogaria */
+.acctabs{display:flex;border-bottom:1px solid var(--line);margin:6px 0 16px;position:sticky;top:0;background:var(--bg);z-index:5}
+.acctabs button{flex:1;border:0;background:none;padding:12px 4px;font:700 14.5px var(--fb);color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer}
+.acctabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .acctabs button[aria-selected="true"]{border-bottom-color:var(--signal)}}
+:root[data-theme="dark"] .acctabs button[aria-selected="true"]{border-bottom-color:var(--signal)}
+.accp>h2:first-child{margin-top:4px}
+#acc .card,#acc .pmeter{border-radius:16px;box-shadow:0 10px 26px -20px var(--nh-sh)}
+#acc .pmeter{border:1px solid var(--line)}
+#avOn{-webkit-appearance:none;appearance:none;width:48px!important;height:28px!important;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;flex:none;margin:0 0 0 auto}
+#avOn::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+#avOn:checked{background:var(--brand)}#avOn:checked::after{left:23px}
+#avOn:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 </style></head><body><div class="wrap">
 <header><a href="#" id="home" class="logo" aria-label="Eja Jobs"><svg viewBox="0 0 339.8 108.7" height="38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eja Jobs"><path class="lg-ink" d="M58.5 58.345186288976535H19.8Q20.200000000000003 63.54518628897653 23.150000000000002 66.29518628897654Q26.1 69.04518628897654 30.400000000000002 69.04518628897654Q36.800000000000004 69.04518628897654 39.300000000000004 63.64518628897653H57.5Q56.1 69.14518628897653 52.45 73.54518628897654Q48.800000000000004 77.94518628897653 43.300000000000004 80.44518628897653Q37.800000000000004 82.94518628897653 31.0 82.94518628897653Q22.8 82.94518628897653 16.4 79.44518628897653Q10.0 75.94518628897653 6.4 69.44518628897653Q2.8000000000000003 62.94518628897653 2.8000000000000003 54.24518628897653Q2.8000000000000003 45.54518628897653 6.3500000000000005 39.04518628897653Q9.9 32.54518628897653 16.3 29.04518628897653Q22.700000000000003 25.54518628897653 31.0 25.54518628897653Q39.1 25.54518628897653 45.400000000000006 28.94518628897653Q51.7 32.34518628897653 55.25 38.64518628897653Q58.800000000000004 44.94518628897653 58.800000000000004 53.345186288976535Q58.800000000000004 55.74518628897653 58.5 58.345186288976535ZM41.300000000000004 48.84518628897653Q41.300000000000004 44.44518628897653 38.300000000000004 41.84518628897653Q35.300000000000004 39.24518628897653 30.8 39.24518628897653Q26.5 39.24518628897653 23.55 41.74518628897653Q20.6 44.245186288976534 19.900000000000002 48.84518628897653Z M82.9 89.34518628897654Q82.9 99.64518628897653 77.7 104.19518628897653Q72.5 108.74518628897653 63.2 108.74518628897653H56.5V94.24518628897653H60.6Q63.4 94.24518628897653 64.6 93.14518628897653Q65.8 92.04518628897654 65.8 89.54518628897654V26.345186288976528H82.9Z M114.4 25.54518628897653Q120.30000000000001 25.54518628897653 124.75 27.94518628897653Q129.2 30.345186288976528 131.6 34.24518628897653V26.345186288976528H148.7V82.14518628897653H131.6V74.24518628897653Q129.1 78.14518628897653 124.65 80.54518628897654Q120.2 82.94518628897653 114.3 82.94518628897653Q107.5 82.94518628897653 101.9 79.39518628897653Q96.3 75.84518628897654 93.05 69.29518628897654Q89.8 62.74518628897653 89.8 54.14518628897653Q89.8 45.54518628897653 93.05 39.04518628897653Q96.3 32.54518628897653 101.9 29.04518628897653Q107.5 25.54518628897653 114.4 25.54518628897653ZM119.4 40.44518628897653Q114.3 40.44518628897653 110.75 44.095186288976535Q107.2 47.745186288976534 107.2 54.14518628897653Q107.2 60.54518628897653 110.75 64.29518628897654Q114.3 68.04518628897654 119.4 68.04518628897654Q124.5 68.04518628897654 128.05 64.34518628897654Q131.6 60.64518628897653 131.6 54.24518628897653Q131.6 47.84518628897653 128.05 44.14518628897653Q124.5 40.44518628897653 119.4 40.44518628897653Z"/><circle class="lg-gold" cx="74.3" cy="10.7" r="10.7"/><path class="lg-gold" d="M210.4378580357653 55.59854850709422V74.73504567072449Q210.4378580357653 78.28732957535047 208.2797500722022 80.34994603610104Q206.12164210863912 82.4125624968516 202.60755480513814 82.4125624968516Q199.09346750163718 82.4125624968516 196.93535953807407 80.34994603610104Q194.77725157451098 78.28732957535047 194.77725157451098 74.73504567072449H199.1698607038872Q199.2080573050122 76.49208932247498 200.06748083032494 77.52339755285027Q200.92690435563767 78.55470578322554 202.60755480513814 78.55470578322554Q204.2882052546386 78.55470578322554 205.16672708051385 77.50429925228775Q206.04524890638908 76.45389272134996 206.04524890638908 74.73504567072449V55.59854850709422Z M232.09533087364628 68.81457249634786Q232.09533087364628 64.91851918159679 233.90966942708428 61.824594490470936Q235.72400798052226 58.73066979934508 238.8370309722106 56.992724448157105Q241.95005396389897 55.25477909696913 245.655124273025 55.25477909696913Q249.39839118327603 55.25477909696913 252.5114141749644 56.992724448157105Q255.62443716665274 58.73066979934508 257.4196774195282 61.824594490470936Q259.2149176724037 64.91851918159679 259.2149176724037 68.81457249634786Q259.2149176724037 72.71062581109894 257.4196774195282 75.82364880278729Q255.62443716665274 78.93667179447564 252.5114141749644 80.67461714566363Q249.39839118327603 82.4125624968516 245.655124273025 82.4125624968516Q241.95005396389897 82.4125624968516 238.8370309722106 80.67461714566363Q235.72400798052226 78.93667179447564 233.90966942708428 75.82364880278729Q232.09533087364628 72.71062581109894 232.09533087364628 68.81457249634786ZM254.74591534077751 68.81457249634786Q254.74591534077751 65.87343420972205 253.58091900646468 63.65803134447144Q252.41592267215185 61.44262847922083 250.35330621140128 60.25853384434551Q248.29068975065073 59.07443920947018 245.655124273025 59.07443920947018Q243.01955879539926 59.07443920947018 240.95694233464872 60.25853384434551Q238.89432587389814 61.44262847922083 237.7293295395853 63.65803134447144Q236.5643332052725 65.87343420972205 236.5643332052725 68.81457249634786Q236.5643332052725 71.75571078297367 237.7293295395853 73.9902119487868Q238.89432587389814 76.22471311459991 240.95694233464872 77.42790605003773Q243.01955879539926 78.63109898547556 245.655124273025 78.63109898547556Q248.29068975065073 78.63109898547556 250.35330621140128 77.42790605003773Q252.41592267215185 76.22471311459991 253.58091900646468 73.9902119487868Q254.74591534077751 71.75571078297367 254.74591534077751 68.81457249634786Z M298.86298964016464 75.00242187859956Q298.86298964016464 77.02684173822513 297.8125831092268 78.65019728603806Q296.76217657828903 80.27355283385101 294.7759533197885 81.20936956141378Q292.78973006128797 82.14518628897653 290.15416458366224 82.14518628897653H279.5355094709093V55.59854850709422H289.6576087690371Q292.36956744891285 55.59854850709422 294.31759410628837 56.51526693409447Q296.2656207636639 57.431985361094725 297.25873239291417 58.97894770665765Q298.25184402216445 60.52591005222058 298.25184402216445 62.43574010847111Q298.25184402216445 64.72753617597174 297.0295527861641 66.25540022097215Q295.8072615501638 67.78326426597258 293.7446450894132 68.50899968734778Q295.8836547524138 68.89096569859788 297.3733221962892 70.7625991537234Q298.86298964016464 72.63423260884892 298.86298964016464 75.00242187859956ZM283.8899219991605 66.75195603559729H289.27564275778695Q291.41465242078755 66.75195603559729 292.6178453562254 65.77794270690953Q293.8210382916632 64.80392937822175 293.8210382916632 62.97049252422126Q293.8210382916632 61.175252271345755 292.6178453562254 60.16304234153298Q291.41465242078755 59.1508324117202 289.27564275778695 59.1508324117202H283.8899219991605ZM294.50857711191344 74.54406266509943Q294.50857711191344 72.59603600772391 293.17169607253805 71.4501379739736Q291.83481503316267 70.30423994022327 289.61941216791206 70.30423994022327H283.8899219991605V78.59290238435055H289.7721985724121Q291.9876014376627 78.59290238435055 293.2480892747881 77.52339755285026Q294.50857711191344 76.45389272134996 294.50857711191344 74.54406266509943Z M318.99259843304515 74.81143887297452H323.6525837702964Q323.80537017479645 76.53028592359999 325.00856311023426 77.6379873562253Q326.21175604567213 78.7456887888506 328.38896230979776 78.7456887888506Q330.64256177617335 78.7456887888506 331.90304961329866 77.6570856567878Q333.16353745042403 76.568482524725 333.16353745042403 74.84963547409953Q333.16353745042403 73.51275443472416 332.3805071273613 72.67242920997393Q331.5974768042986 71.8321039852237 330.43248046998576 71.37374477172357Q329.267484135673 70.91538555822343 327.2048676749224 70.3806331424733Q324.6074987984217 69.6930943222231 322.9841432506088 68.98645720141042Q321.3607877027958 68.27982008059772 320.2148896690455 66.7901526367223Q319.06899163529516 65.30048519284689 319.06899163529516 62.81770611972121Q319.06899163529516 60.52591005222058 320.2148896690455 58.807063001595104Q321.3607877027958 57.08821595096963 323.42340416354637 56.17149752396938Q325.48602062429694 55.25477909696913 328.1979793041727 55.25477909696913Q332.05583601779875 55.25477909696913 334.51951679036193 57.18370745378216Q336.9831975629251 59.112635810595194 337.2505737708002 62.47393670959612H332.43780202904884Q332.32321222567384 61.022465866845714 331.0627243885485 59.99115763647043Q329.8022365514231 58.959849406095145 327.73962009067253 58.959849406095145Q325.867986635547 58.959849406095145 324.6838920006717 59.91476443422041Q323.4997973657964 60.86967946234567 323.4997973657964 62.66491971522117Q323.4997973657964 63.887210951221505 324.2446310877341 64.67024127428422Q324.9894648096718 65.45327159734694 326.1353628434221 65.91163081084707Q327.28126087717243 66.36999002434719 329.267484135673 66.90474244009734Q331.9030496132987 67.63047786147254 333.56460176223663 68.35621328284773Q335.2261539111746 69.08194870422294 336.39115024548744 70.59071444866086Q337.55614657980027 72.09948019309877 337.55614657980027 74.62045586734946Q337.55614657980027 76.64487572697502 336.46754344773746 78.4401159798505Q335.37894031567464 80.235356232726 333.2972255543616 81.3239593647888Q331.2155107930485 82.4125624968516 328.38896230979776 82.4125624968516Q325.715200231047 82.4125624968516 323.5761905680464 81.47674576928884Q321.4371809050458 80.54092904172609 320.2148896690455 78.82208199110062Q318.99259843304515 77.10323494047515 318.99259843304515 74.81143887297452Z"/></svg></a><div class="right"><div id="auth"></div><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="sq">SQ</button><button type="button" data-lang="en">EN</button></div></div></header>
 <div id="iab" hidden></div><main id="main"><div class="skwrap" aria-busy="true"><div class="sk sk-h"></div><div class="card skc"><div class="sk sk-a"></div><div><div class="sk sk-l"></div><div class="sk sk-m"></div><div class="sk sk-s"></div></div></div><div class="card skc"><div class="sk sk-a"></div><div><div class="sk sk-l"></div><div class="sk sk-m"></div><div class="sk sk-s"></div></div></div></div></main>
@@ -445,7 +552,7 @@ var T={
  terms_txt:["E kuptoj dhe pranoj që Eja Jobs shërben vetëm si platformë digjitale ndërmjetësimi për lidhjen e palëve. Eja Jobs nuk është punëdhënës dhe nuk mban asnjë përgjegjësi punëdhënëse, ligjore, tatimore apo të sigurisë në punë për marrëveshjet, pagesat dhe shërbimet e realizuara drejtpërdrejt mes përdoruesve.","I understand and accept that Eja Jobs serves only as a digital intermediation platform that connects the parties. Eja Jobs is not an employer and bears no employment, legal, tax or workplace-safety responsibility for agreements, payments and services made directly between users."],
  terms_need:["Për të vazhduar, shëno kutinë e pranimit.","To continue, tick the acceptance box."],terms_h:["Para se të vazhdosh","Before you continue"],terms_p:["Kemi shtuar një pikë të re te Kushtet e përdorimit. Lexoje dhe pranoje për ta përdorur llogarinë.","We added a new point to the Terms of use. Read and accept it to use your account."],terms_ok:["Pranoj dhe vazhdoj","I accept and continue"],
  call:["Thirr","Call"],wa_msg:["Përshëndetje, jam {n} nga Eja Jobs, për punën {j}.","Hello, this is {n} from Eja Jobs, about the job {j}."],
- nav_home:["Kryefaqja","Home"],nav_notif:["Njoftimet","Alerts"],nav_acc:["Llogaria","Account"],nav_help:["Ndihmë","Help"],nav_login:["Hyr","Sign in"],nav_post:["Posto","Post"],
+ nav_home:["Kryefaqja","Home"],nh_h:["Punë dhe punëtorë|në gjithë Kosovën","Jobs and workers|across Kosovo"],nh_p:["Me ditë, me javë, me muaj ose të përhershme.","By the day, week, month or permanent."],nh_w:["punëtorë","workers"],nh_j:["punë të hapura","open jobs"],nh_r:["profesione","professions"],nh_seek:["Kërkoj punë","Find a job"],nh_hire:["Kërkoj punëtorë","Find workers"],nh_wk_h:["Punëtorë të lirë","Available workers"],nh_wk_p:["Shiko kush është gati dhe dërgoji ofertë.","See who is ready and send an offer."],nh_wk_btn:["Shiko","View"],tab_prof:["Profili","Profile"],tab_apps:["Aplikimet","Applications"],tab_jobs:["Shpalljet","My jobs"],tab_of:["Ofertat","Offers"],nav_notif:["Njoftimet","Alerts"],nav_acc:["Llogaria","Account"],nav_help:["Ndihmë","Help"],nav_login:["Hyr","Sign in"],nav_post:["Posto","Post"],
  stu_s:["Studentë","Students"],w_today:["Sot","Today"],w_tom:["Nesër","Tomorrow"],w_week:["Këtë javë","This week"],w_urg:["Urgjente","Urgent"],
  hero3_h:["Punëtorë|me ditë,|me javë,|me muaj.","Workers|by the day,|the week,|the month."],hero3_p:["Posto punën, gjej punëtorin, në gjithë Kosovën.","Post the job, find the worker, anywhere in Kosovo."],hs_what:["Çfarë pune?","What job?"],hs_ph:["Kamarier, pastrim, ndërtim…","Waiter, cleaning, construction…"],hs_where:["Ku","Where"],hs_go:["Kërko","Search"],
  hr_firm:["Dua punëtorë","I need workers"],hr_worker:["Kërkoj punë","I want work"],hr_priv:["Punë në shtëpi","Work at home"],
@@ -672,13 +779,12 @@ function renderAuth(){
     : '<button class="btn sm" data-act="login">'+esc(t("login"))+'</button>';
   document.querySelectorAll(".lang button").forEach(function(b){ b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false"); });
   renderNav(); document.documentElement.lang=lang; el("helpLbl").textContent=ht("title"); setTitle(); var LG=el("home")?el("home").innerHTML:"";
-  el("foot").innerHTML='<div class="fcard"><span class="flogo">'+LG+'</span>'+
-    '<div class="fgrid"><div><b>'+esc(t("ft_w"))+'</b><button type="button" data-act="gojobs">'+esc(t("ft_find"))+'</button><button type="button" data-act="help">'+esc(t("ft_how"))+'</button><button type="button" data-act="helpfaq">'+esc(t("ft_faq"))+'</button></div>'+
-    '<div><b>'+esc(t("ft_e"))+'</b><button type="button" data-act="navpost">'+esc(t("ft_post"))+'</button><button type="button" data-act="helpprice">'+esc(t("ft_price"))+'</button><a href="kushtet.html">'+esc(t("terms"))+'</a><a href="privatesia.html">'+esc(t("privacy"))+'</a></div></div>'+
-    '<div class="fkh">'+esc(t("ft_contact"))+'</div><div class="fcon">'+
+  el("foot").innerHTML='<div class="fcard fmin">'+
+    '<div class="fcon">'+
       '<a class="g" href="https://wa.me/'+WA_BIZ+'" target="_blank" rel="noopener">'+FI_WA+'<span>+383 44 197 556</span></a>'+
       '<a href="mailto:info@ejajobs.com">'+FI_EM+'<span>info@ejajobs.com</span></a>'+
       '<a href="https://instagram.com/eja.jobs" target="_blank" rel="noopener">'+FI_IG+'<span>@eja.jobs</span></a></div>'+
+    '<div class="flinks"><button type="button" data-act="help">'+esc(t("ft_how"))+'</button><button type="button" data-act="helpfaq">'+esc(t("ft_faq"))+'</button><button type="button" data-act="helpprice">'+esc(t("ft_price"))+'</button><a href="kushtet.html">'+esc(t("terms"))+'</a><a href="privatesia.html">'+esc(t("privacy"))+'</a></div>'+
     '<p class="fco">© 2026 EJA JOBS &amp; SBBB L.L.C.<br>'+esc(t("foot_pay"))+'</p></div>';
 }
 var FI_ATTR=' width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
@@ -828,7 +934,7 @@ async function goPost(){
   if(!me){ if(getIntent()!=="private"&&getIntent()!=="firm") setIntent("hire"); openLogin(); return; }
   if(profile&&profile.role==="worker"){ alertBox(t("need_role").replace("{r}",L(ROLENAME.worker))); return; }
   if(profile&&profile.blocked){ alertBox(t("blk_msg")); return; }
-  editing=false; view="account"; await render();
+  editing=false; view="account"; ACC_TAB[profile?profile.role:""]="jobs"; await render(); setAccTab("jobs");
   var pb=el("postBox"); if(pb){ pb.open=true; pb.scrollIntoView({block:"start"}); return; }
   var f=el("fJob"); if(f){ f.scrollIntoView({block:"start"}); }
 }
@@ -838,7 +944,7 @@ function openJob(id,sent){
   var j=JOBMAP[id]; if(!j) return;
   var f=j.firm||{}, own=!!(me&&j.owner===me.id), st=MINE[j.id], sv=!!SAVED[j.id], fresh=j.created_at&&(Date.now()-new Date(j.created_at).getTime())<48*3600*1000;
   var row=function(k,v){ return v?'<div><dt>'+esc(t(k))+'</dt><dd>'+esc(v)+'</dd></div>':''; };
-  var tags=(isUrg(j)?'<span class="tag red">'+esc(t("urgent"))+'</span>':'')+(fresh?'<span class="tag new">'+esc(t("is_new"))+'</span>':'');
+  var tags=isUrg(j)?'<span class="tag red">'+esc(t("urgent"))+'</span>':'';
   el("jdTitle").textContent=t("jd_h"); el("jdClose").textContent=t("close");
   el("jdBody").innerHTML=(sent?'<div class="msg ok" role="status" style="margin-bottom:14px">'+esc(t("jd_sent"))+'</div>':'')+
     '<div class="jd-head">'+avatar(f.name,f.logo_url)+'<div style="min-width:0">'+(tags?'<div class="jtags">'+tags+'</div>':'')+'<h2 class="jd-role">'+esc(L(ROLE[j.job_role])||j.job_role)+'</h2>'+
@@ -911,20 +1017,26 @@ var FREE_END=Date.parse("2027-01-01T00:00:00+01:00"), WKN=null;
 var APN=null;
 async function showWorkers(){ if(profile&&profile.role==="worker") return;
   try{ if(WKN===null){ var r=await db.rpc("public_worker_count"); WKN=(r&&!r.error&&typeof r.data==="number")?r.data:0; } }catch(_){ WKN=0; }
+  if(WKN>=30){ var w1=el("nhW"), w2=el("nhW2"); if(w1) w1.textContent=WKN; if(w2) w2.textContent=WKN; }
   var c=document.querySelector(".hero .checks"); if(!c) return;
   if(WKN>=30&&!c.querySelector(".wkn")){ var sp=document.createElement("span"); sp.className="wkn"; sp.textContent="✓ "+t("wk_n").replace("{n}",WKN); c.appendChild(sp); } }
 async function renderHome(){
   var role2=function(go,ill,h,sub){ return '<button type="button" class="hrole" data-go="'+go+'"><span class="ri">'+illus(ill,true)+'</span><span class="rt"><b>'+esc(t(h))+'</b><small>'+esc(t(sub))+'</small></span></button>'; };
   var role=function(go,ill,sub){ return '<button type="button" class="hrole" data-go="'+go+'"><span class="ri">'+illus(ill,true)+'</span><span class="rt"><b>'+esc(L(ROLENAME[go]))+'</b><small>'+esc(t(sub))+'</small></span></button>'; };
+  var nW=(WKN&&WKN>=30)?WKN:"", nR=Object.keys(ROLE).length;
   el("main").innerHTML=
-   '<section class="hero"><div>'+((Date.now()<FREE_END&&!(profile&&profile.role==="worker"))?'<p class="freeb">'+esc(t("free_b"))+'</p>':'')+'<h1 class="hh">'+t("hero3_h").split("|").map(function(x,i){ return i?'<span class="hl">'+esc(x)+'</span>':esc(x)+'<br>'; }).join(" ")+'</h1><div class="checks"><span>✓ '+esc(t("c1"))+'</span></div></div>'+
-   '<div><div class="hroles">'+role2("worker","worker","hr_seek","hr_seek_s")+role2("hire","firm","hr_hire","hr_hire_s")+'</div><form id="fHero" class="hsearch" role="search">'+
-     '<label class="hf">'+SRCH+'<span><small>'+esc(t("hs_what"))+'</small><input id="hq" type="search" placeholder="'+esc(t("hs_ph"))+'" value="'+esc(fQ)+'"></span></label>'+
-     '<label class="hf">'+PIN.replace(/width="15" height="15"/,'width="20" height="20"')+'<span><small>'+esc(t("hs_where"))+'</small><select id="hc">'+cityOpts()+'</select></span></label>'+
-     '<button class="btn" type="submit">'+SRCH+' '+esc(t("hs_go"))+'</button></form>'+'</div></section>'+wkBanner()+
-   '<section id="board"><h2 class="bhead">'+esc(t("board_h"))+'<span id="jcount"></span></h2><div id="fbar"></div><div class="chips catrow" id="tiles"></div><div class="chips whenrow" id="whenrow"></div><div id="catbar"></div><div id="list">'+skel(3)+'</div></section>';
+   '<section class="nh"><div class="nh-in">'+((Date.now()<FREE_END&&!(profile&&profile.role==="worker"))?'<p class="nh-free">'+esc(t("free_b"))+'</p>':'')+
+   '<h1 class="nh-h">'+t("nh_h").split("|").map(esc).join("<br>")+'</h1><p class="nh-p">'+esc(t("nh_p"))+'</p>'+
+   '<div class="nh-st"><div><b id="nhW">'+(nW||"–")+'</b><span>'+esc(t("nh_w"))+'</span></div><div><b id="nhJ">–</b><span>'+esc(t("nh_j"))+'</span></div><div><b>'+nR+'</b><span>'+esc(t("nh_r"))+'</span></div></div></div></section>'+
+   '<div class="nh-card"><div class="nh-tabs"><button type="button" class="on" data-act="tojobs">'+illus("worker",true)+esc(t("nh_seek"))+'</button><button type="button" data-go="hire">'+illus("firm",true)+esc(t("nh_hire"))+'</button></div><form id="fHero" class="nh-f" role="search">'+
+     '<label class="nh-fl">'+SRCH+'<span><small>'+esc(t("hs_what"))+'</small><input id="hq" type="search" placeholder="'+esc(t("hs_ph"))+'" value="'+esc(fQ)+'"></span></label>'+
+     '<label class="nh-fl">'+PIN.replace(/width="15" height="15"/,'width="20" height="20"')+'<span><small>'+esc(t("hs_where"))+'</small><select id="hc">'+cityOpts()+'</select></span></label>'+
+     '<button class="btn nh-go" type="submit">'+esc(t("hs_go"))+'</button></form></div>'+
+   '<section class="nh-cats"><div class="chips catrow" id="tiles"></div></section>'+
+   ((me&&profile&&profile.role==="worker")?'':'<section class="nh-wk"><div class="nh-av"><i>'+illus("worker",true)+'</i><i id="nhW2">'+(nW||"")+'</i></div><div class="nh-wt"><b>'+esc(t("nh_wk_h"))+'</b><span>'+esc(t("nh_wk_p"))+'</span></div><button type="button" class="btn" data-act="workers">'+esc(t("nh_wk_btn"))+'</button></section>')+
+   '<section id="board"><h2 class="bhead">'+esc(t("board_h"))+'<span id="jcount"></span></h2><div id="fbar"></div><div class="chips whenrow" id="whenrow"></div><div id="catbar"></div><div id="list">'+skel(3)+'</div></section>';
   el("tiles").innerHTML=stuBtn()+TILES.map(function(c){ return '<button type="button" class="chip catchip" data-cat="'+c+'" title="'+esc(L(CAT[c]))+'">'+illus(c,true)+'<span>'+esc(L(SHORT[c]||CAT[c]))+'</span><span class="cnt"></span></button>'; }).join("");
-  showWorkers(); await loadJobs(); renderBoard();
+  showWorkers(); await loadJobs(); renderBoard(); var nj=el("nhJ"); if(nj) nj.textContent=JOBS.filter(function(j){ return !jobEnded(j); }).length;
 }
 /* Lexon punët me logon e firmës. Nëse baza nuk e ka ende kolonën e logos, i lexon pa të, që lista të mos mbetet bosh. */
 async function jobsQuery(build){
@@ -1205,7 +1317,7 @@ function canSave(){ return !profile||profile.role==="worker"; }
 function jobCard(j){
   var own=me&&j.owner===me.id, st=MINE[j.id], f=j.firm||{}, fresh=j.created_at&&(Date.now()-new Date(j.created_at).getTime())<48*3600*1000, sv=!!SAVED[j.id];
   var btn=own?'<span class="tag n">'+esc(t("yours"))+'</span>':st?statTag(st):(profile&&profile.role!=="worker")?'':'<button class="btn sm" data-act="apply" data-id="'+j.id+'">'+esc(t("apply"))+'</button>';
-  var tags=(isUrg(j)?'<span class="tag red">'+esc(t("urgent"))+'</span>':'')+(fresh?'<span class="tag new">'+esc(t("is_new"))+'</span>':'');
+  var tags=isUrg(j)?'<span class="tag red">'+esc(t("urgent"))+'</span>':'';
   JOBMAP[j.id]=j;
   return '<article class="card job'+(isUrg(j)?" urgent":"")+'" data-job="'+esc(j.id)+'">'+
     '<div class="jtop"><div class="avw">'+avatar(f.name,f.logo_url)+(tags?'<div class="jtags">'+tags+'</div>':'')+'</div><div class="jmain">'+
@@ -1395,6 +1507,16 @@ async function saveMail(btn){
 }
 async function myReviews(){ var m={}; var r=await db.from("reviews").select("job_id,target_id").eq("author_id",me.id); (r.data||[]).forEach(function(x){ m[x.job_id+"|"+x.target_id]=1; }); return m; }
 var ACC_KEEP=false, ACC_Y=0;
+var ACC_TAB={};
+function accTabDef(){ return profile&&profile.role==="worker"?"prof":"jobs"; }
+function accTabNow(){ var k=profile&&profile.role, v=ACC_TAB[k]; if(!v){ try{ v=sessionStorage.getItem("ej_acctab_"+k); }catch(_){} } return v||accTabDef(); }
+function accTabs(keys){ var cur=accTabNow(); if(keys.indexOf(cur)<0) cur=keys[0]; ACC_TAB[profile.role]=cur;
+  return '<div class="acctabs" role="tablist">'+keys.map(function(k){ return '<button type="button" role="tab" data-acctab="'+k+'" aria-selected="'+(k===cur)+'">'+esc(t("tab_"+k))+'</button>'; }).join("")+'</div>'; }
+function accPane(k,html){ return '<div class="accp" data-pane="'+k+'"'+(k===accTabNow()?'':' hidden')+'>'+html+'</div>'; }
+function setAccTab(k){ if(!profile) return; ACC_TAB[profile.role]=k; try{ sessionStorage.setItem("ej_acctab_"+profile.role,k); }catch(_){}
+  document.querySelectorAll("[data-acctab]").forEach(function(b){ b.setAttribute("aria-selected",b.getAttribute("data-acctab")===k?"true":"false"); });
+  document.querySelectorAll(".accp").forEach(function(p){ p.hidden=p.getAttribute("data-pane")!==k; }); }
+document.addEventListener("click",function(e){ var b=e.target&&e.target.closest&&e.target.closest("[data-acctab]"); if(!b) return; setAccTab(b.getAttribute("data-acctab")); var a=el("acc"); if(a&&window.scrollY>a.offsetTop-90) window.scrollTo(0,Math.max(0,a.offsetTop-90)); });
 function accDone(){ var a=el("acc"); if(a) a.setAttribute("data-ok","1"); if(ACC_KEEP){ ACC_KEEP=false; window.scrollTo(0,ACC_Y); } }
 async function renderAccount(){
   JOBS_P=null;
@@ -1445,7 +1567,10 @@ async function renderAccount(){
       }).join("")+'</div>';
   }).join("");
   var nudge=profile.role==="firm"&&!profile.logo_url?'<div class="card nudge">'+avatar(profile.name,null)+'<p style="margin:0">'+esc(t("logo_add"))+'</p><button class="btn alt sm" data-act="editprof">'+esc(t("logo_pick"))+'</button></div>':'';
-  el("acc").innerHTML=phoneBox()+nudge+'<h2 style="margin-top:28px">'+esc(t("mine_h"))+'</h2>'+list+'<div class="wkban acc" style="margin-top:28px"><div><b>'+esc(t("wk_ban_h"))+'</b><span>'+esc(t("wk_ban_p"))+'</span></div><button type="button" class="btn" data-act="workers">'+esc(t("wk_ban_btn"))+'</button></div><div id="ofOut"></div>'+form+admSlot()+accFoot(); accDone(); payHint();
+  el("acc").innerHTML=(myPhone?'':phoneBox())+accTabs(["jobs","of","prof"])+
+    accPane("jobs",'<h2>'+esc(t("mine_h"))+'</h2>'+list+'<div style="margin-top:28px">'+form+'</div>')+
+    accPane("of",'<div class="wkban acc"><div><b>'+esc(t("wk_ban_h"))+'</b><span>'+esc(t("wk_ban_p"))+'</span></div><button type="button" class="btn" data-act="workers">'+esc(t("wk_ban_btn"))+'</button></div><div id="ofOut"></div>')+
+    accPane("prof",(myPhone?phoneBox():'')+nudge+admSlot()+accFoot()); accDone(); payHint();
   offersHtml(false).then(function(x){ var b=el("ofOut"); if(b) b.innerHTML=x; });
 }
 async function renderMyApps(){
@@ -1455,7 +1580,7 @@ async function renderMyApps(){
   var q1=await Promise.all([locsFor(accJobs),phonesFor(own),myReviews()]);
   var loc=q1[0], ph=q1[1], mine=q1[2];
   if(!el("acc")) return;
-  var h=phoneBox()+'<h2>'+esc(t("apps_h"))+'</h2>';
+  var h='<h2>'+esc(t("apps_h"))+'</h2>';
   if(r.error) h+='<div class="msg err">'+esc(errText(r.error))+'</div>';
   else if(!apps.length) h+='<p class="muted">'+esc(t("apps_none"))+'</p>';
   else h+=apps.map(function(a){ var j=a.job||{}, fn=(j.firm&&j.firm.name)||t("firm"), acts="";
@@ -1464,7 +1589,10 @@ async function renderMyApps(){
       acts=phoneLine(ph[j.owner],j)+locLine(loc[j.id])+'<div style="margin-top:10px">'+(mine[j.id+"|"+j.owner]?'<span class="tag">'+esc(t("reviewed"))+'</span>':'<button class="btn sm" data-act="review" data-job="'+j.id+'" data-target="'+j.owner+'" data-name="'+esc(fn)+'">'+esc(t("review_firm"))+'</button>')+'</div>';
     }
     return '<div class="card"><div class="row"><div><div class="role">'+esc(L(ROLE[j.job_role])||j.job_role||"")+'</div><div class="owner"><strong>'+esc(fn)+'</strong></div><div class="muted small">'+esc(fmtPlace(j))+' · '+esc(fmtWhen(j))+' · '+esc(payTxt(j))+'</div></div>'+statTag(a.status)+'</div>'+acts+'</div>'; }).join("");
-  el("acc").innerHTML=availCard()+'<div id="ofIn"></div>'+h+'<h2 style="margin-top:28px">'+esc(t("saved_h"))+'</h2><div id="savedList">'+skel(1)+'</div>'+admSlot()+accFoot(); accDone();
+  el("acc").innerHTML=(myPhone?'':phoneBox())+accTabs(["prof","apps","of"])+
+    accPane("prof",availCard()+(myPhone?phoneBox():'')+admSlot()+accFoot())+
+    accPane("apps",h+'<h2 style="margin-top:28px">'+esc(t("saved_h"))+'</h2><div id="savedList">'+skel(1)+'</div>')+
+    accPane("of",'<div id="ofIn"></div>'); accDone();
   offersHtml(true).then(function(x){ var b=el("ofIn"); if(b) b.innerHTML=x; });
   await loadSaved(); renderSaved();
 }
@@ -1672,7 +1800,7 @@ function wkBanner(){
 async function renderWorkers(){
   if(!canHire()){ view="home"; return render(); }
   var cats=Object.keys(CAT);
-  el("main").innerHTML='<button type="button" class="backbtn" data-act="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'+esc(t("back"))+'</button><section class="wkhero"><h1 class="wkh">'+esc(t("wk_h1"))+' <span>'+esc(t("wk_h2"))+'</span></h1><p>'+esc(t("wk_p"))+'</p>'+
+  el("main").innerHTML='<button type="button" class="backbtn" data-act="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'+esc(t("back"))+'</button><section class="wkhero nwk"><h1 class="wkh">'+esc(t("wk_h1"))+' <span>'+esc(t("wk_h2"))+'</span></h1><p>'+esc(t("wk_p"))+'</p>'+
     '<div class="two wkfil"><div><label for="wkc">'+esc(t("what"))+'</label><select id="wkc"><option value="">'+esc(t("wk_all_cat"))+'</option>'+cats.map(function(c){ return '<optgroup label="'+esc(L(CAT[c]))+'"><option value="c:'+c+'"'+(WKF.sel==="c:"+c?" selected":"")+'>'+esc(t("wk_all_in").replace("{c}",L(CAT[c])))+'</option>'+(CAT[c].roles||[]).filter(function(r){ return ROLE[r]; }).map(function(r){ return '<option value="r:'+r+'"'+(WKF.sel==="r:"+r?" selected":"")+'>'+esc(L(ROLE[r]))+'</option>'; }).join("")+'</optgroup>'; }).join("")+'</select></div>'+
     '<div><label for="wkcity">'+esc(t("city"))+'</label><select id="wkcity"><option value="">'+esc(t("all_kos"))+'</option>'+Object.keys(CITY).sort(function(a,b){ return L(CITY[a]).localeCompare(L(CITY[b])); }).map(function(c){ return '<option value="'+c+'"'+(WKF.city===c?" selected":"")+'>'+esc(L(CITY[c]))+'</option>'; }).join("")+'</select></div></div>'+
     '<div class="chips wkchips">'+["today","week","month","long"].map(function(x){ return '<button type="button" class="chip" aria-pressed="'+(WKF.type===x)+'" data-act="wkt" data-id="'+x+'">'+esc(L(AVT[x]))+'</button>'; }).join("")+'<button type="button" class="chip" aria-pressed="'+!!WKF.stu+'" data-act="wkstu">'+esc(t("wk_stu"))+'</button></div></section>'+
@@ -1686,16 +1814,18 @@ async function loadWorkers(){
   if(r.error){ box.innerHTML='<div class="msg err">'+esc(/not allowed|function|schema/i.test(r.error.message)?t("wk_err"):errText(r.error))+'</div>'; return; }
   WKL=(r.data||[]).filter(function(w){ return !(w.age<18&&((WKF.cat&&ADULT_CAT.indexOf(WKF.cat)>=0)||(WKF.role&&ADULT.indexOf(WKF.role)>=0))); }); WKMAP={}; WKL.forEach(function(w){ WKMAP[w.id]=w; });
   el("wkcount").textContent=(WKL.length===1?t("wk_av1"):t("wk_avn").replace("{n}",WKL.length));
-  box.innerHTML=WKL.length?WKL.map(wkCard).join(""):'<div class="card"><p class="muted" style="margin:0">'+esc(t("wk_none"))+'</p></div>';
+  box.classList.toggle("wkgrid",!!WKL.length); box.innerHTML=WKL.length?WKL.map(wkCard).join(""):'<div class="card"><p class="muted" style="margin:0">'+esc(t("wk_none"))+'</p></div>';
 }
 function wkPhoto(w,cls){ return w.photo_url?'<img class="'+cls+'" src="'+esc(w.photo_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':avatar(w.name,null,cls); }
 function wkCard(w){
-  var sk=(w.skills||[]).slice(0,3).map(function(c){ return '<span class="tg">'+esc(L(SHORT[c]||CAT[c])||c)+'</span>'; }).join("");
+  var sk=(w.skills||[]).slice(0,1).map(function(c){ return '<span class="tg">'+esc(L(SHORT[c]||CAT[c])||c)+'</span>'; }).join("");
   var meta=[w.age?w.age+" "+t("years"):"",L(CITY[w.city])||"",w.student?t("student"):""].filter(Boolean).join(" · ");
   var score=w.reviews>0?'<span class="rate">★ '+Number(w.stars).toFixed(1)+' ('+w.reviews+')</span>':'<span class="muted small">'+esc(w.jobs_done>0?(w.jobs_done==1?t("wk_job1"):t("wk_jobs").replace("{n}",w.jobs_done)):t("wk_new"))+'</span>';
-  return '<article class="card wkc" data-act="wkopen" data-id="'+w.id+'"><div class="wkhd">'+wkPhoto(w,"wkav")+'<div><div class="wknm">'+esc(w.name)+'</div><div class="muted small">'+esc(meta)+'</div><div class="wkbad">'+(w.verified?vfTag():"")+(w.complete?cplTag():"")+'</div></div></div>'+
-    '<div class="wktags">'+avTag(w.avail_type)+sk+'</div>'+dBadges(w,3)+
-    '<div class="wkft">'+score+'<button type="button" class="btn sm" data-act="wkoffer" data-id="'+w.id+'">'+esc(t("wk_offer"))+'</button></div></article>';
+  var meta2=[w.age?w.age+" "+t("years"):"",L(CITY[w.city])||""].filter(Boolean).join(" · ");
+  var prof=(w.skills||[]).slice(0,1).map(function(c){ return esc(L(SHORT[c]||CAT[c])||c); }).join("");
+  return '<article class="card wkc g" data-act="wkopen" data-id="'+w.id+'">'+wkPhoto(w,"wkav gp")+'<div class="wknm">'+esc(w.name)+(w.verified?' <span class="vfi" title="'+esc(t("verified"))+'">✓</span>':'')+'</div><div class="muted small">'+esc(meta2)+'</div>'+
+    (prof?'<div class="wkpf">'+prof+'</div>':'')+(w.avail_type&&AVT[w.avail_type]?'<div class="wkdot">'+esc(t("wk_avail_"+w.avail_type))+'</div>':'')+
+    '<div class="wksc">'+score+'</div><button type="button" class="btn sm" data-act="wkoffer" data-id="'+w.id+'">'+esc(t("wk_offer"))+'</button></article>';
 }
 function openWorker(id){
   var w=WKMAP[id]; if(!w) return;
@@ -1906,10 +2036,12 @@ document.addEventListener("click",async function(e){
   if(k==="helpprice"){ openHelp("faq"); var pd=document.querySelector("#hPane details"); if(pd) pd.open=true; return; }
   if(k==="gojobs"){ if(view!=="home"||editing){ goHome(); } setTimeout(toBoard,50); return; }
   if(k==="ntclose"){ el("notifDlg").close(); return; }
+  if(k==="tojobs"){ toBoard(); return; }
   if(k==="ntgo"){ el("notifDlg").close();
     if(a.getAttribute("data-kind")==="name_fix"&&profile){ HOLD_UNTIL=Date.now()+600; editing=true; render(); toTop(); setTimeout(function(){ var n=el("pn"); if(n){ n.focus(); n.select(); } },120); return; }
     if(a.getAttribute("data-kind")==="prof_fill"&&profile){ HOLD_UNTIL=Date.now()+600; pfGo(pfMiss(myDet)[0]||"about"); return; }
     if(a.getAttribute("data-kind")==="newjob"&&id){ DEEP=id; editing=false; view="home"; render(); toTop(); return; }
+    if(profile){ var nk=a.getAttribute("data-kind")||""; ACC_TAB[profile.role]=/offer|of_/.test(nk)?"of":(profile.role==="worker"?"apps":"jobs"); try{ sessionStorage.setItem("ej_acctab_"+profile.role,ACC_TAB[profile.role]); }catch(_){} }
     editing=false; view="account"; render(); toTop(); return; }
   if(k==="google"){ googleIn(a); return; }
   if(k==="pwtab"){ pwTab(a.dataset.m); return; }
