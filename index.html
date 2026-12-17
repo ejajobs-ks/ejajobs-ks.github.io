@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="sq"><head><script>document.documentElement.setAttribute("data-theme","light")</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ercqsqqfvccpwbpjmcls.supabase.co; connect-src 'self' https://ercqsqqfvccpwbpjmcls.supabase.co wss://ercqsqqfvccpwbpjmcls.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://ercqsqqfvccpwbpjmcls.supabase.co; connect-src 'self' https://ercqsqqfvccpwbpjmcls.supabase.co wss://ercqsqqfvccpwbpjmcls.supabase.co https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Eja Jobs – Punë ditore, javore dhe mujore në Kosovë</title>
 <meta name="description" content="Punë ditore, javore dhe mujore në gjithë Kosovën. Firmat dhe personat privatë postojnë punë, punëtorët aplikojnë falas.">
@@ -2452,4 +2452,5 @@ document.addEventListener("click",async function(e){
     a.disabled=true; var r3=await db.from("jobs").delete().eq("id",id); if(r3.error) alertBox(errText(r3.error)); renderAccount(); }
 });
 boot().catch(function(e){ el("main").innerHTML='<div class="msg err">'+esc(errText(e))+'</div>'; });
-</script></body></html>
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dae0346742af422c98637d46cb3bdc80"}'></script><!-- End Cloudflare Web Analytics -->
+</body></html>
