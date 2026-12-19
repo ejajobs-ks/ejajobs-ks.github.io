@@ -2186,7 +2186,7 @@ function openWorker(id){
   el("dlgBody").innerHTML='<div class="wkp"><div class="wkhd">'+wkPhoto(w,"wkav lg")+'<div><h2 style="margin:0">'+esc(w.name)+'</h2><div class="muted small">'+esc([w.age?w.age+" "+t("years"):"",L(CITY[w.city])||"",w.student?t("student"):""].filter(Boolean).join(" · "))+'</div><div class="wkbad">'+avTag(w.avail_type)+(w.verified?vfTag():"")+(w.complete?cplTag():"")+'</div></div></div>'+
     '<div class="wkst"><div><b>'+(w.reviews>0?"★ "+Number(w.stars).toFixed(1):"–")+'</b><span>'+esc(w.reviews+" "+t(w.reviews==1?"wk_rev1":"wk_rev"))+'</span></div><div><b>'+esc(String(w.jobs_done||0))+'</b><span>'+esc(t("wk_done"))+'</span></div><div><b>'+esc(w.experience?"✓":"–")+'</b><span>'+esc(t("wk_exp"))+'</span></div></div>'+
     (w.about_me?'<h3 class="jd-sec">'+esc(t("pf_about"))+'</h3><p class="wkbox">'+esc(w.about_me)+'</p>':'')+
-    ((w.skills||[]).length?'<h3 class="jd-sec">'+esc(t("wk_does"))+'</h3><div class="wktags">'+(w.skills||[]).filter(function(c){ return ROLE[c]; }).map(function(c){ return '<span class="tg">'+esc(L(ROLE[c]))+'</span>'; }).join("")+'</div>':'')+
+    (function(){ var tags=(w.skills||[]).filter(function(c){ return ROLE[c]; }); return tags.length?'<h3 class="jd-sec">'+esc(t("wk_does"))+'</h3><div class="wktags">'+tags.map(function(c){ return '<span class="tg">'+esc(L(ROLE[c]))+'</span>'; }).join("")+'</div>':''; })()+
     (days||sh?'<h3 class="jd-sec">'+esc(t("wk_when"))+'</h3>'+days+(sh?'<p class="muted small" style="margin:6px 0 0">'+esc(sh)+'</p>':''):'')+
     '<h3 class="jd-sec">'+esc(t("wk_data"))+'</h3>'+dBadges(w)+dGrid(w,cities)+
     '<p class="jd-lock">'+LOCK_I+'<span>'+esc(t("wk_lock").replace("{n}",w.name))+'</span></p>'+
@@ -2195,7 +2195,7 @@ function openWorker(id){
 }
 function openOffer(id){
   var w=WKMAP[id]; if(!w) return;
-  var roles=[]; (w.skills||[]).forEach(function(c){ (CAT[c]&&CAT[c].roles||[]).forEach(function(r){ if(ROLE[r]&&roles.indexOf(r)<0&&!(w.age<18&&ADULT.indexOf(r)>=0)) roles.push(r); }); });
+  var roles=[]; (w.skills||[]).forEach(function(c){ var list=ROLE[c]?[c]:(CAT[c]&&CAT[c].roles||[]); list.forEach(function(r){ if(ROLE[r]&&roles.indexOf(r)<0&&!(w.age<18&&ADULT.indexOf(r)>=0)) roles.push(r); }); });
   if(!roles.length) roles=Object.keys(ROLE).filter(function(r){ return !(w.age<18&&ADULT.indexOf(r)>=0); });
   if(WKF.role&&roles.indexOf(WKF.role)>=0){ roles.splice(roles.indexOf(WKF.role),1); roles.unshift(WKF.role); }
   var place=profile&&profile.name?profile.name+", "+(L(CITY[profile.city])||""):"";
