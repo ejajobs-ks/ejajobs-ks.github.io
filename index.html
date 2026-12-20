@@ -1405,8 +1405,7 @@ window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); I
 window.addEventListener("appinstalled",function(){ INSTEV=null; showInst(); });
 if("serviceWorker" in navigator&&location.protocol==="https:"){ window.addEventListener("load",function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); }); }
 /* "Punetore te lire" del pas punes se dyte ne liste */
-function placeWk(){ var l=el("list"); if(!l||!NHWK||el("nhWkBox")) return; var c=l.querySelectorAll(".card.job"); var d=document.createElement("div"); d.id="nhWkBox"; d.innerHTML=NHWK;
-  if(c.length>=2) c[1].after(d); else l.appendChild(d); if(WKN>=30){ var w2=el("nhW2"); if(w2) w2.textContent=WKN; } }
+
 function renderBoard(){ renderBoard0(); }
 function renderBoard0(){
   if(!el("list")) return;
@@ -1847,11 +1846,7 @@ function phoneBox(){
     :'<form id="fPhone" class="card" style="max-width:520px"><p class="role">'+esc(t("add_phone"))+'</p><p class="muted small">'+esc(t("phone_note"))+'</p><label for="ph2">'+esc(t("phone"))+'</label><input id="ph2" type="tel" required minlength="8" maxlength="20" placeholder="044 123 456"><div id="m4"></div><button class="btn" type="submit" style="margin-top:14px">'+esc(t("save"))+'</button></form>';
 }
 var EMP=null;
-function mailBox(){
-  if(!EMP) return "";
-  var def=(me&&me.email&&!/@tel\.ejajobs\.com$/i.test(me.email))?me.email:"", v=EMP.email||def, on=EMP.apps!==false;
-  return '<form id="fMail" class="card" style="max-width:520px"><p class="role">'+BELL_I+' '+esc(t("ema_h"))+'</p><p class="muted small">'+esc(t("ema_p"))+'</p><label for="emA">'+esc(t("ema_lbl"))+'</label><input id="emA" type="email" maxlength="120" autocomplete="email" placeholder="info@firma.com" value="'+esc(v)+'"><label class="ntog" style="margin:12px 0 0"><span><b>'+esc(t("ema_on"))+'</b></span><input type="checkbox" id="emOn"'+(on?" checked":"")+'></label><div id="m9"></div><button class="btn" type="submit" style="margin-top:14px">'+esc(t("save"))+'</button></form>';
-}
+
 async function saveMail(btn){
   var v=el("emA").value.trim(), on=el("emOn").checked;
   if(v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ msg(el("m9"),t("ema_bad")); return; }
@@ -2150,10 +2145,7 @@ function cplTag(){ return '<span class="tag cpl">'+esc(t("wk_complete"))+'</span
 function vfTag(){ return '<span class="tag">✓ '+esc(t("verified"))+'</span>'; }
 function avTag(ty){ return ty&&AVT[ty]?'<span class="tag avt">'+esc(t("wk_avail_"+ty))+'</span>':''; }
 function goWorkers(){ if(!me){ setIntent("hire"); openLogin(); return; } if(!canHire()){ alertBox(t("wk_only")); return; } closeDlgHold(); editing=false; view="workers"; render(); toTop(); }
-function wkBanner(){
-  if(me&&profile&&profile.role==="worker") return "";
-  return '<section class="wkban"><div><b>'+esc(t("wk_ban_h"))+'</b><span>'+esc(t("wk_ban_p"))+'</span></div><button type="button" class="btn" data-act="workers">'+esc(t("wk_ban_btn"))+'</button></section>';
-}
+
 async function renderWorkers(){
   if(!canHire()){ view="home"; return render(); }
   var cats=Object.keys(CAT);
