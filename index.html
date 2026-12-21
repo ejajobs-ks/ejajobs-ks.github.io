@@ -905,7 +905,7 @@ async function ratingsFor(ids){ var m={}; ids=uniq(ids); if(!ids.length) return 
     Promise.resolve(db.from("offer_reviews").select("target_id,stars").in("target_id",ids)).catch(function(){ return {data:[]}; })]);
   var r=q[0], r2=(q[1]&&!q[1].error)?q[1]:{data:[]};
   (r.data||[]).concat(r2.data||[]).forEach(function(x){ var o=m[x.target_id]||(m[x.target_id]={n:0,s:0}); o.n++; o.s+=x.stars; }); return m; }
-function rate(o){ return o?'<span class="rate">★ '+(o.s/o.n).toFixed(1)+' ('+o.n+')</span>':''; }
+function rate(o){ return o?'<span class="rate">★ '+(o.s/o.n).toFixed(1)+' ('+(+o.n||0)+')</span>':''; }
 async function phonesFor(ids){ var m={}; ids=uniq(ids); if(!ids.length) return m;
   var r=await db.from("contacts").select("*").in("id",ids);
   (r.data||[]).forEach(function(x){ m[x.id]=x; }); return m; }
@@ -1886,15 +1886,8 @@ function phoneBox(){
   return myPhone?'<p class="muted small">'+esc(t("your_phone"))+': '+esc(myPhone)+'</p>'
     :'<form id="fPhone" class="card" style="max-width:520px"><p class="role">'+esc(t("add_phone"))+'</p><p class="muted small">'+esc(t("phone_note"))+'</p><label for="ph2">'+esc(t("phone"))+'</label><input id="ph2" type="tel" required minlength="8" maxlength="20" placeholder="044 123 456"><div id="m4"></div><button class="btn" type="submit" style="margin-top:14px">'+esc(t("save"))+'</button></form>';
 }
-var EMP=null;
 
-async function saveMail(btn){
-  var v=el("emA").value.trim(), on=el("emOn").checked;
-  if(v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ msg(el("m9"),t("ema_bad")); return; }
-  btn.disabled=true; var r=await db.from("email_prefs").upsert({id:me.id,email:v||null,apps:on}); btn.disabled=false;
-  if(r.error){ msg(el("m9"),errText(r.error)); return; }
-  EMP={email:v||null,apps:on}; ejToast(t("ema_ok"));
-}
+
 async function myReviews(){ var m={}; var r=await db.from("reviews").select("job_id,target_id").eq("author_id",me.id); (r.data||[]).forEach(function(x){ m[x.job_id+"|"+x.target_id]=1; }); return m; }
 var ACC_KEEP=false, ACC_Y=0;
 var ACC_TAB={};
@@ -2065,7 +2058,7 @@ function repostJob(id){
   var set=function(eid,v){ var x=el(eid); if(x&&v!=null&&v!==""){ x.value=String(v); } };
   var fire=function(eid){ var x=el(eid); if(x) x.dispatchEvent(new Event("change",{bubbles:true})); };
   set("jt",j.job_type); fire("jt");
-  if(el("jr")&&el("jr").querySelector('option[value="'+j.job_role+'"]')) el("jr").value=j.job_role;
+  if(el("jr")&&ROLE[j.job_role]&&el("jr").querySelector('option[value="'+j.job_role+'"]')) el("jr").value=j.job_role;
   if(j.time_from) set("jf",String(j.time_from).slice(0,5));
   if(el("jo")) el("jo").value=j.time_to?String(j.time_to).slice(0,5):"";
   set("ju",j.unit);
@@ -2236,7 +2229,7 @@ function wkCard(w){
   var meta=[w.age?w.age+" "+t("years"):"",L(CITY[w.city])||"",w.student?t("student"):""].filter(Boolean).join(" · ");
   var sk=(w.skills||[]).filter(function(c){ return ROLE[c]; }).slice(0,3).map(function(c){ return '<span>'+esc(L(ROLE[c]))+'</span>'; }).join("");
   var av=w.avail_type&&AVT[w.avail_type];
-  var score=w.reviews>0?'<span class="rate">★ '+Number(w.stars).toFixed(1)+' ('+w.reviews+')</span>':'<span class="muted small">'+esc(w.jobs_done>0?(w.jobs_done==1?t("wk_job1"):t("wk_jobs").replace("{n}",w.jobs_done)):t("wk_new"))+'</span>';
+  var score=w.reviews>0?'<span class="rate">★ '+Number(w.stars).toFixed(1)+' ('+(+w.reviews||0)+')</span>':'<span class="muted small">'+esc(w.jobs_done>0?(w.jobs_done==1?t("wk_job1"):t("wk_jobs").replace("{n}",w.jobs_done)):t("wk_new"))+'</span>';
   var ab=String(w.about||"").trim();
   return '<article class="card wkc w9" data-act="wkopen" data-id="'+w.id+'"><div class="top"><span class="ph9'+(av?" on":"")+'">'+wkPhoto(w,"wkav")+'</span><div class="tx">'+
     '<h3>'+esc(w.name)+(w.verified?'<span class="vf" title="'+esc(t("verified"))+'">✓</span>':'')+'</h3><div class="m">'+esc(meta)+'</div>'+
@@ -2398,7 +2391,6 @@ document.addEventListener("submit",function(e){
   else if(f.id==="fTerms") acceptTerms(b);
   else if(f.id==="fJob") postJob(b);
   else if(f.id==="fPhone") savePhone(b);
-  else if(f.id==="fMail") saveMail(b);
   else if(f.id==="fPw") pwLogin(b);
   else if(f.id==="fQp") sendQuickPost();
   else if(f.id==="fOffer") sendOffer(f,b);
