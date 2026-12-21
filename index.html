@@ -735,7 +735,7 @@ body{padding-bottom:0!important}.wrap{padding-bottom:0!important}#foot{margin-bo
 .ap9 .cd i{width:6px;height:6px;border-radius:50%;background:var(--p9acc)}
 .mj9 .person.p9{position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--p9ln);margin-top:8px}
 .mj9 .pa9{position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--fd);background:var(--p9pill);color:var(--p9payt)}
-.mj9 .person .btn{border-radius:10px}
+.mj9 .person .btn{border-radius:10px}.mj9 .person .dbadges{gap:5px;margin-top:8px}.mj9 .person .dbadge{font-size:12px;font-weight:600;padding:4px 9px;gap:4px;background:var(--p9pill);color:var(--p9tx)}.mj9 .person .dbadge svg{width:13px;height:13px}.mj9 .person .dsk{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--p9mu);line-height:1.4}.mj9 .person .dmore{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;padding:0;min-height:0;border:0;background:none;color:var(--p9payt);text-decoration:underline;text-underline-offset:3px}.mj9 .person .ptel{margin:10px 0 0;font-size:14px}.mj9 .person .cbtns{gap:6px;margin-top:6px}.mj9 .person .cbtn{min-height:34px;padding:5px 9px;border-radius:10px;font-size:13px;gap:4px;flex:none}.mj9 .person .cbtns{align-items:center}.mj9 .person .cbtn svg{width:15px;height:15px}.mj9 .person .btn.sm{min-height:34px;padding:6px 14px;font-size:13px}
 .mj9 .dl9{margin-top:8px;padding-top:10px;border-top:1px solid var(--p9ln);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .mj9 .dl9 .link{font-size:13px}
 .card.em9{border:1px dashed var(--p9ln);background:var(--p9card);border-radius:16px;padding:16px;box-shadow:none}.em9 p{margin:0 0 12px;color:var(--p9mu)}
@@ -929,7 +929,7 @@ function dGrid(d,extra){ if(!d) return ""; var ab=d.abilities||[], c=[];
   return (c.length||o)?'<div class="dgrid">'+c.join("")+o+'</div>':""; }
 function detLine(d){ if(!d) return ""; var a=[], rows=[];
   if(d.birth_year) a.push((new Date().getFullYear()-d.birth_year)+" "+t("years"));
-  if(d.student) a.push(t("student"));
+  if(d.student&&!dBadges(d)) a.push(t("student"));
   var h=a.length?'<p class="small muted" style="margin:6px 0 0">'+esc(a.join(" · "))+'</p>':'';
   var edu=[L(EDU[d.edu_level]),d.edu_field].filter(Boolean).join(", "), ab=[names(ABIL,d.abilities),d.other_skills].filter(Boolean).join(", ");
   if(edu) rows.push([t("f_edu"),edu]);
@@ -948,13 +948,13 @@ function intlPhone(v){ var d=String(v||"").replace(/[^0-9+]/g,"");
   return "383"+d; }
 var IC_TEL='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.900v3a2 2 0 01-2.200 2 19.800 19.800 0 01-8.600-3.100 19.500 19.500 0 01-6-6A19.800 19.800 0 012.100 4.200 2 2 0 014.100 2h3a2 2 0 012 1.700c.1.900.4 1.800.7 2.700a2 2 0 01-.5 2.100L8.100 9.800a16 16 0 006 6l1.300-1.300a2 2 0 012.100-.4c.9.300 1.800.6 2.700.7A2 2 0 0122 16.900z"/></svg>';
 var IC_MSG='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 01-12.300 7.500L3 21l2-5.500A8.400 8.400 0 1121 11.500z"/></svg>';
-function phoneLine(c,j){ c=c||{}; var ph=c.phone, n=intlPhone(ph);
+function phoneLine(c,j,extra){ c=c||{}; extra=extra||""; var ph=c.phone, n=intlPhone(ph);
   var txt=t("wa_msg").replace("{n}",(profile&&profile.name)||"").replace("{j}",j?(L(ROLE[j.job_role])||j.job_role||"")+(fmtWhen(j)?" ("+fmtWhen(j)+")":""):"");
-  var h=ph?'<p style="margin:10px 0 0">'+esc(t("tel"))+': <strong>'+esc(ph)+'</strong></p><div class="cbtns">'+
+  var h=ph?'<p class="ptel" style="margin:10px 0 0">'+esc(t("tel"))+': <strong>'+esc(ph)+'</strong></p><div class="cbtns">'+
     '<a class="cbtn" href="tel:'+esc(cleanPhone(ph))+'">'+IC_TEL+esc(t("call"))+'</a>'+
     '<a class="cbtn wa" href="https://wa.me/'+n+'?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">'+IC_MSG+'WhatsApp</a>'+
-    '<a class="cbtn vb" href="viber://chat?number=%2B'+n+'&draft='+encodeURIComponent(txt)+'">'+IC_MSG+'Viber</a></div>'
-    :'<p class="muted small" style="margin:10px 0 0">'+esc(t("no_tel"))+'</p>';
+    '<a class="cbtn vb" href="viber://chat?number=%2B'+n+'&draft='+encodeURIComponent(txt)+'">'+IC_MSG+'Viber</a>'+extra+'</div>'
+    :'<p class="muted small" style="margin:10px 0 0">'+esc(t("no_tel"))+'</p>'+(extra?'<div class="cbtns">'+extra+'</div>':'');
   if(c.contact_person) h+='<p class="small" style="margin:4px 0 0">'+esc(t("f_contact"))+': '+esc(c.contact_person)+'</p>';
   if(c.address) h+='<p class="small" style="margin:4px 0 0">'+esc(t("f_addr"))+': '+esc(c.address)+'</p>';
   return h; }
@@ -1910,8 +1910,8 @@ async function renderAccount(){
         var nm=(a.worker&&a.worker.name)||t("worker"), k=j.id+"|"+a.worker_id, acts="";
         if(a.status==="pending") acts='<div style="margin-top:10px"><button class="btn sm" data-act="setapp" data-id="'+a.id+'" data-st="accepted">'+esc(t("accept"))+'</button> <button class="btn alt sm" data-act="setapp" data-id="'+a.id+'" data-st="rejected">'+esc(t("reject"))+'</button></div>';
         if(a.status==="accepted"){
-          acts=phoneLine(ph[a.worker_id],j)+'<div style="margin-top:10px">'+
-            (mine[k]?'<span class="tag">'+esc(t("reviewed"))+'</span>':'<button class="btn sm" data-act="review" data-job="'+j.id+'" data-target="'+a.worker_id+'" data-name="'+esc(nm)+'">'+esc(t("review"))+'</button>')+'</div>';
+          acts=phoneLine(ph[a.worker_id],j,
+            mine[k]?'<span class="tag">'+esc(t("reviewed"))+'</span>':'<button class="btn sm" data-act="review" data-job="'+j.id+'" data-target="'+a.worker_id+'" data-name="'+esc(nm)+'">'+esc(t("review"))+'</button>');
         }
         return '<div class="person p9"><span class="pa9">'+esc((nm||"?").charAt(0).toUpperCase())+'</span><strong>'+esc(nm)+'</strong> '+rate(rt[a.worker_id])+' <span class="muted small">'+esc((a.worker&&L(CITY[a.worker.city]))||"")+'</span><br>'+statTag(a.status)+
           detLine(det[a.worker_id])+acts+'</div>';
