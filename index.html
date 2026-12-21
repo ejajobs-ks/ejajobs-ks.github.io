@@ -1418,13 +1418,13 @@ async function pushEnable(btn){
     var reg=await navigator.serviceWorker.ready, sub=await reg.pushManager.getSubscription();
     if(!sub){ var kr=await fetch(PUSH_FN,{headers:{apikey:SUPABASE_KEY}}); var kj=await kr.json(); if(!kj||!kj.key) throw new Error("key"); sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(kj.key)}); }
     if(!(await pushSave(sub))) throw new Error("save");
-    PUSH_ON=true; ejToast(t("push_ok_t")); drawPush();
+    PUSH_ON=true; try{ localStorage.setItem("ej_push_u",me.id); }catch(_){} ejToast(t("push_ok_t")); drawPush();
   }catch(e){ alertBox(t("push_err")); }
   finally{ if(btn) btn.disabled=false; }
 }
-async function pushDisable(){ var sub=await pushSub(); if(sub){ try{ await db.rpc("remove_push_sub",{p_endpoint:sub.endpoint}); }catch(_){} try{ await sub.unsubscribe(); }catch(_){} } PUSH_ON=false; drawPush(); }
+async function pushDisable(){ var sub=await pushSub(); if(sub){ try{ await db.rpc("remove_push_sub",{p_endpoint:sub.endpoint}); }catch(_){} try{ await sub.unsubscribe(); }catch(_){} } try{ localStorage.removeItem("ej_push_u"); }catch(_){} PUSH_ON=false; drawPush(); }
 /* Pas hyrjes: nëse ky telefon i ka lejuar njoftimet, lidhet me llogarinë që hyri. */
-async function pushSync(){ if(!me||!pushOk()||Notification.permission!=="granted"){ PUSH_ON=false; return; } var sub=await pushSub(); PUSH_ON=!!sub; if(sub){ try{ await pushSave(sub); }catch(_){} } }
+async function pushSync(){ if(!me||!pushOk()||Notification.permission!=="granted"){ PUSH_ON=false; return; } var sub=await pushSub(), u=null; try{ u=localStorage.getItem("ej_push_u"); }catch(_){} if(sub&&u!==me.id){ try{ await sub.unsubscribe(); }catch(_){} sub=null; } PUSH_ON=!!sub; if(sub){ try{ await pushSave(sub); }catch(_){} } }
 function pushClosed(){ try{ return Date.now()-(+localStorage.getItem("ej_push_x")||0)<1000*60*60*24*21; }catch(_){ return false; } }
 function pushHTML(home){
   if(!me||!profile) return "";
@@ -2504,7 +2504,7 @@ document.addEventListener("click",async function(e){
   else if(k==="helpclose") el("helpDlg").close();
   else if(k==="login") openLogin();
   else if(k==="close") el("dlg").close();
-  else if(k==="logout"){ try{ var psb=await pushSub(); if(psb) await db.rpc("remove_push_sub",{p_endpoint:psb.endpoint}); }catch(_){} PUSH_ON=false; me=null; profile=null; myDet={}; myCon={}; myPhone=null; isAdmin=false; editing=false; SAVED={}; NOTIF=[]; NT_OK=false; TERMS_OK=true; view="home"; await db.auth.signOut(); render(); toTop(); }
+  else if(k==="logout"){ try{ var psb=await pushSub(); if(psb){ await db.rpc("remove_push_sub",{p_endpoint:psb.endpoint}); await psb.unsubscribe(); } localStorage.removeItem("ej_push_u"); }catch(_){} PUSH_ON=false; me=null; profile=null; myDet={}; myCon={}; myPhone=null; isAdmin=false; editing=false; SAVED={}; NOTIF=[]; NT_OK=false; TERMS_OK=true; view="home"; await db.auth.signOut(); render(); toTop(); }
   else if(k==="account"){ if(el("jobDlg").open) el("jobDlg").close(); editing=false; view="account"; render(); toTop(); }
   else if(k==="home") goHome();
   else if(k==="more"){ showAll=true; renderBoard(); }
