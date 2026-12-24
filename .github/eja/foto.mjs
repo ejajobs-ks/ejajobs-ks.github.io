@@ -88,7 +88,6 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
 <title>${esc(title)}</title><meta name="robots" content="noindex"><meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Eja Jobs"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${SITE}/p/${id8}.html">
 <meta property="og:image" content="${img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0;url=${esc(go)}">
 </head><body><script>location.replace(${JSON.stringify(go)});</script><p><a href="${esc(go)}">Hape punën në Eja Jobs</a></p></body></html>
 `);
   m++;
