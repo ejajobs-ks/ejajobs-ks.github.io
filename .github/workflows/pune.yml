@@ -172,6 +172,8 @@ jobs:
           <p class="lead">Punë me ditë, me javë dhe me muaj në gjithë Kosovën. Apliko falas nga telefoni.</p>
           <div class="cta"><a class="btn" href="/">Hap Eja Jobs</a><a class="btn alt" href="/#llogaria">Posto punë falas</a></div>
           ${parts || '<div class="empty">Tani nuk ka punë të hapura. Punët e reja dalin çdo ditë në <a href="/">ejajobs.com</a>.</div>'}
+          <h2>Kërkime të shpeshta</h2><div class="chips">${NICHECHIPS}</div>
+          <h2>Punë sipas qytetit</h2><div class="chips">${CITYCHIPS}</div>
           </main>
           ${FOOTER}
           ${BEACON}
@@ -181,8 +183,10 @@ jobs:
 
           function sitemap(items) {
             const old = fs.existsSync(ROOT + '/sitemap.xml') ? rd('sitemap.xml') : '';
-            const keep = (old.match(/<url>[\s\S]*?<\/url>/g) || []).filter(u => !u.includes(SITE + '/pune/'));
             const day = ksToday();
+            const keep = (old.match(/<url>[\s\S]*?<\/url>/g) || []).filter(u => !u.includes(SITE + '/pune/') && !NICHE.some(n => u.includes(SITE + '/' + n.f + '<')))
+              .map(u => /\/pune-[a-z-]+\.html</.test(u) ? u.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${day}</lastmod>`) : u);
+            for (const n of NICHE) keep.push(`<url><loc>${SITE}/${n.f}</loc><lastmod>${day}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`);
             const add = [`<url><loc>${SITE}/pune/</loc><lastmod>${day}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`]
               .concat(items.map(it => `<url><loc>${SITE}/pune/${it.file}</loc><lastmod>${String(it.mod).slice(0, 10)}</lastmod><changefreq>daily</changefreq><priority>0.6</priority></url>`));
             return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${keep.concat(add).join('\n  ')}\n</urlset>\n`;
@@ -202,6 +206,106 @@ jobs:
             console.log('Faqe qytetesh të përditësuara:', n);
           }
 
+
+          // ---- Faqet e qyteteve/fushave: punet shkruhen brenda faqes, qe Google t'i lexoje ----
+          function card(it) {
+            return `<a class="job" href="/pune/${it.file}"><div class="r">${esc(it.role)}</div>${it.who ? `<div class="f">${esc(it.who)}</div>` : ''}<div class="l">${esc(it.where)}</div><div class="tags">${it.j.urgent ? '<span class="u">Urgjente</span>' : ''}<span class="p">${esc(it.pay)}</span><span>${esc(it.type)}</span></div></a>`;
+          }
+          function sortJobs(list) { return list.slice().sort((a, b) => (b.j.urgent ? 1 : 0) - (a.j.urgent ? 1 : 0) || String(base(b.j)).localeCompare(String(base(a.j)))); }
+          function matcher(filter) {
+            let m = filter.match(/^city=eq\.([a-z]+)$/); if (m) return it => it.j.city === m[1];
+            m = filter.match(/^job_role=in\.\(([^)]*)\)$/); if (m) { const set = new Set(m[1].split(',')); return it => set.has(it.j.job_role); }
+            return null;
+          }
+          const cntTxt = n => n === 1 ? '1 punë e hapur' : `${n} punë të hapura`;
+          function retitle(s, n) {
+            const suf = n ? ': ' + cntTxt(n) : '';
+            return s.replace(/<title>([^<]*?)(?:: \d+ punë (?:të hapura|e hapur))? \| Eja Jobs<\/title>/, (x, t) => `<title>${t}${suf} | Eja Jobs</title>`)
+                    .replace(/<meta property="og:title" content="([^"]*?)(?:: \d+ punë (?:të hapura|e hapur))? \| Eja Jobs">/, (x, t) => `<meta property="og:title" content="${t}${suf} | Eja Jobs">`);
+          }
+          const NICHE = [
+            { f: 'pune-me-dite.html', h: 'Punë me ditë në Kosovë', name: 'me ditë', test: it => it.j.job_type === 'd',
+              lead: 'Punë për një ditë ose disa orë në gjithë Kosovën: kamarier/e, ngarkim, pastrim, ndihmë në ndërtim dhe më shumë. Apliko falas nga telefoni.',
+              faq: [['Çfarë është puna me ditë?', 'Punë për një ditë ose disa orë. Data, ora dhe paga shkruhen te çdo shpallje.'], ['Kur hiqet puna ditore nga faqja?', 'Pasi të kalojë dita e punës, hiqet vetë.'], ['Sa kushton?', 'Për punëtorët është falas. Postimi i punëve është falas deri më 31 dhjetor 2026.']] },
+            { f: 'pune-ditore-prishtine.html', h: 'Punë ditore në Prishtinë', name: 'ditore në Prishtinë', test: it => it.j.job_type === 'd' && it.j.city === 'pr',
+              lead: 'Punë me ditë në Prishtinë: shiko punët e hapura për sot dhe ditët në vijim, dhe apliko falas nga telefoni.',
+              faq: [['Si aplikoj për punë ditore në Prishtinë?', 'Hap punën, shtyp Apliko dhe krijo profilin falas. Firma të shkruan nëse të pranon.'], ['Kur e marr numrin e firmës?', 'Numrat shfaqen vetëm kur oferta pranohet.'], ['Sa kushton?', 'Për punëtorët është falas.']] },
+            { f: 'pune-sot.html', h: 'Punë sot në Kosovë', name: 'për sot', test: it => it.j.job_type === 'd' && it.j.work_date === ksToday(),
+              lead: 'Punë që fillojnë sot në Kosovë. Lista përditësohet disa herë në ditë.',
+              faq: [['A ka punë për sot?', 'Punët për sot dalin këtu sapo postohen. Nëse lista është bosh, shiko punët me ditë për ditët në vijim.'], ['Si të gjej punëtor për sot?', 'Posto punën falas dhe shëno Urgjente, ose dërgoju ofertë direkt punëtorëve të lirë.']] },
+            { f: 'pune-per-studente.html', h: 'Punë për studentë në Kosovë', name: 'për studentë', test: it => !!it.j.students_ok,
+              lead: 'Punë që firmat i kanë shënuar si të përshtatshme për studentë: me ditë, me javë ose me muaj. Apliko falas.',
+              faq: [['Çfarë do të thotë "Për studentë"?', 'Firma e ka shënuar punën si të përshtatshme për studentë, p.sh. me orar të shkurtër ose në fundjavë.'], ['Sa kushton?', 'Për punëtorët është falas.']] },
+            { f: 'kamarier-prishtine.html', h: 'Punë si kamarier/e në Prishtinë', name: 'si kamarier/e në Prishtinë', test: it => it.j.city === 'pr' && ['waiter', 'wedwaiter', 'banakier'].includes(it.j.job_role),
+              lead: 'Punë si kamarier/e, kamarier/e dasme dhe banakier/e në Prishtinë: me ditë, me javë ose me muaj.',
+              faq: [['A ka punë kamarier/e me ditë?', 'Po. Shumë lokale dhe dasma kërkojnë kamarier/e për një ditë ose për fundjavë.'], ['Si aplikoj?', 'Hap punën, shtyp Apliko dhe krijo profilin falas.']] },
+          ];
+          const CITYCHIPS = '<a href="/pune-prishtine.html">Prishtinë</a><a href="/pune-prizren.html">Prizren</a><a href="/pune-peje.html">Pejë</a><a href="/pune-gjakove.html">Gjakovë</a><a href="/pune-ferizaj.html">Ferizaj</a><a href="/pune-gjilan.html">Gjilan</a><a href="/pune-mitrovice.html">Mitrovicë</a>';
+          const NICHECHIPS = NICHE.map(n => `<a href="/${n.f}">${esc(n.h.replace(' në Kosovë', ''))}</a>`).join('');
+          const FIELDCHIPS = (tpl.match(/<h2>Punë sipas fushës<\/h2><div class="chips">[\s\S]*?<\/div>/) || [''])[0];
+          function nichePage(n, list) {
+            const cnt = list.length;
+            const title = `${n.h}${cnt ? ': ' + cntTxt(cnt) : ''} | Eja Jobs`;
+            const desc = `${n.h}. ${n.lead}`.slice(0, 300);
+            const url = `${SITE}/${n.f}`;
+            const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: n.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+            return `<!doctype html>
+          <html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+          <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
+          <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}/og.jpg">
+          <meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+          ${CSP}
+          <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+          ${STYLE}
+          <script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>
+          </head><body>
+          ${HEADER}
+          <main>
+          <p class="crumb"><a href="/">Eja Jobs</a> / ${esc(n.h)}</p>
+          <h1>${esc(n.h)}</h1>
+          <p class="lead">${esc(n.lead)}</p>
+          <div class="cta"><a class="btn" href="/">Shiko të gjitha punët</a><a class="btn alt" href="/#llogaria">Posto punë falas</a></div>
+          <h2>Punët e hapura tani${cnt ? ` (${cnt})` : ''}</h2>
+          <div class="jobs">${cnt ? list.map(card).join('') : `<div class="empty">Tani nuk ka punë të hapura ${esc(n.name)}. Punët e reja dalin çdo ditë në <a href="/">ejajobs.com</a>.</div>`}</div>
+          <h2>Si funksionon</h2><div class="two">
+          <div class="box"><h3>Për punëtorët</h3><ol><li>Krijo profilin falas me profesionet dhe ditët kur je i lirë.</li><li>Apliko për punë me një shtypje.</li><li>Ose prit ofertë direkt nga firmat. Numri yt shfaqet vetëm kur e pranon ofertën.</li></ol></div>
+          <div class="box"><h3>Për firmat</h3><ol><li>Posto punën falas deri më 31 dhjetor 2026.</li><li>Shiko punëtorët e lirë para se të postosh.</li><li>Dërgo ofertë direkt dhe merr numrin pasi punëtori e pranon.</li></ol></div></div>
+          <h2>Pyetje të shpeshta</h2>
+          ${n.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+          <h2>Kërkime të shpeshta</h2><div class="chips">${NICHECHIPS}</div>
+          ${FIELDCHIPS}
+          <h2>Punë sipas qytetit</h2><div class="chips">${CITYCHIPS}</div>
+          </main>
+          ${FOOTER}
+          ${BEACON}
+          </body></html>
+          `;
+          }
+          function injectPages(items) {
+            let n = 0;
+            for (const f of fs.readdirSync(ROOT)) {
+              if (!/^pune-[a-z-]+\.html$/.test(f) || NICHE.some(x => x.f === f)) continue;
+              let s = rd(f), o = s;
+              const fm = s.match(/FILTER="([^"]*)"/); const test = fm && matcher(fm[1]); if (!test) continue;
+              const list = sortJobs(items.filter(test)).slice(0, 20);
+              if (list.length) {
+                s = s.replace(/(<div class="jobs" id="jobs">)[\s\S]*?(<\/div>\n<p class="more">)/, (x, a, b) => a + list.map(card).join('') + b);
+                s = s.replace(/<span id="cnt">[^<]*<\/span>/, `<span id="cnt"> (${list.length})</span>`);
+              } else {
+                s = s.replace(/(<div class="jobs" id="jobs">)[\s\S]*?(<\/div>\n<p class="more">)/, (x, a, b) => a + '<div class="sk"></div><div class="sk"></div><div class="sk"></div>' + b);
+                s = s.replace(/<span id="cnt">[^<]*<\/span>/, '<span id="cnt"></span>');
+              }
+              s = retitle(s, list.length);
+              s = s.replace('.catch(function(){ box.innerHTML=', '.catch(function(){ if(box.querySelector(".job")) return; box.innerHTML=');
+              const block = `<!--eja-kerkime--><h2>Kërkime të shpeshta</h2><div class="chips">${NICHECHIPS}</div><!--/eja-kerkime-->`;
+              s = s.includes('<!--eja-kerkime-->') ? s.replace(/<!--eja-kerkime-->[\s\S]*?<!--\/eja-kerkime-->/, block) : s.replace('</main>', block + '\n</main>');
+              if (s !== o) { fs.writeFileSync(ROOT + '/' + f, s); n++; }
+            }
+            for (const nd of NICHE) fs.writeFileSync(ROOT + '/' + nd.f, nichePage(nd, sortJobs(items.filter(nd.test)).slice(0, 30)));
+            console.log('Faqe qytetesh/fushash me punë brenda:', n, '| faqe të reja kërkimi:', NICHE.length);
+          }
+
           const { jobs, mode } = await load();
           console.log('Punë të lexuara:', jobs.length, 'mënyra:', mode);
           const dir = ROOT + '/pune';
@@ -214,11 +318,12 @@ jobs:
             const file = `${slug(role)}-${slug(CITY[j.city] || j.city)}${who ? '-' + slug(who) : ''}-${String(j.id).replace(/[^a-z0-9]/gi, '').slice(0, 8).toLowerCase()}.html`.replace(/-+/g, '-');
             fs.writeFileSync(`${dir}/${file}`, page(j, mode, file));
             const priv = mode === 'role' && (j.firm || {}).role === 'private' && !j.on_behalf_name;
-            items.push({ file, city: j.city, role, who, where: (CITY[j.city] || '') + (j.place && !priv ? ', ' + j.place : ''), pay: Number(j.pay) > 0 ? `${Number(j.pay)} ${UNIT[j.unit] || '€'}` : 'Paga me marrëveshje', type: TYPE[j.job_type] || '', mod: base(j) || new Date().toISOString() });
+            items.push({ j, file, city: j.city, role, who, where: (CITY[j.city] || '') + (j.place && !priv ? ', ' + j.place : ''), pay: Number(j.pay) > 0 ? `${Number(j.pay)} ${UNIT[j.unit] || '€'}` : 'Paga me marrëveshje', type: TYPE[j.job_type] || '', mod: base(j) || new Date().toISOString() });
           }
           fs.writeFileSync(`${dir}/index.html`, listPage(items));
           fs.writeFileSync(ROOT + '/sitemap.xml', sitemap(items));
           fixCityPages();
+          injectPages(items);
           console.log('Faqe punësh:', items.length);
 
           EJA_FUND
@@ -227,7 +332,7 @@ jobs:
         run: |
           git config user.name "Eja Jobs"
           git config user.email "info@ejajobs.com"
-          git add -A pune sitemap.xml pune-*.html
+          git add -A pune sitemap.xml pune-*.html kamarier-prishtine.html
           if git diff --cached --quiet; then echo "Asnjë ndryshim"; exit 0; fi
           git commit -m "Përditëso faqet e punëve"
           git push
