@@ -20,13 +20,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Pergatit fotot
+        run: npm i --no-save --no-audit --no-fund --prefix /tmp/eja @resvg/resvg-js@2.6.2 @expo-google-fonts/plus-jakarta-sans@0.4.2 || echo "Fotot do te kalohen"
       - name: Krijo faqet
-        run: node .github/eja/pune.mjs
+        run: |
+          node .github/eja/pune.mjs
+          node .github/eja/foto.mjs || echo "Fotot u kaluan"
       - name: Ruaj ndryshimet
         run: |
           git config user.name "Eja Jobs"
           git config user.email "info@ejajobs.com"
-          git add -A pune sitemap.xml pune-*.html kamarier-prishtine.html paga.html _paga.json
+          git add -A pune p sitemap.xml pune-*.html kamarier-prishtine.html paga.html _paga.json
           if git diff --cached --quiet; then echo "Asnjë ndryshim"; exit 0; fi
           git commit -m "Përditëso faqet e punëve"
           git push
