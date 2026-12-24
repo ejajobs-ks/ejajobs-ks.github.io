@@ -23,24 +23,44 @@ const fit = (t, max, big, small) => { let z = big; while (z > small && t.length 
 const cut = (t, n) => (t.length > n ? t.slice(0, n - 1).trim() + '…' : t);
 
 function cardSvg(d) {
-  const role = cut(d.role, 30), rs = fit(role, 1060, 112, 60);
-  const where = cut(d.city || 'Kosovë', 30), who = d.who ? cut(d.who, 40) : '';
-  const pw = Math.round(d.pay.length * 46 * 0.56 + 60), ww = Math.round(d.when.length * 34 * 0.58 + 52);
-  const urg = d.urgent ? '<rect x="70" y="138" width="200" height="54" rx="27" fill="#0E7A4D"/><text x="170" y="174" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="28" fill="#FFFFFF">Urgjente</text>' : '';
-  const ry = d.urgent ? 318 : 270;
+  // Gjithcka ne qender, qe edhe katrori i vogel i WhatsApp-it te tregoje punen dhe pagen.
+  const W = 600, F = 'font-family="Plus Jakarta Sans"';
+  const role = cut(d.role, 40);
+  let lines = [role], rs = fit(role, W, 96, 50);
+  if (rs < 70 && role.includes(' ')) {
+    const w = role.split(' '); let best = null;
+    for (let i = 1; i < w.length; i++) { const l = [w.slice(0, i).join(' '), w.slice(i).join(' ')]; const z = Math.min(...l.map(x => fit(x, W, 88, 50))); if (!best || z > best.z) best = { l, z }; }
+    if (best.z > rs) { lines = best.l; rs = best.z; }
+  }
+  const sub = cut((d.city || 'Kosovë') + (d.who ? ' · ' + d.who : ''), 34), ss = fit(sub, W, 34, 24);
+  const pz = fit(d.pay, W - 70, 50, 32), pw = Math.round(d.pay.length * pz * 0.58 + 70);
+  const ww = Math.round(d.when.length * 28 * 0.6 + 48);
+  const fixedH = (d.urgent ? 66 : 0) + ss + 34 + 84 + (d.when ? 60 : 0);
+  while (rs > 44 && fixedH + Math.round(rs * 1.08) * lines.length > 410) rs -= 2;
+  const lh = Math.round(rs * 1.08);
+  const parts = [];
+  let h = 0;
+  if (d.urgent) { parts.push(['urg', h]); h += 66; }
+  parts.push(['role', h]); h += lh * lines.length;
+  parts.push(['sub', h]); h += ss + 34;
+  parts.push(['pay', h]); h += 84;
+  if (d.when) { parts.push(['when', h]); h += 60; }
+  const top = Math.round(118 + (412 - h) / 2), cx = 600;
+  let out = '';
+  for (const [k, y0] of parts) {
+    const y = top + y0;
+    if (k === 'urg') out += `<rect x="${cx - 100}" y="${y}" width="200" height="50" rx="25" fill="#0E7A4D"/><text x="${cx}" y="${y + 34}" text-anchor="middle" ${F} font-weight="800" font-size="26" fill="#FFFFFF">Urgjente</text>`;
+    if (k === 'role') lines.forEach((l, i) => { out += `<text x="${cx}" y="${y + lh * i + Math.round(rs * 0.86)}" text-anchor="middle" ${F} font-weight="800" font-size="${rs}" fill="#0B2A21">${esc(l)}</text>`; });
+    if (k === 'sub') out += `<text x="${cx}" y="${y + ss + 6}" text-anchor="middle" ${F} font-weight="500" font-size="${ss}" fill="#4A5F56">${esc(sub)}</text>`;
+    if (k === 'pay') out += `<rect x="${cx - pw / 2}" y="${y}" width="${pw}" height="72" rx="36" fill="#EAF5EE"/><text x="${cx}" y="${y + 36 + Math.round(pz * 0.35)}" text-anchor="middle" ${F} font-weight="800" font-size="${pz}" fill="#0E4A37">${esc(d.pay)}</text>`;
+    if (k === 'when') out += `<rect x="${cx - ww / 2}" y="${y}" width="${ww}" height="48" rx="24" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="2"/><text x="${cx}" y="${y + 33}" text-anchor="middle" ${F} font-weight="700" font-size="28" fill="#2B4C42">${esc(d.when)}</text>`;
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#F6F3EA"/><rect x="0" y="0" width="16" height="630" fill="#0E7A4D"/>
-${LOGO.replace('<svg', '<svg x="70" y="44" width="250" height="80"')}
-<text x="1130" y="98" text-anchor="end" font-family="Plus Jakarta Sans" font-weight="700" font-size="30" fill="#0E7A4D">Punë e re</text>
-${urg}
-<text x="70" y="${ry}" font-family="Plus Jakarta Sans" font-weight="800" font-size="${rs}" fill="#0B2A21">${esc(role)}</text>
-<text x="70" y="${ry + 62}" font-family="Plus Jakarta Sans" font-weight="500" font-size="38" fill="#4A5F56">${esc(where)}${who ? ' · ' + esc(who) : ''}</text>
-<rect x="70" y="${ry + 100}" width="${pw}" height="78" rx="39" fill="#EAF5EE"/>
-<text x="${70 + pw / 2}" y="${ry + 153}" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="46" fill="#0E4A37">${esc(d.pay)}</text>
-${d.when ? `<rect x="${90 + pw}" y="${ry + 112}" width="${ww}" height="54" rx="27" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="2"/><text x="${90 + pw + ww / 2}" y="${ry + 149}" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="30" fill="#2B4C42">${esc(d.when)}</text>` : ''}
+<rect width="1200" height="630" fill="#F6F3EA"/>
+${LOGO.replace('<svg', '<svg x="490" y="30" width="220" height="70"')}
+${out}
 <rect x="0" y="540" width="1200" height="90" fill="#0E4A37"/>
-<text x="70" y="597" font-family="Plus Jakarta Sans" font-weight="800" font-size="36" fill="#FFFFFF">Apliko falas</text>
-<text x="1130" y="597" text-anchor="end" font-family="Plus Jakarta Sans" font-weight="700" font-size="36" fill="#6FD3A4">ejajobs.com</text>
+<text x="${cx}" y="597" text-anchor="middle" ${F} font-weight="800" font-size="36" fill="#FFFFFF">Apliko falas · <tspan fill="#6FD3A4">ejajobs.com</tspan></text>
 </svg>`;
 }
 
