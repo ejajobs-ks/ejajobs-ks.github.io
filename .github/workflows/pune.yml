@@ -26,11 +26,12 @@ jobs:
         run: |
           node .github/eja/pune.mjs
           node .github/eja/foto.mjs || echo "Fotot u kaluan"
+          node .github/eja/paga.mjs || echo "Faqja e pagave mbeti si ishte"
       - name: Ruaj ndryshimet
         run: |
           git config user.name "Eja Jobs"
           git config user.email "info@ejajobs.com"
-          git add -A pune p sitemap.xml pune-*.html kamarier-prishtine.html paga.html _paga.json
+          git add -A pune p sitemap.xml pune-*.html kamarier-prishtine.html paga.html paga-og.png _paga.json
           if git diff --cached --quiet; then echo "Asnjë ndryshim"; exit 0; fi
           git commit -m "Përditëso faqet e punëve"
           git push
