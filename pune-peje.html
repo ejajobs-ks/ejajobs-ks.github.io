@@ -63,14 +63,14 @@ var ROLE={"waiter": "Kamarier/e", "cleaner": "Pastrues/e", "loader": "Ngarkues/e
 var box=document.getElementById("jobs"), FILTER="city=eq.pe", ALL="/?qyteti=pe", NAME="në Pejë";
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
-function ended(j){ return j.job_type==="d"&&j.work_date&&j.work_date<today(); }
+function ended(j){ if(j.job_type!=="d"){ var b=j.renewed_at||j.created_at; return !!b&&(Date.now()-new Date(b).getTime())/864e5>=(j.job_type==="w"?14:30); } return !!(j.work_date&&j.work_date<today()); }
 function card(j){
   var firm=j.on_behalf_name||(j.firm&&j.firm.name)||"", pay=Number(j.pay)>0?(Number(j.pay)+" "+(UNIT[j.unit]||"€")):"Paga me marrëveshje";
   var where=(CITY[j.city]||"")+(j.place?", "+j.place:"");
   return '<a class="job" href="/#pune-'+encodeURIComponent(j.id)+'"><div class="r">'+esc(ROLE[j.job_role]||j.job_role)+'</div>'+(firm?'<div class="f">'+esc(firm)+'</div>':'')+'<div class="l">'+esc(where)+'</div><div class="tags">'+(j.urgent?'<span class="u">Urgjente</span>':'')+'<span class="p">'+esc(pay)+'</span><span>'+esc(TYPE[j.job_type]||"")+'</span></div></a>';
 }
 function go(sel){ return fetch(URL0+"?select="+sel+"&active=eq.true&"+FILTER+"&order=urgent.desc,created_at.desc&limit=40",{headers:{apikey:KEY}}).then(function(r){ if(!r.ok) throw r; return r.json(); }); }
-var base="id,job_role,job_type,city,place,work_date,pay,unit,urgent,on_behalf_name,created_at";
+var base="id,job_role,job_type,city,place,work_date,pay,unit,urgent,on_behalf_name,created_at,renewed_at";
 go(base+",firm:profiles!owner(name)").catch(function(){ return go(base); }).then(function(a){
   a=(a||[]).filter(function(j){ return !ended(j); }).slice(0,20);
   box.innerHTML=a.length?a.map(card).join(""):'<div class="empty">Tani nuk ka punë të hapura '+esc(NAME)+'. Punët e reja dalin çdo ditë në <a href="'+ALL+'">ejajobs.com</a>.</div>';
