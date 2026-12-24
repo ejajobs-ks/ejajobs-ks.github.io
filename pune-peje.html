@@ -52,6 +52,7 @@ footer .in{max-width:880px;margin:0 auto}footer a{color:#DDF3E6}
 <details><summary>Si të gjej punëtor në Pejë?</summary><p>Posto punën falas deri më 31 dhjetor 2026, ose hap listën e punëtorëve të lirë dhe dërgoju ofertë direkt.</p></details>
 <details><summary>Çfarë punësh ka në Pejë?</summary><p>Punë në gastronomi, dasma dhe evente, ndërtim, pastrim, tregti, transport, zyrë dhe më shumë. Punët ndryshojnë çdo ditë.</p></details>
 <h2>Punë sipas fushës</h2><div class="chips"><a href="/pune-gastronomi.html">Gastronomi</a><a href="/pune-dasma-evente.html">Dasma dhe evente</a><a href="/pune-ndertim.html">Ndërtim dhe prodhim</a><a href="/pune-ne-shtepi.html">Punë në shtëpi</a><a href="/pune-mjekesi.html">Mjekësi</a><a href="/pune-tregti-siguri.html">Tregti dhe siguri</a><a href="/pune-transport-magazina.html">Transport e magazina</a><a href="/pune-pastrim.html">Pastrim</a><a href="/pune-zyre.html">Zyrë e thirrje</a><a href="/pune-bujqesi.html">Bujqësi</a></div><h2>Punë në qytete të tjera</h2><div class="chips"><a href="/pune-prishtine.html">Prishtinë</a><a href="/pune-prizren.html">Prizren</a><a href="/pune-gjakove.html">Gjakovë</a><a href="/pune-ferizaj.html">Ferizaj</a><a href="/pune-gjilan.html">Gjilan</a><a href="/pune-mitrovice.html">Mitrovicë</a></div>
+<!--eja-kerkime--><h2>Kërkime të shpeshta</h2><div class="chips"><a href="/pune-me-dite.html">Punë me ditë</a><a href="/pune-ditore-prishtine.html">Punë ditore në Prishtinë</a><a href="/pune-sot.html">Punë sot</a><a href="/pune-per-studente.html">Punë për studentë</a><a href="/kamarier-prishtine.html">Punë si kamarier/e në Prishtinë</a></div><!--/eja-kerkime-->
 </main>
 <footer><div class="in"><p><strong>Eja Jobs</strong>: punë me ditë, me javë, me muaj ose të përhershme në gjithë Kosovën.</p>
 <p><a href="/">Kryefaqja</a> &nbsp; <a href="/kushtet.html">Kushtet</a> &nbsp; <a href="/privatesia.html">Privatësia</a></p>
@@ -75,7 +76,7 @@ go(base+",firm:profiles!owner(name)").catch(function(){ return go(base); }).then
   a=(a||[]).filter(function(j){ return !ended(j); }).slice(0,20);
   box.innerHTML=a.length?a.map(card).join(""):'<div class="empty">Tani nuk ka punë të hapura '+esc(NAME)+'. Punët e reja dalin çdo ditë në <a href="'+ALL+'">ejajobs.com</a>.</div>';
   var c=document.getElementById("cnt"); if(c&&a.length) c.textContent=" ("+a.length+")";
-}).catch(function(){ box.innerHTML='<div class="empty">Punët nuk u ngarkuan. <a href="'+ALL+'">Hapi në ejajobs.com</a>.</div>'; });
+}).catch(function(){ if(box.querySelector(".job")) return; box.innerHTML='<div class="empty">Punët nuk u ngarkuan. <a href="'+ALL+'">Hapi në ejajobs.com</a>.</div>'; });
 })();
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "dae0346742af422c98637d46cb3bdc80"}'></script>
