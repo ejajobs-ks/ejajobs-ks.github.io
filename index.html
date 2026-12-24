@@ -1049,7 +1049,7 @@ function iabCopy(a){
 
 /* ---------- Ndarja e punës në WhatsApp ---------- */
 var WA_IC='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>';
-function jobUrl(j){ return "https://ejajobs.com/#pune-"+j.id; }
+function jobUrl(j){ var c=new Date(j.created_at).getTime(), id8=String(j.id).replace(/[^a-z0-9]/gi,"").slice(0,8).toLowerCase(); if(c&&Date.now()-c>3*36e5&&id8) return "https://ejajobs.com/p/"+id8+".html"; return "https://ejajobs.com/#pune-"+j.id; }
 function shareText(j){
   var w=fmtWhen(j);
   return t("share_k")+": "+(L(ROLE[j.job_role])||j.job_role)+"\n"+t("sh_place")+": "+fmtPlace(j)+(w?"\n"+t("sh_when")+": "+w:"")+"\n"+t("sh_pay")+": "+payTxt(j)+"\n\n"+t("share_ap")+": "+jobUrl(j);
