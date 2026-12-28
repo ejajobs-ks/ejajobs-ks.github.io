@@ -27,6 +27,29 @@ for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html') && !['index
   if (s !== o) fs.writeFileSync(ROOT + '/' + f, s);
 }
 
+// Fundi i faqes (modeli B): i njejte ne te gjitha faqet.
+const FTB_CSS = "/*eja-fund-B*/\nfooter.ftB{background:#E7F5EE;color:#111827;border-top:1px solid #CFE6D8;border-radius:0;margin-top:32px;padding:28px max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-size:14px}\n@media (max-width:767px){footer.ftB{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}}\n.ftB .w{max-width:1080px;margin:0 auto}\n.ftB .lg{font:800 30px/1 \"Plus Jakarta Sans\",system-ui,sans-serif;letter-spacing:-.04em;color:#0A7A4E;text-decoration:none;display:inline-flex;align-items:baseline;gap:8px}.ftB .lg small{font-size:11px;letter-spacing:.4em;font-weight:700}\n.ftB .tg{margin:8px 0 0;color:#5B6470;font-size:14px}\n.ftB .cta{background:#0A7A4E;color:#fff;border-radius:20px;padding:20px;margin:18px 0 24px}.ftB .cta b{display:block;font-size:19px;font-weight:800}.ftB .cta p{margin:6px 0 14px;font-size:14px;line-height:1.45;color:#fff;opacity:.92}.ftB .cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#fff;color:#0A7A4E;font-weight:700;text-decoration:none}\n.ftB .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px}.ftB h4{margin:0 0 6px;font-size:13px;font-weight:700;color:#0A6B45}\n.ftB .cols a{display:flex;align-items:center;min-height:38px;color:#111827;text-decoration:none;font-weight:500}.ftB .cols a:hover{color:#0A7A4E}\n.ftB .so{display:flex;gap:8px;margin-top:22px}.ftB .so a{width:44px;height:44px;border-radius:14px;background:#fff;color:#0A7A4E;border:1px solid #CFE6D8;display:grid;place-items:center}\n.ftB .le{border-top:1px solid #CFE6D8;margin-top:22px;padding-top:14px;font-size:12.5px;color:#5B6470;line-height:1.7}.ftB .le p{margin:0 0 4px}.ftB .le a{color:#111827;font-weight:600;text-decoration:none;margin-right:16px;display:inline-flex;min-height:32px;align-items:center}\n@media (min-width:900px){.ftB .cols{grid-template-columns:repeat(4,1fr)}.ftB .cta{display:flex;align-items:center;gap:20px}.ftB .cta p{margin:0;flex:1}}\n";
+const FI = p => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const FTB_IN = '<div class="w"><a class="lg" href="/">eja<small>JOBS</small></a><p class="tg">Punë dhe punëtorë në gjithë Kosovën.</p>'
+  + '<div class="cta"><b>Ke punë për dikë?</b><p>Posto falas. Punëtorët e qytetit marrin njoftim menjëherë.</p><a href="/#posto">Posto punë</a></div><div class="cols">'
+  + '<div><h4>Qytetet</h4>' + [['pune-prishtine', 'Prishtinë'], ['pune-prizren', 'Prizren'], ['pune-peje', 'Pejë'], ['pune-gjakove', 'Gjakovë'], ['pune-ferizaj', 'Ferizaj'], ['pune-gjilan', 'Gjilan'], ['pune-mitrovice', 'Mitrovicë']].map(([h, t]) => `<a href="/${h}.html">${t}</a>`).join('') + '</div>'
+  + '<div><h4>Fushat</h4>' + [['pune-gastronomi', 'Gastronomi'], ['pune-dasma-evente', 'Dasma dhe evente'], ['pune-ndertim', 'Ndërtim dhe prodhim'], ['pune-ne-shtepi', 'Punë në shtëpi'], ['pune-pastrim', 'Pastrim'], ['pune-mjekesi', 'Mjekësi'], ['pune-tregti-siguri', 'Tregti dhe siguri'], ['pune-transport-magazina', 'Transport e magazina'], ['pune-zyre', 'Zyrë e thirrje'], ['pune-bujqesi', 'Bujqësi']].map(([h, t]) => `<a href="/${h}.html">${t}</a>`).join('') + '</div>'
+  + '<div><h4>Më shumë</h4><a href="/pune/">Të gjitha punët</a><a href="/#punetore">Punëtorë të lirë</a><a href="/paga.html">Paga në Kosovë</a></div>'
+  + '<div><h4>Kontakti</h4><a href="https://wa.me/38344197556" rel="noopener">+383 44 197 556</a><a href="mailto:info@ejajobs.com">info@ejajobs.com</a></div></div>'
+  + '<div class="so"><a href="https://wa.me/38344197556" rel="noopener" aria-label="WhatsApp">' + FI('<path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/>') + '</a><a href="https://instagram.com/eja.jobs" rel="noopener" aria-label="Instagram">' + FI('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>') + '</a><a href="https://www.tiktok.com/@eja.jobs" rel="noopener" aria-label="TikTok">' + FI('<path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/>') + '</a></div>'
+  + '<div class="le"><p><a href="/kushtet.html">Kushtet e përdorimit</a><a href="/privatesia.html">Politika e privatësisë</a></p><p>© 2026 Eja Jobs &amp; SBBB L.L.C. Pagesa për punën bëhet drejtpërdrejt mes palëve.</p></div></div>';
+for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html') && x !== 'index.html')) {
+  const o = rd(f);
+  if (!o.includes('<header class="top">')) continue;
+  let s = o;
+  if (!s.includes('/*eja-fund-B*/')) s = s.replace('</style>', FTB_CSS + '</style>');
+  const nav = (s.match(/<nav class="bn9"[\s\S]*?<\/nav>/) || [''])[0];
+  if (/<footer[\s>]/.test(s)) s = s.replace(/<footer[^>]*>[\s\S]*?<\/footer>/, '<footer class="ftB">' + nav + FTB_IN + '</footer>');
+  else if (nav) s = s.replace(nav, '<footer class="ftB">' + nav + FTB_IN + '</footer>');
+  else continue;
+  if (s !== o) fs.writeFileSync(ROOT + '/' + f, s);
+}
+
 // Pjeset e perbashketa merren nga faqja e Prishtines, qe pamja te jete e njejte.
 const tpl = rd('pune-prishtine.html');
 const grab = (re, name) => { const m = tpl.match(re); if (!m) throw new Error('Mungon ' + name); return m[0]; };
