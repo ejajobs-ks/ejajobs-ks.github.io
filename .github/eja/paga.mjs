@@ -107,7 +107,7 @@ ${logoW.replace('<svg', '<svg x="490" y="40" width="220" height="70"')}
 } catch (e) { console.log('Foto e faqes së pagave nuk u krijua:', e.message); }
 
 const title = 'Paga në Kosovë: sa fiton çdo profesion | Eja Jobs';
-const desc = 'Sa paguhet kamarieri, pastruesi, ndihmësi i ndërtimit dhe profesione të tjera në Kosovë? Pagat nga shpalljet e punës dhe nga njerëzit që i tregojnë anonimisht. Trego edhe ti pagën tënde.';
+const desc = 'Sa paguhet kamarieri, pastruesi dhe profesione të tjera në Kosovë? Paga nga shpalljet e punës dhe nga njerëzit që i tregojnë anonimisht.';
 const html = `<!doctype html>
 <html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${desc}"><link rel="canonical" href="${SITE}/paga.html">

@@ -346,7 +346,7 @@ function pagaPage(stats) {
   const def = months[0] || 'all';
   const cities = Object.keys(stats.all || {}).filter(c => c !== 'all' && CITY[c]).sort((a, b) => CITY[a].localeCompare(CITY[b], 'sq'));
   const title = 'Paga në Kosovë sipas profesionit | Eja Jobs';
-  const desc = 'Sa paguhet kamarieri, pastruesi, ndihmësi i ndërtimit dhe profesione të tjera në Kosovë? Pagat nga punët e vërteta të postuara në Eja Jobs, sipas qytetit dhe muajit.';
+  const desc = 'Sa paguhet kamarieri, pastruesi dhe profesione të tjera në Kosovë? Paga nga punët e vërteta të postuara në Eja Jobs, sipas qytetit.';
   const data = JSON.stringify({ s: stats, role: Object.fromEntries(Object.values(stats).flatMap(o => Object.values(o)).flat().map(x => [x.r, ROLE[x.r] || x.r])) }).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -416,4 +416,22 @@ fs.writeFileSync(ROOT + '/sitemap.xml', sitemap(items));
 fixCityPages();
 injectPages(items);
 fs.writeFileSync(ROOT + '/paga.html', pagaPage(pagaStats(updateStore(items))));
+
+// Pershkrime te shkurtra per Google (deri 160 shkronja).
+const DESC = {
+  "pune-dasma-evente.html": "Punë për dasma dhe evente në Kosovë: kamarier/e dasme, kuzhinier/e, dekorues/e, DJ dhe fotograf/e. Punë ditore, javore dhe mujore. Apliko falas.",
+  "pune-gastronomi.html": "Punë në gastronomi në Kosovë: kamarier/e, kuzhinier/e, barista, piceri, furrtar/e dhe më shumë. Punë ditore, javore dhe mujore. Apliko falas.",
+  "pune-me-dite.html": "Punë për një ditë ose disa orë në gjithë Kosovën: kamarier/e, ngarkim, pastrim, ndihmë në ndërtim dhe më shumë. Apliko falas nga telefoni.",
+  "pune-mjekesi.html": "Punë në mjekësi në Kosovë: infermier/e, mjek/e, laborant/e, farmacist/e, fizioterapeut/e dhe më shumë. Punë ditore, javore dhe mujore. Apliko falas.",
+  "pune-ndertim.html": "Punë në ndërtim dhe prodhim në Kosovë: ndihmës ndërtimi, murator, pllakash, saldator/e, mjeshtër dritaresh dhe më shumë. Apliko falas në Eja Jobs.",
+  "pune-ne-shtepi.html": "Punë në shtëpi në Kosovë: pastrim, kopsht, bartje, riparime, kujdes për fëmijë, lyerje, elektricist, hidraulik dhe më shumë. Apliko falas.",
+  "pune-transport-magazina.html": "Punë në transport dhe magazinë në Kosovë: ngarkues/e, dërgues, magazinier/e dhe shofer (B, C/CE). Punë ditore, javore dhe mujore. Apliko falas.",
+  "pune-zyre.html": "Punë në zyrë dhe thirrje në Kosovë: operator/e thirrjesh, asistent/e zyre, sekretar/e, marketing, kontabilist/e dhe më shumë. Apliko falas."
+  };
+for (const [f, d] of Object.entries(DESC)) {
+  if (!fs.existsSync(ROOT + '/' + f)) continue;
+  const o = rd(f);
+  const s = o.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(d)}">`).replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(d)}">`);
+  if (s !== o) fs.writeFileSync(ROOT + '/' + f, s);
+}
 console.log('Faqe punësh:', items.length);
