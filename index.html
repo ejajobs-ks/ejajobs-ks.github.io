@@ -2164,8 +2164,8 @@ function repostJob(id){
   set("jc",j.city); set("js",j.spots||1);
   if(el("jl")) el("jl").value=j.place||""; if(el("jx")) el("jx").value=MYLOCS[id]||""; if(el("jab")) el("jab").value=j.about||"";
   if(el("jst")) el("jst").checked=!!j.student; if(el("jug")) el("jug").checked=false;
-  var old=el("rpn"); if(old) old.remove();
-  var nt=document.createElement("div"); nt.id="rpn"; nt.className="msg ok"; nt.style.marginTop="0"; nt.textContent=t("repost_note"); f.insertBefore(nt,f.firstChild);
+  var old=el("rpnote"); if(old) old.remove();
+  var nt=document.createElement("div"); nt.id="rpnote"; nt.className="msg ok"; nt.style.marginTop="0"; nt.textContent=t("repost_note"); f.insertBefore(nt,f.firstChild);
   window.scrollTo({top:Math.max(0,f.getBoundingClientRect().top+window.scrollY-120),behavior:"smooth"});
   setTimeout(function(){ var d=el("jd"); if(d){ try{ d.focus({preventScroll:true}); }catch(_){ d.focus(); } } },450);
 }
