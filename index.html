@@ -881,7 +881,7 @@ function iabHTML(withClose){
 }
 function drawIab(){
   var b=el("iab"); if(!b) return;
-  if(!INAPP||iabHidden){ b.hidden=true; b.innerHTML=""; return; }
+  b.hidden=true; b.innerHTML=""; return; /* shiriti lart u hoq; njoftimi mbetet vetëm te hyrja */
   b.className="iab"; b.innerHTML=iabHTML(true); b.hidden=false;
 }
 function iabCopy(a){
