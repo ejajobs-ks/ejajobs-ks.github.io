@@ -454,8 +454,16 @@ try {
   if (r.ok) {
     const cards = (await r.json()).filter(c => /^[a-z0-9]{8}$/.test(c.code) && /^[0-9a-f-]{36}$/.test(c.worker_id) && /^https:\/\/ercqsqqfvccpwbpjmcls\.supabase\.co\/storage\/v1\/object\/public\//.test(c.img));
     const kd = ROOT + '/k'; fs.mkdirSync(kd, { recursive: true });
+    // A është punëtori i lirë tani? Nëse jo, karta nuk tregon #GatiPërPunë; nëse është bllokuar, faqja hiqet.
+    const ST = {};
+    try {
+      const sr = await fetch('https://ercqsqqfvccpwbpjmcls.supabase.co/rest/v1/rpc/card_status', { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' });
+      if (sr.ok) for (const x of await sr.json()) ST[x.code] = x;
+    } catch {}
     const keep = new Set();
     for (const c of cards) {
+      const st = ST[c.code];
+      if (st && st.blocked) continue;
       const f = c.code + '.html'; keep.add(f);
       const ver = String(c.updated_at || '').replace(/[^0-9]/g, '').slice(0, 14);
       // Foto e kartës ruhet edhe te faqja jonë (si og.jpg), që Facebook/Messenger ta lexojnë pa problem.
@@ -470,7 +478,14 @@ try {
         if (fs.existsSync(jp)) img = SITE + '/k/' + c.code + '.jpg?v=' + ver;
       } catch {}
       const go = SITE + '/#punetor-' + c.worker_id, url = SITE + '/k/' + c.code;
-      const html = `<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+      const html = (st && !st.avail) ? `<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Karta e punës | Eja Jobs</title><meta name="description" content="Ky punëtor nuk është i lirë tani. Shiko punëtorë të tjerë në Eja Jobs.">
+<meta property="og:title" content="Karta e punës në Eja Jobs"><meta property="og:description" content="Ky punëtor nuk është i lirë tani. Shiko punëtorë të tjerë në Eja Jobs."><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Eja Jobs"><meta property="og:locale" content="sq_AL">
+<meta property="og:image" content="${SITE}/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0A7A4E">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#E7F5EE;color:#111827;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px))}.w{background:#fff;border-radius:24px;padding:32px 24px;max-width:420px;width:100%}.l{font-weight:800;font-size:34px;color:#0A7A4E;margin:0 0 12px}h1{font-size:22px;margin:0 0 8px}p{color:#5B6470;margin:0}a.b{margin-top:22px;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:#0A7A4E;color:#fff;font-weight:800;font-size:18px;text-decoration:none}</style></head>
+<body><div class="w"><div class="l">eja</div><h1>Ky punëtor nuk është i lirë tani</h1><p>Në Eja Jobs ka punëtorë të tjerë që janë gati për punë.</p><a class="b" href="${SITE}/">Shiko Eja Jobs →</a></div></body></html>
+` : `<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>#GatiPërPunë · Karta e punës | Eja Jobs</title><meta name="description" content="Shiko profilin dhe dërgo ofertë në Eja Jobs.">
 <meta property="og:title" content="#GatiPërPunë · Karta e punës në Eja Jobs"><meta property="og:description" content="Shtyp që të shohësh profilin dhe t'i dërgosh ofertë."><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Eja Jobs"><meta property="og:locale" content="sq_AL">
 <meta property="og:image" content="${esc(img)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:alt" content="Karta e punës në Eja Jobs"><meta name="twitter:card" content="summary_large_image">
