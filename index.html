@@ -479,6 +479,18 @@ header .umenu .ubtn .who,header .umenu .ubtn .car{display:none}
 .hxfq p{margin:0 0 14px;color:#374151;font-size:14.5px;line-height:1.55}
 .hxmore{margin-top:14px}
 @media(min-width:900px){.hxsp{grid-template-columns:repeat(3,1fr)}}
+/*hx-kompakt*/
+.hx{margin:20px 0 4px;padding:14px;border:1px solid #E5E7EB;border-radius:18px;background:#fff}
+.hxst{display:flex;gap:0;justify-content:space-between}
+.hxst>div{background:none;padding:0 4px;align-items:center;text-align:center;flex:1}
+.hxst .i{display:none}.hxst b{font-size:18px}.hxst small{font-size:11.5px;color:#5B6470}
+.hx h2{font-size:15px;margin:14px 0 8px;display:inline-block;margin-right:10px}
+.hxtg{margin:0 0 10px;padding:3px;vertical-align:middle}.hxtg button{min-height:30px;padding:0 10px;font-size:12.5px}
+.hxsp{grid-template-columns:repeat(3,1fr);gap:6px}
+.hxsp li{flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 6px;border-radius:14px;background:#F3F4F6;border:0}
+.hxsp li>span{width:26px;height:26px;font-size:13px}
+.hxsp b{font-size:13px;line-height:1.25}.hxsp p{display:none}
+@media(min-width:900px){.hxsp p{display:block;font-size:13px}}
 .mic9{flex:none;width:40px;height:40px;margin-right:-4px;border:0;border-radius:12px;background:transparent;color:#0A7A4E;display:grid;place-items:center;cursor:pointer}
 .mic9.on{background:#0A7A4E;color:#fff;animation:mic9 1.2s ease-in-out infinite}
 @keyframes mic9{50%{box-shadow:0 0 0 6px rgba(10,122,78,.18)}}
@@ -1257,9 +1269,7 @@ function drawHx(){ var b=el("hx"); if(!b) return;
   var steps=(who==="f"?[["hx_f1","hx_f1p"],["hx_f2","hx_f2p"],["hx_f3","hx_f3p"]]:[["hx_w1","hx_w1p"],["hx_w2","hx_w2p"],["hx_w3","hx_w3p"]]);
   b.innerHTML='<div class="hxst">'+st.map(function(x){ return '<div><span class="i">'+x[0]+'</span><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></div>'; }).join("")+'</div>'+
     '<h2>'+esc(t("hx_how"))+'</h2><div class="hxtg" role="group"><button type="button" data-act="hxt" data-id="w" aria-pressed="'+(who==="w")+'">'+esc(t("hx_tw"))+'</button><button type="button" data-act="hxt" data-id="f" aria-pressed="'+(who==="f")+'">'+esc(t("hx_tf"))+'</button></div>'+
-    '<ol class="hxsp">'+steps.map(function(x,i){ return '<li><span>'+(i+1)+'</span><div><b>'+esc(t(x[0]))+'</b><p>'+esc(t(x[1]))+'</p></div></li>'; }).join("")+'</ol>'+
-    '<h2>'+esc(t("hx_faq"))+'</h2><div class="hxfq">'+FAQ.slice(0,5).map(function(f){ return '<details><summary>'+esc(L(f.q))+'</summary><p>'+esc(L(f.a))+'</p></details>'; }).join("")+'</div>'+
-    '<button type="button" class="btn alt hxmore" data-act="helpfaq">'+esc(t("hx_all"))+'</button>'; }
+    '<ol class="hxsp">'+steps.map(function(x,i){ return '<li><span>'+(i+1)+'</span><div><b>'+esc(t(x[0]))+'</b><p>'+esc(t(x[1]))+'</p></div></li>'; }).join("")+'</ol>'; }
 function nz(x){ return String(x||"").toLowerCase().replace(/[ëé]/g,"e").replace(/ç/g,"c").normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 var MIC_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>';
 function micInit(){ var R=window.SpeechRecognition||window.webkitSpeechRecognition, q=el("hq"); if(!R||!q||el("micb")) return;
