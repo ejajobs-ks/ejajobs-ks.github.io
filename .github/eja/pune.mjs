@@ -188,7 +188,7 @@ function sitemap(items) {
   const old = fs.existsSync(ROOT + '/sitemap.xml') ? rd('sitemap.xml') : '';
   const day = ksToday();
   const keep = (old.match(/<url>[\s\S]*?<\/url>/g) || []).filter(u => !u.includes(SITE + '/pune/') && !NICHE.some(n => u.includes(SITE + '/' + n.f + '<')))
-    .map(u => /\/pune-[a-z-]+\.html</.test(u) ? u.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${day}</lastmod>`) : u);
+    .map(u => (/\/pune-[a-z-]+\.html</.test(u) || u.includes('<loc>' + SITE + '/</loc>')) ? u.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${day}</lastmod>`) : u);
   keep.splice(0, keep.length, ...keep.filter(u => !u.includes(SITE + '/paga.html<')));
   keep.push(`<url><loc>${SITE}/paga.html</loc><lastmod>${day}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`);
   for (const n of NICHE) keep.push(`<url><loc>${SITE}/${n.f}</loc><lastmod>${day}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`);
