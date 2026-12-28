@@ -15,6 +15,18 @@ for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html') && x !== 'i
   if (add) fs.writeFileSync(ROOT + '/' + f, s.replace('ROLE={"waiter": "', 'ROLE={' + add + '"waiter": "'));
 }
 
+// Pamja e njejte me kryefaqen: ngjyrat dhe shiriti poshte (vetem nje here per faqe).
+const STIL9 = "/*eja-stil-2026*/\nbody{background:#FFFFFF;color:#111827}\na{color:#0A7A4E}\n.top{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid #E5E7EB}\n.btn{background:#0A7A4E;min-height:44px}.btn.alt{background:#FFFFFF;color:#0A7A4E;border-color:#0A7A4E}\n.crumb,.crumb a,.job .l{color:#5B6470}.lead,details p{color:#374151}\n.job,.box,details,.empty{border-color:#E5E7EB;box-shadow:none}\n.job .r{color:#0A7A4E}\n.tags span{background:#F3F4F6;color:#111827}.tags .p{background:#E7F5EE;color:#0A6B45}\n.chips a,.chips span{border-color:#E5E7EB;color:#111827;min-height:40px;display:inline-flex;align-items:center}\nfooter{border-radius:24px 24px 0 0;margin-top:24px}\n.bn9{display:none}\n@media (max-width:767px){\nbody{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}\n.bn9{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:20;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid #E5E7EB;border-radius:22px;box-shadow:0 10px 30px -12px rgba(17,24,39,.35);padding:6px 4px}\n.bn9 a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;color:#5B6470;font:600 12px/1.2 \"Plus Jakarta Sans\",system-ui,sans-serif;text-decoration:none;padding:4px 2px;min-height:44px;justify-content:center}\n.bn9 svg{width:24px;height:24px}\n}\n";
+const NAV9 = "<nav class=\"bn9\" aria-label=\"Menyja\"><a href=\"/\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-6h4v6\"/></svg>Kryefaqja</a><a href=\"/pune/\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2\"/></svg>Punët</a><a href=\"/#punetore\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0113 0\"/><path d=\"M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6\"/></svg>Punëtorët</a><a href=\"/#llogaria\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0116 0\"/></svg>Llogaria</a></nav>";
+for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html') && !['index.html', 'kushtet.html', 'privatesia.html'].includes(x))) {
+  const o = rd(f);
+  if (!o.includes('<header class="top">')) continue;
+  let s = o;
+  if (!s.includes('/*eja-stil-2026*/')) s = s.replace('</style>', STIL9 + '</style>');
+  if (!s.includes('class="bn9"')) s = s.replace('<footer>', '<footer>' + NAV9);
+  if (s !== o) fs.writeFileSync(ROOT + '/' + f, s);
+}
+
 // Pjeset e perbashketa merren nga faqja e Prishtines, qe pamja te jete e njejte.
 const tpl = rd('pune-prishtine.html');
 const grab = (re, name) => { const m = tpl.match(re); if (!m) throw new Error('Mungon ' + name); return m[0]; };
