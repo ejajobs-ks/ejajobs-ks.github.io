@@ -33,5 +33,6 @@ p{color:var(--muted);margin:0 0 24px}
 <p>Lidhja mund të jetë e gabuar ose puna është hequr. Shiko punët e hapura në kryefaqe.</p>
 <a class="btn" href="/">Kthehu te punët</a>
 </main>
+<script>(function(){var m=location.pathname.match(/^\/k\/([a-z0-9]{8})(?:\.html)?\/?$/);if(!m)return;document.querySelector("main").style.visibility="hidden";fetch("https://ercqsqqfvccpwbpjmcls.supabase.co/rest/v1/worker_cards?select=worker_id&code=eq."+m[1],{headers:{apikey:"sb_publishable_NfpjsF9jxPJ7cFGHnwlLxw_GUROvOE9"}}).then(function(r){return r.json()}).then(function(a){if(a&&a[0])location.replace("/#punetor-"+a[0].worker_id);else document.querySelector("main").style.visibility="";}).catch(function(){document.querySelector("main").style.visibility="";});})();</script>
 </body>
 </html>
