@@ -36,4 +36,7 @@ jobs:
           git add -A
           if git diff --cached --quiet; then echo "Asnjë ndryshim"; exit 0; fi
           git commit -m "Përditëso faqet e punëve"
-          git push
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin main || { git rebase --abort; echo "Faqet do të përditësohen herën tjetër"; exit 0; }
+          done
