@@ -6,6 +6,15 @@ const SITE = 'https://ejajobs.com';
 const ROOT = process.env.ROOT || '.';
 const rd = f => fs.readFileSync(ROOT + '/' + f, 'utf8');
 
+// Profesione te reja: shtohen vete ne listen ROLE te faqeve te qyteteve dhe fushave.
+const EXTRA_ROLE = { dritare: 'Mjeshtër dritaresh (PVC, alumin)' };
+for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html') && x !== 'index.html')) {
+  const s = rd(f);
+  if (!s.includes('ROLE={"waiter": "')) continue;
+  const add = Object.entries(EXTRA_ROLE).filter(([k]) => !s.includes(`"${k}": "`)).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}, `).join('');
+  if (add) fs.writeFileSync(ROOT + '/' + f, s.replace('ROLE={"waiter": "', 'ROLE={' + add + '"waiter": "'));
+}
+
 // Pjeset e perbashketa merren nga faqja e Prishtines, qe pamja te jete e njejte.
 const tpl = rd('pune-prishtine.html');
 const grab = (re, name) => { const m = tpl.match(re); if (!m) throw new Error('Mungon ' + name); return m[0]; };
