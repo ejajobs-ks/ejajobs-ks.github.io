@@ -148,7 +148,7 @@ ${CSP}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 ${STYLE}
-<style>.facts{display:grid;gap:10px;margin:18px 0}.facts div{background:#fff;border:1px solid rgba(14,74,55,.1);border-radius:14px;padding:12px 14px}.facts b{display:block;font-size:13px;color:#5F6B66;font-weight:700}.about{background:#fff;border:1px solid rgba(14,74,55,.1);border-radius:18px;padding:16px;white-space:pre-line}@media(min-width:640px){.facts{grid-template-columns:1fr 1fr}}</style>
+<style>.facts{display:grid;gap:10px;margin:18px 0}.facts div{background:#fff;border:1px solid rgba(10,122,78,.1);border-radius:14px;padding:12px 14px}.facts b{display:block;font-size:13px;color:#5B6470;font-weight:700}.about{background:#fff;border:1px solid rgba(10,122,78,.1);border-radius:18px;padding:16px;white-space:pre-line}@media(min-width:640px){.facts{grid-template-columns:1fr 1fr}}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
 </head><body>
 ${HEADER}
@@ -165,7 +165,7 @@ ${when ? `<div><b>Data dhe ora</b>${esc(when)}</div>` : `<div><b>Postuar më</b>
 </div>
 ${about ? `<h2>Përshkrimi</h2><div class="about">${esc(about)}</div>` : ''}
 <div class="cta" style="margin-top:22px"><a class="btn" href="/#pune-${encodeURIComponent(j.id)}">Apliko në Eja Jobs</a><a class="btn alt" href="${cp ? '/' + cp : '/'}">Punë të tjera${city ? ' në ' + esc(city) : ''}</a></div>
-<p style="color:#5F6B66;font-size:14px">Aplikimi është falas. Numri yt i jepet punëdhënësit vetëm kur e pranon ofertën.</p>
+<p style="color:#5B6470;font-size:14px">Aplikimi është falas. Numri yt i jepet punëdhënësit vetëm kur e pranon ofertën.</p>
 </main>
 ${FOOTER}
 ${BEACON}
@@ -263,7 +263,7 @@ const NICHE = [
     faq: [['A ka punë për sot?', 'Punët për sot dalin këtu sapo postohen. Nëse lista është bosh, shiko punët me ditë për ditët në vijim.'], ['Si të gjej punëtor për sot?', 'Posto punën falas dhe shëno Urgjente, ose dërgoju ofertë direkt punëtorëve të lirë.']] },
   { f: 'pune-per-studente.html', h: 'Punë për studentë në Kosovë', name: 'për studentë', test: it => !!it.j.students_ok,
     lead: 'Punë që firmat i kanë shënuar si të përshtatshme për studentë: me ditë, me javë ose me muaj. Apliko falas.',
-    faq: [['Çfarë do të thotë "Për studentë"?', 'Firma e ka shënuar punën si të përshtatshme për studentë, p.sh. me orar të shkurtër ose në fundjavë.'], ['Sa kushton?', 'Për punëtorët është falas.']] },
+    faq: [['Çfarë do të thotë "Për studentë"?', 'Firma e ka shënuar punën si të përshtatshme për studentë, për shembull me orar të shkurtër ose në fundjavë.'], ['Sa kushton?', 'Për punëtorët është falas.']] },
   { f: 'kamarier-prishtine.html', h: 'Punë si kamarier/e në Prishtinë', name: 'si kamarier/e në Prishtinë', test: it => it.j.city === 'pr' && ['waiter', 'wedwaiter', 'banakier'].includes(it.j.job_role),
     lead: 'Punë si kamarier/e, kamarier/e dasme dhe banakier/e në Prishtinë: me ditë, me javë ose me muaj.',
     faq: [['A ka punë kamarier/e me ditë?', 'Po. Shumë lokale dhe dasma kërkojnë kamarier/e për një ditë ose për fundjavë.'], ['Si aplikoj?', 'Hap punën, shtyp Apliko dhe krijo profilin falas.']] },
@@ -392,8 +392,8 @@ ${CSP}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 ${STYLE}
-<style>.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.sel label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#5F6B66}.sel select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid rgba(14,74,55,.2);background:#fff;color:#1B1F1D}
-#pl{background:#fff;border:1px solid rgba(14,74,55,.1);border-radius:18px;padding:4px 16px}.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(14,74,55,.08)}.pr:last-of-type{border-bottom:0}.pr .r{font-weight:800}.pr .l{font-size:13px;color:#5F6B66}.pv{white-space:nowrap;background:#DDF3E6;color:#0B5C42;font-weight:800;border-radius:999px;padding:6px 12px}.few{font-size:13px;color:#5F6B66;margin:12px 0}#pl .empty{margin:12px 0}</style>
+<style>.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.sel label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#5B6470}.sel select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid rgba(10,122,78,.2);background:#fff;color:#111827}
+#pl{background:#fff;border:1px solid rgba(10,122,78,.1);border-radius:18px;padding:4px 16px}.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(10,122,78,.08)}.pr:last-of-type{border-bottom:0}.pr .r{font-weight:800}.pr .l{font-size:13px;color:#5B6470}.pv{white-space:nowrap;background:#E7F5EE;color:#0A6B45;font-weight:800;border-radius:999px;padding:6px 12px}.few{font-size:13px;color:#5B6470;margin:12px 0}#pl .empty{margin:12px 0}</style>
 </head><body>
 ${HEADER}
 <main>

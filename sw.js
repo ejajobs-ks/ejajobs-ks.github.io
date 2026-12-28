@@ -12,9 +12,9 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 var OFF = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Eja Jobs</title>' +
-  '<body style="margin:0;font-family:system-ui,sans-serif;background:#FFFFFF;color:#1B1F1D;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px">' +
-  '<div><div style="font:800 34px system-ui;color:#0B2A21">eja</div><h1 style="font-size:20px">Nuk ka internet</h1><p style="color:#5F6B66">Kontrollo lidhjen dhe provo përsëri.</p>' +
-  '<button onclick="location.reload()" style="background:#0E7A4D;color:#FFFFFF;border:0;border-radius:999px;padding:12px 22px;font-size:16px">Provo përsëri</button></div></body>';
+  '<body style="margin:0;font-family:system-ui,sans-serif;background:#FFFFFF;color:#111827;display:grid;place-items:center;min-height:100vh;text-align:center;padding:24px">' +
+  '<div><div style="font:800 34px system-ui;color:#111827">eja</div><h1 style="font-size:20px">Nuk ka internet</h1><p style="color:#5B6470">Kontrollo lidhjen dhe provo përsëri.</p>' +
+  '<button onclick="location.reload()" style="background:#0A7A4E;color:#FFFFFF;border:0;border-radius:999px;padding:12px 22px;font-size:16px">Provo përsëri</button></div></body>';
 self.addEventListener("fetch", function (e) {
   var r = e.request;
   if (r.method !== "GET") return;

@@ -96,12 +96,12 @@ try {
   const fd = LIB + '/@expo-google-fonts/plus-jakarta-sans/';
   const fonts = ['500Medium', '800ExtraBold'].map(d => `${fd}${d}/PlusJakartaSans_${d}.ttf`);
   const F = 'font-family="Plus Jakarta Sans"';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0E4A37"/>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0A7A4E"/>
 ${logoW.replace('<svg', '<svg x="490" y="40" width="220" height="70"')}
 <text x="600" y="250" text-anchor="middle" ${F} font-weight="800" font-size="100" fill="#FFFFFF">Sa fiton ti?</text>
 <text x="600" y="340" text-anchor="middle" ${F} font-weight="800" font-size="50" fill="#6FD3A4">Tregoje anonimisht.</text>
-<text x="600" y="410" text-anchor="middle" ${F} font-weight="500" font-size="36" fill="#EAF5EE">Shiko sa fitojnë të tjerët në Kosovë</text>
-<rect x="340" y="470" width="520" height="86" rx="43" fill="#6FD3A4"/><text x="600" y="526" text-anchor="middle" ${F} font-weight="800" font-size="38" fill="#0B2A21">ejajobs.com/paga.html</text></svg>`;
+<text x="600" y="410" text-anchor="middle" ${F} font-weight="500" font-size="36" fill="#E7F5EE">Shiko sa fitojnë të tjerët në Kosovë</text>
+<rect x="340" y="470" width="520" height="86" rx="43" fill="#6FD3A4"/><text x="600" y="526" text-anchor="middle" ${F} font-weight="800" font-size="38" fill="#111827">ejajobs.com/paga.html</text></svg>`;
   fs.writeFileSync(ROOT + '/paga-og.png', new Resvg(svg, { font: { fontFiles: fonts, loadSystemFonts: false } }).render().asPng());
   og = `${SITE}/paga-og.png`;
 } catch (e) { console.log('Foto e faqes së pagave nuk u krijua:', e.message); }
@@ -120,46 +120,46 @@ ${STYLE}
 <style>
 .ask,.res{scroll-margin-top:84px}
 .ask input[type=number]::-webkit-inner-spin-button,.ask input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.ask input[type=number]{-moz-appearance:textfield}
-.ask{background:#0E4A37;color:#FFFFFF;border-radius:24px;padding:22px 18px 18px;margin:4px 0 24px}
+.ask{background:#0A7A4E;color:#FFFFFF;border-radius:24px;padding:22px 18px 18px;margin:4px 0 24px}
 .ask h2{color:#FFFFFF;margin:0;font-size:28px;letter-spacing:-.01em}
-.ask .sub{color:#EAF5EE;opacity:.85;margin:6px 0 16px;font-size:15px}
-.ask label{display:block;font-size:13px;font-weight:700;color:#6FD3A4;margin:12px 0 6px}
-.ask select,.ask input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;padding:12px 14px;border-radius:14px;border:2px solid transparent;background:#FFFFFF;color:#0B2A21;appearance:none;-webkit-appearance:none}
-.ask select{background-image:linear-gradient(45deg,transparent 50%,#0E4A37 50%),linear-gradient(135deg,#0E4A37 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+.ask .sub{color:#E7F5EE;opacity:.85;margin:6px 0 16px;font-size:15px}
+.ask label{display:block;font-size:13px;font-weight:700;color:#E7F5EE;margin:12px 0 6px}
+.ask select,.ask input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;padding:12px 14px;border-radius:14px;border:2px solid transparent;background:#FFFFFF;color:#111827;appearance:none;-webkit-appearance:none}
+.ask select{background-image:linear-gradient(45deg,transparent 50%,#0A7A4E 50%),linear-gradient(135deg,#0A7A4E 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
 .ask select:focus,.ask input:focus{outline:none;border-color:#6FD3A4}
 .ask .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ask .eur{position:relative}.ask .eur input{padding-right:34px}.ask .eur:after{content:"€";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;color:#4A5F56}
-.ask .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#2B4C42;padding:5px;border-radius:16px}
+.ask .eur{position:relative}.ask .eur input{padding-right:34px}.ask .eur:after{content:"€";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:800;color:#5B6470}
+.ask .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#0A6B45;padding:5px;border-radius:16px}
 .ask .seg input{position:absolute;opacity:0;pointer-events:none;width:1px}
-.ask .seg label{margin:0;text-align:center;padding:10px 0;border-radius:12px;color:#EAF5EE;font-size:15px;cursor:pointer}
-.ask .seg input:checked+label{background:#6FD3A4;color:#0B2A21}
+.ask .seg label{margin:0;text-align:center;padding:10px 0;border-radius:12px;color:#E7F5EE;font-size:15px;cursor:pointer}
+.ask .seg input:checked+label{background:#6FD3A4;color:#111827}
 .ask .seg input:focus-visible+label{outline:2px solid #FFFFFF}
-.ask button{margin-top:18px;width:100%;font:inherit;font-weight:800;font-size:17px;padding:15px;border:0;border-radius:999px;background:#6FD3A4;color:#0B2A21;cursor:pointer}
+.ask button{margin-top:18px;width:100%;font:inherit;font-weight:800;font-size:17px;padding:15px;border:0;border-radius:999px;background:#FFFFFF;color:#0A7A4E;cursor:pointer}
 .ask button[disabled]{opacity:.6}
-.ask .err{color:#FFFFFF;background:#2B4C42;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14px}
-.ask .priv{margin:12px 0 0;color:#EAF5EE;opacity:.75;font-size:12.5px}
-.res{background:#FFFFFF;border:1px solid #E2DFD5;border-radius:24px;padding:20px 18px;margin:4px 0 24px}
-.res .ok{display:inline-block;background:#EAF5EE;color:#0E7A4D;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px}
-.res h2{margin:12px 0 2px;font-size:24px;color:#0B2A21}.res .me{margin:0;color:#4A5F56;font-size:15px}
-.scale{position:relative;height:16px;border-radius:999px;background:#EAF5EE;margin:44px 0 10px}
+.ask .err{color:#FFFFFF;background:#0A6B45;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14px}
+.ask .priv{margin:12px 0 0;color:#E7F5EE;opacity:.75;font-size:12.5px}
+.res{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:24px;padding:20px 18px;margin:4px 0 24px}
+.res .ok{display:inline-block;background:#E7F5EE;color:#0A7A4E;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px}
+.res h2{margin:12px 0 2px;font-size:24px;color:#111827}.res .me{margin:0;color:#5B6470;font-size:15px}
+.scale{position:relative;height:16px;border-radius:999px;background:#E7F5EE;margin:44px 0 10px}
 .scale .rg{position:absolute;top:0;bottom:0;background:#6FD3A4;border-radius:999px}
-.scale .mk{position:absolute;top:-34px;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:800;color:#0B2A21;white-space:nowrap}
-.scale .mk:after{content:"";display:block;width:4px;height:26px;background:#0B2A21;border-radius:2px;margin:3px auto 0}
-.scale-l{display:flex;justify-content:space-between;font-size:12.5px;color:#4A5F56}
-.res .verdict{font-size:17px;font-weight:800;color:#0B2A21;margin:16px 0 4px}
-.res .src{font-size:13px;color:#4A5F56;margin:0}
+.scale .mk{position:absolute;top:-34px;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:800;color:#111827;white-space:nowrap}
+.scale .mk:after{content:"";display:block;width:4px;height:26px;background:#111827;border-radius:2px;margin:3px auto 0}
+.scale-l{display:flex;justify-content:space-between;font-size:12.5px;color:#5B6470}
+.res .verdict{font-size:17px;font-weight:800;color:#111827;margin:16px 0 4px}
+.res .src{font-size:13px;color:#5B6470;margin:0}
 .res .acts{display:grid;gap:10px;margin-top:18px}
 .res .acts a,.res .acts button{display:flex;justify-content:center;align-items:center;font:inherit;font-weight:800;font-size:16px;padding:14px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
-.res .a1{background:#0E4A37;color:#FFFFFF}.res .a2{background:#EAF5EE;color:#0E4A37}
+.res .a1{background:#0A7A4E;color:#FFFFFF}.res .a2{background:#E7F5EE;color:#0A7A4E}
 .res .prev{margin-top:14px}.res .prev img{width:100%;border-radius:16px;display:block}
-.res .prev p{font-size:13px;color:#4A5F56}
-.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.sel label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#4A5F56}
-.sel select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #E2DFD5;background:#FFFFFF;color:#0B2A21}
-#pl{background:#FFFFFF;border:1px solid #E2DFD5;border-radius:20px;padding:4px 16px}
-.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #E2DFD5}.pr:last-of-type{border-bottom:0}
-.pr .pt{min-width:0}.pr .r{font-weight:800;color:#0B2A21}.pr .l{font-size:13px;color:#4A5F56}
-.pv{white-space:nowrap;background:#EAF5EE;color:#0E4A37;font-weight:800;border-radius:999px;padding:6px 12px}
-.pe{margin:14px 0;color:#4A5F56}.few{font-size:13px;color:#4A5F56;margin:12px 0}
+.res .prev p{font-size:13px;color:#5B6470}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.sel label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#5B6470}
+.sel select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #E5E7EB;background:#FFFFFF;color:#111827}
+#pl{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:20px;padding:4px 16px}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #E5E7EB}.pr:last-of-type{border-bottom:0}
+.pr .pt{min-width:0}.pr .r{font-weight:800;color:#111827}.pr .l{font-size:13px;color:#5B6470}
+.pv{white-space:nowrap;background:#E7F5EE;color:#0A7A4E;font-weight:800;border-radius:999px;padding:6px 12px}
+.pe{margin:14px 0;color:#5B6470}.few{font-size:13px;color:#5B6470;margin:12px 0}
 </style>
 </head><body>
 ${HEADER}
@@ -173,7 +173,7 @@ ${HEADER}
 <p class="sub">Trego pagën tënde anonimisht dhe shiko ku je krahasuar me të tjerët.</p>
 <label for="fr">Profesioni</label><select id="fr" required>${roleOpts}</select>
 <label for="fc">Qyteti</label><select id="fc" required>${cityOpts}</select>
-<div class="two2"><div><label for="fp">Paga</label><div class="eur"><input id="fp" type="number" inputmode="decimal" min="1" step="0.5" placeholder="p.sh. 25" required></div></div>
+<div class="two2"><div><label for="fp">Paga</label><div class="eur"><input id="fp" type="number" inputmode="decimal" min="1" step="0.5" placeholder="25" required></div></div>
 <div><label>Paga është</label><div class="seg" role="radiogroup"><input type="radio" name="fu" id="fu-h" value="h"><label for="fu-h">orë</label><input type="radio" name="fu" id="fu-d" value="d" checked><label for="fu-d">ditë</label><input type="radio" name="fu" id="fu-m" value="m"><label for="fu-m">muaj</label></div></div></div>
 <div class="err" id="ferr" hidden></div>
 <button type="submit" id="fb">Dërgo anonimisht</button>
@@ -235,15 +235,15 @@ function showResult(r,c,u,p){
 }
 function card(cb){
   var cv=document.createElement("canvas"); cv.width=1080; cv.height=1350; var g=cv.getContext("2d"), f='"Plus Jakarta Sans", system-ui, sans-serif';
-  g.fillStyle="#0E4A37"; g.fillRect(0,0,1080,1350);
+  g.fillStyle="#0A7A4E"; g.fillRect(0,0,1080,1350);
   var draw=function(img){
     if(img) g.drawImage(img,380,110,320,102);
     g.textAlign="center"; g.fillStyle="#FFFFFF"; g.font="800 92px "+f;
     g.fillText("Unë e tregova",540,470); g.fillText("pagën time",540,580); g.fillStyle="#6FD3A4"; g.fillText("anonimisht.",540,690);
     g.fillStyle="#FFFFFF"; g.font="800 124px "+f; g.fillText("Po ti?",540,860);
     g.fillStyle="#6FD3A4"; var x=190,y=980,w=700,hh=120,r=60; g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+hh,r); g.arcTo(x+w,y+hh,x,y+hh,r); g.arcTo(x,y+hh,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); g.fill();
-    g.fillStyle="#0B2A21"; g.font="800 46px "+f; g.fillText("ejajobs.com/paga.html",540,1058);
-    g.fillStyle="#EAF5EE"; g.font="500 36px "+f; g.fillText("Shiko sa fitojnë të tjerët në Kosovë",540,1220);
+    g.fillStyle="#111827"; g.font="800 46px "+f; g.fillText("ejajobs.com/paga.html",540,1058);
+    g.fillStyle="#E7F5EE"; g.font="500 36px "+f; g.fillText("Shiko sa fitojnë të tjerët në Kosovë",540,1220);
     cb(cv);
   };
   var go2=function(){ var img=new Image(); img.onload=function(){ draw(img); }; img.onerror=function(){ draw(null); }; img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(LOGO); };

@@ -17,7 +17,7 @@ try {
 
 const tpl = fs.readFileSync(ROOT + '/pune-prishtine.html', 'utf8');
 const LOGO = ((tpl.match(/<header[\s\S]*?<\/header>/) || [''])[0].match(/<svg[\s\S]*?<\/svg>/) || [''])[0]
-  .replace(/class="lg-ink"/g, 'fill="#0B2A21"').replace(/class="lg-gold"/g, 'fill="#0E4A37"')
+  .replace(/class="lg-ink"/g, 'fill="#111827"').replace(/class="lg-gold"/g, 'fill="#0A7A4E"')
   .replace(/\s(role|aria-label|height)="[^"]*"/g, '');
 const fit = (t, max, big, small) => { let z = big; while (z > small && t.length * z * 0.62 > max) z -= 2; return z; };
 const cut = (t, n) => (t.length > n ? t.slice(0, n - 1).trim() + '…' : t);
@@ -49,17 +49,17 @@ function cardSvg(d) {
   let out = '';
   for (const [k, y0] of parts) {
     const y = top + y0;
-    if (k === 'urg') out += `<rect x="${cx - 100}" y="${y}" width="200" height="50" rx="25" fill="#0E7A4D"/><text x="${cx}" y="${y + 34}" text-anchor="middle" ${F} font-weight="800" font-size="26" fill="#FFFFFF">Urgjente</text>`;
-    if (k === 'role') lines.forEach((l, i) => { out += `<text x="${cx}" y="${y + lh * i + Math.round(rs * 0.86)}" text-anchor="middle" ${F} font-weight="800" font-size="${rs}" fill="#0B2A21">${esc(l)}</text>`; });
-    if (k === 'sub') out += `<text x="${cx}" y="${y + ss + 6}" text-anchor="middle" ${F} font-weight="500" font-size="${ss}" fill="#4A5F56">${esc(sub)}</text>`;
-    if (k === 'pay') out += `<rect x="${cx - pw / 2}" y="${y}" width="${pw}" height="72" rx="36" fill="#EAF5EE"/><text x="${cx}" y="${y + 36 + Math.round(pz * 0.35)}" text-anchor="middle" ${F} font-weight="800" font-size="${pz}" fill="#0E4A37">${esc(d.pay)}</text>`;
-    if (k === 'when') out += `<rect x="${cx - ww / 2}" y="${y}" width="${ww}" height="48" rx="24" fill="#FFFFFF" stroke="#E2DFD5" stroke-width="2"/><text x="${cx}" y="${y + 33}" text-anchor="middle" ${F} font-weight="700" font-size="28" fill="#2B4C42">${esc(d.when)}</text>`;
+    if (k === 'urg') out += `<rect x="${cx - 100}" y="${y}" width="200" height="50" rx="25" fill="#0A7A4E"/><text x="${cx}" y="${y + 34}" text-anchor="middle" ${F} font-weight="800" font-size="26" fill="#FFFFFF">Urgjente</text>`;
+    if (k === 'role') lines.forEach((l, i) => { out += `<text x="${cx}" y="${y + lh * i + Math.round(rs * 0.86)}" text-anchor="middle" ${F} font-weight="800" font-size="${rs}" fill="#111827">${esc(l)}</text>`; });
+    if (k === 'sub') out += `<text x="${cx}" y="${y + ss + 6}" text-anchor="middle" ${F} font-weight="500" font-size="${ss}" fill="#5B6470">${esc(sub)}</text>`;
+    if (k === 'pay') out += `<rect x="${cx - pw / 2}" y="${y}" width="${pw}" height="72" rx="36" fill="#E7F5EE"/><text x="${cx}" y="${y + 36 + Math.round(pz * 0.35)}" text-anchor="middle" ${F} font-weight="800" font-size="${pz}" fill="#0A7A4E">${esc(d.pay)}</text>`;
+    if (k === 'when') out += `<rect x="${cx - ww / 2}" y="${y}" width="${ww}" height="48" rx="24" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="${cx}" y="${y + 33}" text-anchor="middle" ${F} font-weight="700" font-size="28" fill="#0A6B45">${esc(d.when)}</text>`;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#F6F3EA"/>
+<rect width="1200" height="630" fill="#FFFFFF"/>
 ${LOGO.replace('<svg', '<svg x="490" y="30" width="220" height="70"')}
 ${out}
-<rect x="0" y="540" width="1200" height="90" fill="#0E4A37"/>
+<rect x="0" y="540" width="1200" height="90" fill="#0A7A4E"/>
 <text x="${cx}" y="597" text-anchor="middle" ${F} font-weight="800" font-size="36" fill="#FFFFFF">Apliko falas · <tspan fill="#6FD3A4">ejajobs.com</tspan></text>
 </svg>`;
 }
