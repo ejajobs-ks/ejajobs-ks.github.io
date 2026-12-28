@@ -22,16 +22,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Vendos kodin e ri nese eshte ngarkuar
-        run: |
-          for f in pune foto paga; do
-            if [ -f "$f.mjs.txt" ]; then
-              cp "$f.mjs.txt" "/tmp/$f.mjs"
-              node --check "/tmp/$f.mjs"
-              mv "$f.mjs.txt" ".github/eja/$f.mjs"
-              echo "U vendos $f.mjs"
-            fi
-          done
       - name: Pergatit fotot
         run: npm i --no-save --no-audit --no-fund --prefix /tmp/eja @resvg/resvg-js@2.6.2 @expo-google-fonts/plus-jakarta-sans@0.4.2 || echo "Fotot do te kalohen"
       - name: Krijo faqet
@@ -39,7 +29,6 @@ jobs:
           node .github/eja/pune.mjs
           node .github/eja/foto.mjs || echo "Fotot u kaluan"
           node .github/eja/paga.mjs || echo "Faqja e pagave mbeti si ishte"
-          sed -i 's/Posto punën falas deri më 31 dhjetor 2026\./Posto punën falas./g; s/Posto punën falas deri më 31 dhjetor 2026,/Posto punën falas,/g' *.html
       - name: Ruaj ndryshimet
         run: |
           git config user.name "Eja Jobs"
