@@ -457,19 +457,30 @@ try {
     const keep = new Set();
     for (const c of cards) {
       const f = c.code + '.html'; keep.add(f);
-      const img = c.img + '?v=' + encodeURIComponent(String(c.updated_at || '').replace(/[^0-9]/g, '').slice(0, 14));
+      const ver = String(c.updated_at || '').replace(/[^0-9]/g, '').slice(0, 14);
+      // Foto e kartës ruhet edhe te faqja jonë (si og.jpg), që Facebook/Messenger ta lexojnë pa problem.
+      let img = c.img + '?v=' + encodeURIComponent(ver);
+      try {
+        const jp = kd + '/' + c.code + '.jpg', vf = kd + '/' + c.code + '.v';
+        if (!fs.existsSync(jp) || !fs.existsSync(vf) || fs.readFileSync(vf, 'utf8') !== c.img) {
+          const ir = await fetch(c.img);
+          const buf = ir.ok ? Buffer.from(await ir.arrayBuffer()) : null;
+          if (buf && buf.length > 1000 && buf.length < 1500000 && buf[0] === 0xFF && buf[1] === 0xD8) { fs.writeFileSync(jp, buf); fs.writeFileSync(vf, c.img); }
+        }
+        if (fs.existsSync(jp)) img = SITE + '/k/' + c.code + '.jpg?v=' + ver;
+      } catch {}
       const go = SITE + '/#punetor-' + c.worker_id, url = SITE + '/k/' + c.code;
       const html = `<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>#GatiPërPunë · Karta e punës | Eja Jobs</title><meta name="description" content="Shiko profilin dhe dërgo ofertë në Eja Jobs.">
-<meta property="og:title" content="#GatiPërPunë · Karta e punës në Eja Jobs"><meta property="og:description" content="Shtyp që të shohësh profilin dhe t'i dërgosh ofertë."><meta property="og:url" content="${url}"><meta property="og:type" content="website">
-<meta property="og:image" content="${esc(img)}"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="#GatiPërPunë · Karta e punës në Eja Jobs"><meta property="og:description" content="Shtyp që të shohësh profilin dhe t'i dërgosh ofertë."><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Eja Jobs"><meta property="og:locale" content="sq_AL">
+<meta property="og:image" content="${esc(img)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:alt" content="Karta e punës në Eja Jobs"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0A7A4E">
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#E7F5EE;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px))}a.c{display:block;width:100%;max-width:440px}a.c img{width:100%;height:auto;display:block;border-radius:24px}a.b{margin-top:18px;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:#0A7A4E;color:#fff;font-weight:800;font-size:18px;text-decoration:none}</style></head>
 <body><a class="c" href="${go}"><img src="${esc(img)}" alt="Karta e punës në Eja Jobs" width="1080" height="1350"></a><a class="b" href="${go}">Më gjej në Eja Jobs →</a></body></html>
 `;
       const p = kd + '/' + f; if (!fs.existsSync(p) || fs.readFileSync(p, 'utf8') !== html) fs.writeFileSync(p, html);
     }
-    for (const f of fs.readdirSync(kd)) if (f.endsWith('.html') && !keep.has(f)) fs.unlinkSync(kd + '/' + f);
+    for (const f of fs.readdirSync(kd)) { const base = f.replace(/\.(html|jpg|v)$/, ''); if (/\.(html|jpg|v)$/.test(f) && !keep.has(base + '.html')) fs.unlinkSync(kd + '/' + f); }
     console.log('Karta punëtorësh:', cards.length);
   } else console.log('Kartat nuk u lexuan:', r.status);
 } catch (e) { console.log('Kartat u kaluan:', e.message); }
