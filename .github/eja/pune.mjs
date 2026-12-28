@@ -51,6 +51,13 @@ function poster(j, mode) {
   return (f.verified || f.nui) ? (f.name || '') : ''; // pa rolin: emri vetem per firma te verifikuara
 }
 
+// Vendi i punes fshihet per personat private. Kur nuk dihet lloji i llogarise, shfaqet vetem per firma te verifikuara.
+function hidePlace(j, mode) {
+  if (j.on_behalf_name) return false;
+  const f = j.firm || {};
+  return mode === 'role' ? f.role === 'private' : !(f.verified || f.nui);
+}
+
 async function load() {
   if (process.env.JOBS_FILE) return { jobs: JSON.parse(fs.readFileSync(process.env.JOBS_FILE, 'utf8')), mode: 'role' };
   const tries = [['*,firm:profiles!owner(name,verified,nui,role)', 'role'], ['*,firm:profiles!owner(name,verified,nui)', 'safe'], ['*', 'none']];
@@ -66,7 +73,7 @@ function page(j, mode, file) {
   const role = ROLE[j.job_role] || j.job_role || 'Punë';
   const city = CITY[j.city] || '';
   const who = poster(j, mode);
-  const priv = mode === 'role' && (j.firm || {}).role === 'private' && !j.on_behalf_name;
+  const priv = hidePlace(j, mode);
   const where = city + (j.place && !priv ? ', ' + j.place : '');
   const pay = Number(j.pay) > 0 ? `${Number(j.pay)} ${UNIT[j.unit] || '€'}` : 'Paga me marrëveshje';
   const when = j.job_type === 'd' && j.work_date ? fmtDay(j.work_date) + (j.start_time ? `, ${String(j.start_time).slice(0, 5)}${j.end_time ? '–' + String(j.end_time).slice(0, 5) : ''}` : '') : '';
@@ -203,7 +210,7 @@ function retitle(s, n) {
 const NICHE = [
   { f: 'pune-me-dite.html', h: 'Punë me ditë në Kosovë', name: 'me ditë', test: it => it.j.job_type === 'd',
     lead: 'Punë për një ditë ose disa orë në gjithë Kosovën: kamarier/e, ngarkim, pastrim, ndihmë në ndërtim dhe më shumë. Apliko falas nga telefoni.',
-    faq: [['Çfarë është puna me ditë?', 'Punë për një ditë ose disa orë. Data, ora dhe paga shkruhen te çdo shpallje.'], ['Kur hiqet puna ditore nga faqja?', 'Pasi të kalojë dita e punës, hiqet vetë.'], ['Sa kushton?', 'Për punëtorët është falas. Postimi i punëve është falas deri më 31 dhjetor 2026.']] },
+    faq: [['Çfarë është puna me ditë?', 'Punë për një ditë ose disa orë. Data, ora dhe paga shkruhen te çdo shpallje.'], ['Kur hiqet puna ditore nga faqja?', 'Pasi të kalojë dita e punës, hiqet vetë.'], ['Sa kushton?', 'Për punëtorët është falas. Tani postimi i punëve është falas edhe për firmat dhe personat privatë.']] },
   { f: 'pune-ditore-prishtine.html', h: 'Punë ditore në Prishtinë', name: 'ditore në Prishtinë', test: it => it.j.job_type === 'd' && it.j.city === 'pr',
     lead: 'Punë me ditë në Prishtinë: shiko punët e hapura për sot dhe ditët në vijim, dhe apliko falas nga telefoni.',
     faq: [['Si aplikoj për punë ditore në Prishtinë?', 'Hap punën, shtyp Apliko dhe krijo profilin falas. Firma të shkruan nëse të pranon.'], ['Kur e marr numrin e firmës?', 'Numrat shfaqen vetëm kur oferta pranohet.'], ['Sa kushton?', 'Për punëtorët është falas.']] },
@@ -247,7 +254,7 @@ ${HEADER}
 <div class="jobs">${cnt ? list.map(card).join('') : `<div class="empty">Tani nuk ka punë të hapura ${esc(n.name)}. Punët e reja dalin çdo ditë në <a href="/">ejajobs.com</a>.</div>`}</div>
 <h2>Si funksionon</h2><div class="two">
 <div class="box"><h3>Për punëtorët</h3><ol><li>Krijo profilin falas me profesionet dhe ditët kur je i lirë.</li><li>Apliko për punë me një shtypje.</li><li>Ose prit ofertë direkt nga firmat. Numri yt shfaqet vetëm kur e pranon ofertën.</li></ol></div>
-<div class="box"><h3>Për firmat</h3><ol><li>Posto punën falas deri më 31 dhjetor 2026.</li><li>Shiko punëtorët e lirë para se të postosh.</li><li>Dërgo ofertë direkt dhe merr numrin pasi punëtori e pranon.</li></ol></div></div>
+<div class="box"><h3>Për firmat</h3><ol><li>Posto punën falas.</li><li>Shiko punëtorët e lirë para se të postosh.</li><li>Dërgo ofertë direkt dhe merr numrin pasi punëtori e pranon.</li></ol></div></div>
 <h2>Pyetje të shpeshta</h2>
 ${n.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 <h2>Kërkime të shpeshta</h2><div class="chips">${NICHECHIPS}</div>
@@ -392,7 +399,7 @@ for (const j of jobs.filter(open)) {
   const who = poster(j, mode);
   const file = `${slug(role)}-${slug(CITY[j.city] || j.city)}${who ? '-' + slug(who) : ''}-${String(j.id).replace(/[^a-z0-9]/gi, '').slice(0, 8).toLowerCase()}.html`.replace(/-+/g, '-');
   fs.writeFileSync(`${dir}/${file}`, page(j, mode, file));
-  const priv = mode === 'role' && (j.firm || {}).role === 'private' && !j.on_behalf_name;
+  const priv = hidePlace(j, mode);
   items.push({ j, file, city: j.city, role, who, where: (CITY[j.city] || '') + (j.place && !priv ? ', ' + j.place : ''), pay: Number(j.pay) > 0 ? `${Number(j.pay)} ${UNIT[j.unit] || '€'}` : 'Paga me marrëveshje', type: TYPE[j.job_type] || '', mod: base(j) || new Date().toISOString() });
 }
 fs.writeFileSync(`${dir}/index.html`, listPage(items));
