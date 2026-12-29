@@ -1749,7 +1749,7 @@ async function pwLogin(btn){
   msg(el("m9"),/provider|disabled/i.test(r.error.message)?t("ph_off"):errText(r.error));
 }
 /* Kodet me SMS dërgohen nga funksioni sms-kod në Supabase, me emrin EjaJobs si dërgues. */
-var SMS_FN=SUPABASE_URL+"/functions/v1/sms-kod", SMS_ON=false, SMS_NEW=null, SMSP=null, SMS_T=null;
+var SMS_FN=SUPABASE_URL+"/functions/v1/sms-kod", SMS_ON=(function(){ try{ if(/[?&]sms=1/.test(location.search)) localStorage.setItem("eja-sms","1"); return localStorage.getItem("eja-sms")==="1"; }catch(_){ return false; } })(), SMS_NEW=null, SMSP=null, SMS_T=null;
 async function smsCall(o){
   var h={apikey:SUPABASE_KEY,"Content-Type":"application/json"};
   if(o.purpose==="verify"){ try{ var s=await db.auth.getSession(); if(s.data.session) h.Authorization="Bearer "+s.data.session.access_token; }catch(_){} }
