@@ -145,8 +145,7 @@ function page(j, mode, file) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}/og.jpg">
 <meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${CSP}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/jakarta.css">
 ${STYLE}
 <style>.facts{display:grid;gap:10px;margin:18px 0}.facts div{background:#fff;border:1px solid rgba(10,122,78,.1);border-radius:14px;padding:12px 14px}.facts b{display:block;font-size:13px;color:#5B6470;font-weight:700}.about{background:#fff;border:1px solid rgba(10,122,78,.1);border-radius:18px;padding:16px;white-space:pre-line}@media(min-width:640px){.facts{grid-template-columns:1fr 1fr}}</style>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
@@ -187,8 +186,7 @@ function listPage(items) {
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${SITE}/pune/"><meta property="og:image" content="${SITE}/og.jpg">
 <meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${CSP}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/jakarta.css">
 ${STYLE}
 </head><body>
 ${HEADER}
@@ -283,8 +281,7 @@ function nichePage(n, list) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}/og.jpg">
 <meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${CSP}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/jakarta.css">
 ${STYLE}
 <script type="application/ld+json">${JSON.stringify(faqLd).replace(/</g, '\\u003c')}</script>
 </head><body>
@@ -389,8 +386,7 @@ function pagaPage(stats) {
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${SITE}/paga.html"><meta property="og:type" content="website"><meta property="og:image" content="${SITE}/og.jpg">
 <meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${CSP}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/jakarta.css">
 ${STYLE}
 <style>.sel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.sel label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:#5B6470}.sel select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid rgba(10,122,78,.2);background:#fff;color:#111827}
 #pl{background:#fff;border:1px solid rgba(10,122,78,.1);border-radius:18px;padding:4px 16px}.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(10,122,78,.08)}.pr:last-of-type{border-bottom:0}.pr .r{font-weight:800}.pr .l{font-size:13px;color:#5B6470}.pv{white-space:nowrap;background:#E7F5EE;color:#0A6B45;font-weight:800;border-radius:999px;padding:6px 12px}.few{font-size:13px;color:#5B6470;margin:12px 0}#pl .empty{margin:12px 0}</style>
