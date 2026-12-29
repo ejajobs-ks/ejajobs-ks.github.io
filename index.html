@@ -2079,7 +2079,7 @@ function accPane(k,html){ return '<div class="accp" data-pane="'+k+'"'+(k===accT
 function setAccTab(k){ if(!profile) return; ACC_TAB[profile.role]=k; try{ sessionStorage.setItem("ej_acctab_"+profile.role,k); }catch(_){}
   document.querySelectorAll("[data-acctab]").forEach(function(b){ b.setAttribute("aria-selected",b.getAttribute("data-acctab")===k?"true":"false"); });
   document.querySelectorAll(".accp").forEach(function(p){ p.hidden=p.getAttribute("data-pane")!==k; }); }
-document.addEventListener("click",function(e){ var b=e.target&&e.target.closest&&e.target.closest("[data-acctab]"); if(!b) return; setAccTab(b.getAttribute("data-acctab")); var a=el("acc"); if(a&&window.scrollY>a.offsetTop-90) window.scrollTo(0,Math.max(0,a.offsetTop-90)); });
+document.addEventListener("click",function(e){ var b=e.target&&e.target.closest&&e.target.closest("[data-acctab]"); if(!b) return; setAccTab(b.getAttribute("data-acctab")); try{ renderNav(); }catch(_){} var a=el("acc"); if(a&&window.scrollY>a.offsetTop-90) window.scrollTo(0,Math.max(0,a.offsetTop-90)); });
 function accDone(){ showInst(); var a=el("acc"); if(a) a.setAttribute("data-ok","1"); if(ACC_KEEP){ ACC_KEEP=false; window.scrollTo(0,ACC_Y); } }
 async function renderAccount(){
   JOBS_P=null;
