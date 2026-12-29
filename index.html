@@ -873,8 +873,9 @@ html body dialog#dlg{overflow-x:hidden}
 @media (min-width:1200px){#list,#wklist:not(.wkgrid){grid-template-columns:repeat(3,minmax(0,1fr))}}
 /*laptop*/
 .h9vis{display:none}
-@media (min-width:1024px){
-.wrap{max-width:1180px!important}
+@media (min-width:900px){
+.wrap{max-width:1180px!important;padding-left:24px!important;padding-right:24px!important}
+html body .h9{margin-left:0!important;margin-right:0!important}
 .h9{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);column-gap:40px;align-items:center;padding:28px 0 8px!important}
 .h9>*{grid-column:1}
 .h9>.mesh{grid-column:1/-1}
