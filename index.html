@@ -212,42 +212,6 @@ textarea{width:100%;font:500 16px var(--fb);padding:8px 12px;border-radius:12px;
 .jd-lock{display:flex;gap:8px;align-items:flex-start;font-size:14px;background:var(--ok-bg);border-radius:12px;padding:8px 12px;margin:12px 0 0}
 .jd-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px max(8px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
 .jd-foot .grow{flex:1;min-width:140px}
-/*jd2*/
-.jdx{width:40px;height:40px;border-radius:50%;border:0;background:#F3F4F6;color:#111827;display:grid;place-items:center;cursor:pointer;padding:0;text-decoration:none!important}
-.jd2 .jtags{margin-bottom:6px}
-.jd2 .jd-role{font-size:26px;line-height:1.15;margin:0 0 10px;color:#111827;letter-spacing:-.01em}
-.jd2f{display:flex;align-items:center;gap:10px}
-.jd2f>:first-child{width:44px!important;height:44px!important;min-width:44px;border-radius:12px!important}
-.jd2f .owner{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px}
-.jd2f .vf{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#0A7A4E;color:#fff;font-size:11px;font-weight:800}
-.jd2f .rply{margin-top:2px;font-size:12.5px}
-.jd2p{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
-.jd2p b{font:800 24px/1 var(--fd,inherit);color:#0A6B45;background:#E7F5EE;border-radius:12px;padding:8px 12px}
-.jd2p span{font-size:13.5px;font-weight:600;color:#374151;background:#F3F4F6;border-radius:999px;padding:6px 12px}
-.jd-rows{display:grid;gap:0;margin:12px 0;padding:0;border:0;background:none}
-.jd-rows>div{display:flex!important;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F3F4F6}
-.jd-rows .ji{flex:none;width:34px;height:34px;border-radius:10px;background:#F3F4F6;color:#0A7A4E;display:grid;place-items:center}
-.jd-rows .ji svg{width:17px;height:17px}
-.jd-rows small{display:block;font-size:12px;color:#5B6470}.jd-rows b{display:block;font-size:15px;font-weight:600;color:#111827;overflow-wrap:anywhere}
-.jd-foot{flex-direction:column;align-items:stretch!important;gap:6px!important}
-.jd2a{display:flex;gap:8px;align-items:center}
-.jd2a .grow,.jd2a .btn{flex:1;min-height:50px;font-size:16px}
-.jd2a .heart,.jd2a .wa.ic{flex:none;width:50px;height:50px;border-radius:14px;border:1px solid #E5E7EB;background:#fff;display:grid;place-items:center;padding:0}
-.jd2a .wa.ic span{display:none}
-.jd2l{display:flex;justify-content:center;gap:20px}
-.jd2l .link{font-size:13px;color:#5B6470;min-height:32px}
-/*jd-faqe*/
-#jobDlg .jdx:focus{outline:2px solid #E5E7EB;outline-offset:0}
-dialog#jobDlg{position:fixed!important;inset:0 0 0 auto!important;margin:0!important;width:min(520px,100%)!important;max-width:100%!important;height:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:0!important;overflow:hidden!important;box-shadow:-12px 0 40px rgba(17,24,39,.12)}
-dialog#jobDlg[open]{animation:jdIn .26s cubic-bezier(.2,.8,.2,1)}
-@keyframes jdIn{from{transform:translateX(100%)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){dialog#jobDlg[open]{animation:none}}
-dialog#jobDlg::backdrop{background:rgba(17,24,39,.25)}
-#jobDlg .hwrap{height:100%!important;max-height:none!important;display:flex;flex-direction:column}
-#jobDlg .hhead{flex-direction:row-reverse;justify-content:flex-end;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px!important;border-bottom:1px solid #F3F4F6!important}
-#jobDlg .hhead strong{font-size:16px}
-#jobDlg .hpane{flex:1;overflow-y:auto;padding:16px 16px 20px!important;overscroll-behavior:contain}
-#jobDlg .jd-foot{padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))!important;border-top:1px solid #F3F4F6!important;background:#fff}
 .jd-foot .tag{margin:0}
 .nt{display:grid;grid-template-columns:38px 1fr;gap:8px;align-items:start;padding:8px;margin:0 0 4px;border-radius:12px;border:0;background:none;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
 .nt:hover{background:var(--bg)}
@@ -1216,20 +1180,18 @@ async function goPost(){
 }
 
 /* ---------- Detajet e punës ---------- */
-var JD_X='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';
-var JD_PPL='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6"/></svg>';
-var JD_TEL='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>';
 function openJob(id,sent){
   var j=JOBMAP[id]; if(!j) return;
   var f=j.firm||{}, own=!!(me&&j.owner===me.id), st=MINE[j.id], sv=!!SAVED[j.id], fresh=j.created_at&&(Date.now()-new Date(j.created_at).getTime())<48*3600*1000;
-  var row=function(k,v,ic){ return v?'<div><span class="ji">'+(ic||'')+'</span><span><small>'+esc(t(k))+'</small><b>'+esc(v)+'</b></span></div>':''; };
+  var row=function(k,v){ return v?'<div><dt>'+esc(t(k))+'</dt><dd>'+esc(v)+'</dd></div>':''; };
   var tags=isUrg(j)?'<span class="tag red">'+esc(t("urgent"))+'</span>':'';
-  el("jdTitle").textContent=t("jd_h"); el("jdClose").innerHTML=JD_X; el("jdClose").setAttribute("aria-label",t("ob_back")); el("jdClose").className="jdx";
+  el("jdTitle").textContent=t("jd_h"); el("jdClose").textContent="← "+t("ob_back");
   el("jdBody").innerHTML=(sent?'<div class="msg ok" role="status" style="margin-bottom:14px">'+esc(t("jd_sent"))+'</div>':'')+
-    '<div class="jd2">'+(tags?'<div class="jtags">'+tags+'</div>':'')+'<h2 class="jd-role">'+esc(L(ROLE[j.job_role])||j.job_role)+'</h2>'+
-      '<div class="jd2f">'+jobAv(j,f)+'<div style="min-width:0"><div class="owner"><strong>'+esc(f.name||"")+'</strong>'+(f.verified?'<span class="vf" title="'+esc(t("verified"))+'">✓</span>':(firmComplete(f)?cplTag():''))+rate(RT[j.owner])+'</div>'+replyTxt(j.owner)+'</div></div></div>'+
-    '<div class="jd2p">'+(payNeg(j)?'<b>'+esc(t("pay_neg"))+'</b>':'<b>'+esc(Number(j.pay))+' '+esc(L(UNIT[j.unit])||"€")+'</b>')+'<span>'+esc(L(TYPE[j.job_type]))+'</span>'+(j.student?'<span>'+esc(t("stu"))+'</span>':'')+'</div>'+
-    '<div class="jd-rows">'+row("jd_when",fmtWhen(j),CAL)+row("jd_where",fmtPlace(j),PIN)+row("jd_need",spots(j.spots),JD_PPL)+row("jd_phone",j.on_behalf_phone,JD_TEL)+'</div>'+
+    '<div class="jd-head">'+jobAv(j,f)+'<div style="min-width:0">'+(tags?'<div class="jtags">'+tags+'</div>':'')+
+      '<div class="owner"><strong>'+esc(f.name||"")+'</strong>'+(f.verified?'<span class="tag">✓ '+esc(t("verified"))+'</span>':(firmComplete(f)?cplTag():''))+rate(RT[j.owner])+'</div>'+replyTxt(j.owner)+
+      '<h2 class="jd-role">'+esc(L(ROLE[j.job_role])||j.job_role)+'</h2></div></div>'+
+    (payNeg(j)?'<div class="jd-pay" style="font-size:28px">'+esc(t("pay_neg"))+'</div>':'<div class="jd-pay">'+esc(Number(j.pay))+' <small>'+esc(L(UNIT[j.unit])||"€")+'</small></div>')+
+    '<dl class="jd-rows">'+row("jd_when",fmtWhen(j))+row("jd_where",fmtPlace(j))+row("jd_type",L(TYPE[j.job_type]))+row("jd_need",spots(j.spots))+row("jd_phone",j.on_behalf_phone)+(j.student?row("jd_stu",t("jd_stu_y")):'')+'</dl>'+
     (j.about?'<h3 class="jd-sec">'+esc(t("jd_about"))+'</h3><p class="jd-text">'+esc(j.about)+'</p>':'')+
     '<div id="jdFirm">'+(!j.on_behalf_name&&f.about?firmAbout(f.about):'')+'</div>'+
     (own||j.on_behalf_phone?'':'<p class="jd-lock">'+LOCK_I+'<span>'+esc(t("jd_lock"))+'</span></p>');
@@ -1238,8 +1200,8 @@ function openJob(id,sent){
     :(profile&&profile.role!=="worker")?''
     :'<button class="btn grow" data-act="apply" data-jd="1" data-id="'+esc(j.id)+'">'+esc(t("apply"))+'</button>';
   JD_CUR=j;
-  el("jdFoot").innerHTML='<div class="jd2a">'+(!own&&canSave()?'<button type="button" class="heart'+(sv?" on":"")+'" data-act="save" data-id="'+esc(j.id)+'" aria-pressed="'+sv+'" aria-label="'+esc(t(sv?"unsave_job":"save_job"))+'">'+BM9+'</button>':'')+shareBtn(j,1)+act+'</div>'+
-    '<div class="jd2l"><button type="button" class="link" data-act="story">'+esc(t("story"))+'</button>'+(own?'':'<button class="link rep" data-act="report" data-id="'+esc(j.id)+'">'+esc(t("report"))+'</button>')+'</div>'+
+  el("jdFoot").innerHTML=act+shareBtn(j)+'<button type="button" class="btn alt sm" data-act="story">'+esc(t("story"))+'</button>'+(!own&&canSave()?'<button type="button" class="heart'+(sv?" on":"")+'" data-act="save" data-id="'+esc(j.id)+'" aria-pressed="'+sv+'" aria-label="'+esc(t(sv?"unsave_job":"save_job"))+'">'+BM9+'</button>':'')+
+    (own?'':'<button class="link rep" data-act="report" data-id="'+esc(j.id)+'">'+esc(t("report"))+'</button>')+
     (isAdmin?'<button class="btn sm" style="background:var(--bad);border-color:var(--bad);color:#fff" data-act="admremove" data-id="'+esc(j.id)+'">'+esc(t("adm_rm"))+'</button>':'');
   el("jdFoot").hidden=!el("jdFoot").innerHTML;
   if(!el("jobDlg").open) el("jobDlg").showModal();
