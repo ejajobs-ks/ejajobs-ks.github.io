@@ -2156,7 +2156,7 @@ async function renderMyApps(){
       acts=phoneLine(ph[j.owner],j)+locLine(loc[j.id])+'<div style="margin-top:10px">'+(mine[j.id+"|"+j.owner]?'<span class="tag">'+esc(t("reviewed"))+'</span>':'<button class="btn sm" data-act="review" data-job="'+j.id+'" data-target="'+j.owner+'" data-name="'+esc(fn)+'">'+esc(t("review_firm"))+'</button>')+'</div>';
     }
     return '<div class="card"><div class="row"><div><div class="role">'+esc(L(ROLE[j.job_role])||j.job_role||"")+'</div><div class="owner"><strong>'+esc(fn)+'</strong></div><div class="muted small">'+esc(fmtPlace(j))+' · '+esc(fmtWhen(j))+' · '+esc(payTxt(j))+'</div></div>'+statTag(a.status)+'</div>'+acts+'</div>'; }).join("");
-  el("acc").innerHTML=(myPhone?'':phoneBox())+accTabs(["prof","apps","of"])+
+  el("acc").innerHTML=(myPhone?'':phoneBox())+accTabs(["apps","of","prof"])+
     accPane("prof",availCard()+(myPhone?phoneBox():'')+admSlot()+accFoot())+
     accPane("apps",h+'<h2 style="margin-top:28px">'+esc(t("saved_h"))+'</h2><div id="savedList">'+skel(1)+'</div>')+
     accPane("of",'<div id="ofIn"></div>'); accDone();
