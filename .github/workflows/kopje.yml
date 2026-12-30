@@ -1,0 +1,59 @@
+name: Kopja e databazës
+
+# Çdo natë merr një kopje të databazës (Supabase), e shifron me fjalëkalimin
+# BACKUP_PASS dhe e ruan si "artifact" për 30 ditë. Pa fjalëkalimin, kopja nuk lexohet.
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kopje
+  cancel-in-progress: false
+
+jobs:
+  kopje:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Kontrollo sekretet
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PW: ${{ secrets.BACKUP_PASS }}
+        run: |
+          if [ -z "$DB" ] || [ -z "$PW" ]; then echo "Mungon SUPABASE_DB_URL ose BACKUP_PASS te GitHub Secrets."; exit 1; fi
+
+      - name: Instalo pg_dump 17
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+          /usr/lib/postgresql/17/bin/pg_dump --version
+
+      - name: Merr dhe shifro kopjen
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PW: ${{ secrets.BACKUP_PASS }}
+        run: |
+          set -euo pipefail
+          D=$(date -u +%Y-%m-%d)
+          mkdir -p out
+          /usr/lib/postgresql/17/bin/pg_dump "$DB" --format=custom --no-owner --no-privileges \
+            --schema=public --schema=auth --schema=storage -f "kopje-$D.dump"
+          gpg --batch --yes --pinentry-mode loopback --passphrase "$PW" \
+            --symmetric --cipher-algo AES256 -o "out/kopje-$D.dump.gpg" "kopje-$D.dump"
+          rm -f "kopje-$D.dump"
+          ls -lh out
+
+      - name: Ruaje për 30 ditë
+        uses: actions/upload-artifact@v4
+        with:
+          name: kopje-${{ github.run_id }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: error
