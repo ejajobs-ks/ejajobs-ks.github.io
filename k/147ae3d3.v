@@ -1,1 +1,0 @@
-https://ercqsqqfvccpwbpjmcls.supabase.co/storage/v1/object/public/photos/147ae3d3-d604-4025-9b5c-5f8e89c063fb/karta-my8x161j.jpg
