@@ -914,6 +914,19 @@ html body #main #list .j9 .pl .pay{background:#0A7A4E!important;color:#fff!impor
 html body #list .j9 .jcat{width:52px!important;height:52px!important}
 html body #board .bhead{font:800 24px var(--fb)!important;color:#111827!important;margin:18px 0 12px!important}
 }
+/*kartat e punetoreve v2*/
+html body #main .card.wkc.w9{border:1px solid #E5E7EB!important;box-shadow:none!important;background:#fff!important;border-radius:16px!important}
+html body #main .w9 .pl span{background:#F3F4F6!important;color:#374151!important;font-weight:600!important}
+html body #main .w9 .pl span.st{background:#E7F5EE!important;color:#0A6B45!important;font-weight:700!important;display:inline-flex;align-items:center;gap:4px}
+.w9 .pl span.st i{width:6px;height:6px;border-radius:50%;background:#0A7A4E;display:inline-block}
+html body #main .w9 .bt.bt2{display:flex!important;justify-content:space-between;align-items:center;grid-template-columns:none!important;margin-top:8px!important}
+html body #main .w9 .bt.bt2 .wkpl{background:none!important;border:0!important;box-shadow:none!important;padding:6px 0!important;min-height:0!important;width:auto!important;font:600 13px var(--fb)!important;color:#0A7A4E!important;cursor:pointer}
+html body #main .w9 .bt.bt2 .btn{width:auto!important;min-height:34px!important;padding:6px 16px!important;border-radius:10px!important;margin:0!important}
+html body #main .w9.wt0 .ph9 span.wkav{background:#E7F5EE!important;color:#0A6B45!important;border:0!important}
+html body #main .w9.wt1 .ph9 span.wkav{background:#E8EEF9!important;color:#2F4C8A!important;border:0!important}
+html body #main .w9.wt2 .ph9 span.wkav{background:#FBEFE3!important;color:#9A4B12!important;border:0!important}
+html body #main .w9.wt3 .ph9 span.wkav{background:#F1EAF8!important;color:#5B3A8C!important;border:0!important}
+html body #main .w9.wt4 .ph9 span.wkav{background:#E6F4F4!important;color:#13676B!important;border:0!important}
 /*plotëso profilin*/
 html body #main .card.td{padding:14px 16px!important}
 .td-h{display:flex;justify-content:space-between;align-items:baseline}.td-h b{font:800 17px var(--fd);color:#111827}.td-h span{font:700 14px var(--fb);color:#0A7A4E}
@@ -2745,11 +2758,13 @@ function wkCard(w){
   var jd=w.jobs_done>0?(w.jobs_done==1?t("wk_job1"):t("wk_jobs").replace("{n}",w.jobs_done)):"";
   var score=w.reviews>0?'<span class="rate">★ '+Number(w.stars).toFixed(1)+' ('+(+w.reviews||0)+')</span>':'<span class="muted small">'+esc(jd||t("wk_new"))+'</span>';
   var ab=String(w.about||"").trim();
-  return '<article class="card wkc w9" data-act="wkopen" data-id="'+w.id+'"><div class="top"><span class="ph9'+(av?" on":"")+'">'+wkPhoto(w,"wkav")+'</span><div class="tx">'+
+  var tn=0; String(w.id||w.name||"").split("").forEach(function(ch){ tn=(tn+ch.charCodeAt(0))%5; });
+  var stl=av?'<span class="st"><i></i>'+esc(L(AVT[w.avail_type]))+'</span>':'';
+  return '<article class="card wkc w9 wt'+tn+'" data-act="wkopen" data-id="'+w.id+'"><div class="top"><span class="ph9'+(av?" on":"")+'">'+wkPhoto(w,"wkav")+'</span><div class="tx">'+
     '<h3>'+esc(w.name)+(w.verified?'<span class="vf" title="'+esc(t("verified"))+'">✓</span>':'')+'</h3><div class="m">'+esc(meta)+'</div>'+
-    (av?'<span class="av2"><i></i>'+esc(t("wk_avail_"+w.avail_type))+'</span>':'')+'</div></div>'+
-    (sk?'<div class="pl">'+sk+'</div>':'')+(ab?'<p class="ab">'+esc(ab.length>110?ab.slice(0,107)+"…":ab)+'</p>':'')+
-    '<div class="sc">'+score+'</div><div class="bt"><button type="button" class="btn alt sm" data-act="wkopen" data-id="'+w.id+'">'+esc(t("w9_prof"))+'</button><button type="button" class="btn sm" data-act="wkoffer" data-id="'+w.id+'">'+esc(t("wk_offer"))+'</button></div></article>';
+    '</div></div>'+
+    ((sk||stl)?'<div class="pl">'+stl+sk+'</div>':'')+(ab?'<p class="ab">'+esc(ab.length>110?ab.slice(0,107)+"…":ab)+'</p>':'')+
+    '<div class="sc">'+score+'</div><div class="bt bt2"><button type="button" class="wkpl" data-act="wkopen" data-id="'+w.id+'">'+esc(t("w9_prof"))+' ›</button><button type="button" class="btn sm" data-act="wkoffer" data-id="'+w.id+'">'+esc(t("wk_offer"))+'</button></div></article>';
 }
 function openWorker(id){
   var w=WKMAP[id]; if(!w) return;
