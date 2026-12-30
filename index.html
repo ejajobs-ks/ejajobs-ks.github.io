@@ -2671,7 +2671,7 @@ function wkCard(w){
   var sk=(w.skills||[]).filter(function(c){ return ROLE[c]; }).slice(0,3).map(function(c){ return '<span>'+esc(L(ROLE[c]))+'</span>'; }).join("");
   var av=w.avail_type&&AVT[w.avail_type];
   var jd=w.jobs_done>0?(w.jobs_done==1?t("wk_job1"):t("wk_jobs").replace("{n}",w.jobs_done)):"";
-  var score=(w.reviews>0?'<span class="rate">★ '+Number(w.stars).toFixed(1)+' ('+(+w.reviews||0)+')</span>':'')+((jd||!(w.reviews>0))?'<span class="muted small">'+(w.reviews>0?' · ':'')+esc(jd||t("wk_new"))+'</span>':'');
+  var score=w.reviews>0?'<span class="rate">★ '+Number(w.stars).toFixed(1)+' ('+(+w.reviews||0)+')</span>':'<span class="muted small">'+esc(jd||t("wk_new"))+'</span>';
   var ab=String(w.about||"").trim();
   return '<article class="card wkc w9" data-act="wkopen" data-id="'+w.id+'"><div class="top"><span class="ph9'+(av?" on":"")+'">'+wkPhoto(w,"wkav")+'</span><div class="tx">'+
     '<h3>'+esc(w.name)+(w.verified?'<span class="vf" title="'+esc(t("verified"))+'">✓</span>':'')+'</h3><div class="m">'+esc(meta)+'</div>'+
