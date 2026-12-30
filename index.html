@@ -942,7 +942,7 @@ html body #main .card.wkc.w9{padding:8px 10px!important;margin-bottom:5px!import
 <dialog id="jobDlg" aria-labelledby="jdTitle"><div class="hwrap"><div class="hhead"><strong id="jdTitle"></strong><button class="link" type="button" data-act="jdclose" id="jdClose"></button></div><div class="hpane" id="jdBody"></div><div class="jd-foot" id="jdFoot"></div></div></dialog>
 <dialog id="notifDlg" aria-labelledby="ntTitle"><div class="hwrap"><div class="hhead"><strong id="ntTitle"></strong><button class="link" type="button" data-act="ntclose" id="ntClose"></button></div><div class="hpane" id="ntList"></div></div></dialog>
 <dialog id="dlg"><div class="dlgbar"><button class="link dlgback" type="button" data-act="close">&larr; Kthehu</button></div><div id="dlgBody"></div></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script>
 var WA_BIZ="38344197556";
 "use strict";
@@ -1025,7 +1025,7 @@ var T={
 var lang="sq"; try{ lang=localStorage.getItem("eja-lang")==="en"?"en":"sq"; }catch(e){}
 function t(k){ var v=T[k]; return v?v[lang==="en"?1:0]:k; }
 function L(o){ return o?(o[lang]||o.sq||""):""; }
-var db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+var db=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 var TERMS_OK=true, JOBMAP={}, NOTIF=[], NT_OK=false, ntTimer=null, BASE_TITLE=document.title;
 var me=null, profile=null, myPhone=null, myCon={}, myDet={}, editing=(location.hash==="#profili"), view=(location.hash==="#llogaria"||location.hash==="#profili"?"account":location.hash==="#punetore"?"workers":"home"), fCity="all", fCat="all", fStu=false, fWhen="all", fQ="", showAll=false, JOBS=[], RT={}, MINE={}, pendingApply=null, manual=false;
 var obRole=null; function setIntent(r){ try{ localStorage.setItem("eja-intent",r); }catch(e){} } function getIntent(){ try{ return localStorage.getItem("eja-intent"); }catch(e){ return null; } }
@@ -1217,9 +1217,9 @@ async function boot(){
   render();
   if(me&&SMS_NEW){ var sd=SMS_NEW; SMS_NEW=null; smsCall({act:"send",purpose:"verify"}).then(function(r){ if(r&&r.ok) openCode("verify",sd,true); }); }
 }
-db.auth.onAuthStateChange(function(ev,session){
+function ejAuthWatch(){ db.auth.onAuthStateChange(function(ev,session){
   if(!manual&&ev==="SIGNED_IN"&&session&&(!me||me.id!==session.user.id)){ setTimeout(function(){ boot(); },0); }
-});
+}); }
 /* Të dhënat e llogarisë lexohen njëherësh (paralelisht), jo njëra pas tjetrës, që faqja të hapet më shpejt. */
 async function loadProfile(){
   var q=await Promise.all([
@@ -3037,6 +3037,7 @@ document.addEventListener("click",async function(e){
     if(a.getAttribute("data-sure")!=="1"){ a.setAttribute("data-sure","1"); a.textContent=t("del2"); return; }
     a.disabled=true; var r3=await db.from("jobs").delete().eq("id",id); if(r3.error) alertBox(errText(r3.error)); renderAccount(); }
 });
-boot().catch(function(e){ el("main").innerHTML='<div class="msg err">'+esc(errText(e))+'</div>'; });
+function ejStart(){ try{ if(!db) db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY); }catch(e){ el("main").innerHTML='<div class="msg err">'+(lang==="en"?"Connection problem. Refresh the page.":"Problem me lidhjen. Rifresko faqen.")+'</div>'; return; } ejAuthWatch(); boot().catch(function(e){ el("main").innerHTML='<div class="msg err">'+esc(errText(e))+'</div>'; }); }
+if(db) ejStart(); else document.addEventListener("DOMContentLoaded",ejStart);
 </script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dae0346742af422c98637d46cb3bdc80"}'></script><!-- End Cloudflare Web Analytics -->
 </body></html>
