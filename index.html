@@ -1665,7 +1665,10 @@ async function renderHome(){
 }
 /* Lexon punët me logon e firmës. Nëse baza nuk e ka ende kolonën e logos, i lexon pa të, që lista të mos mbetet bosh. */
 async function jobsQuery(build){
-  var r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified,logo_url,about,nui)")); if(r.error) r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified,logo_url)"));
+  var r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified,logo_url,about,nui)"));
+  /* Seanca e vjetër (telefoni ishte në gjumë): rifresko hyrjen dhe provo sërish */
+  if(r.error&&(r.status===401||/JWT/i.test(r.error.message||""))){ try{ await db.auth.refreshSession(); }catch(_){} r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified,logo_url,about,nui)")); }
+  if(r.error) r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified,logo_url)"));
   if(r.error) r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified)"));
   if(r.error) r=await build(db.from("jobs").select("*"));
   /* Punë e postuar nga administratori në emër të një firme: shfaqet me emrin e firmës */
