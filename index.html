@@ -514,9 +514,9 @@ select,option{background-color:#fff;color:#111827}
 .go9{width:100%;min-height:48px;border-radius:14px!important;font-size:16px;background:linear-gradient(135deg,#0A7A4E,#0A7A4E)!important;color:#fff!important;border:0!important;box-shadow:0 10px 20px -10px rgba(10,122,78,.8)}
 .h9 .whenrow{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:8px -12px 0;padding:2px 12px;scrollbar-width:none}
 .h9 .whenrow::-webkit-scrollbar{display:none}
-.h9 .wchip{flex:none;background:var(--p9glass2)!important;border:1px solid var(--p9ln)!important;color:var(--p9tx)!important;font:600 14px var(--fb);padding:6px 8px;gap:4px}
-.h9 .wchip b{color:var(--p9acc);font-weight:800;margin-left:4px}
-.h9 .wchip[aria-pressed="true"]{background:#0A7A4E!important;color:#fff!important;border-color:#0A7A4E!important}.h9 .wchip[aria-pressed="true"] b{color:#6FD3A4}
+:is(.h9,.mrow9) .wchip{flex:none;background:var(--p9glass2)!important;border:1px solid var(--p9ln)!important;color:var(--p9tx)!important;font:600 14px var(--fb);padding:6px 8px;gap:4px}
+:is(.h9,.mrow9) .wchip b{color:var(--p9acc);font-weight:800;margin-left:4px}
+:is(.h9,.mrow9) .wchip[aria-pressed="true"]{background:#0A7A4E!important;color:#fff!important;border-color:#0A7A4E!important}:is(.h9,.mrow9) .wchip[aria-pressed="true"] b{color:#6FD3A4}
 .nh-cats{margin:8px -12px 0!important;padding:0 12px!important}
 .nh-cats .catrow{gap:6px!important;padding:2px 0 2px!important}
 .nh-cats .catchip{flex-direction:row!important;width:auto!important;min-width:0!important;gap:4px!important;padding:4px 8px 4px 6px!important;border:1px solid var(--p9ln)!important;background:var(--p9card)!important;border-radius:999px!important;font:600 13px var(--fb)!important;color:var(--p9tx)!important}
@@ -581,8 +581,8 @@ body{padding-bottom:0!important}.wrap{padding-bottom:0!important}#foot{margin-bo
 .j9 .lbl.u{color:#C2410C}
 
 /* Ngjyrat 2: e bardhe dhe e pastër (vetem me ngjyre te celet) */
-@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--p9bg:#FFFFFF;--p9card:#FFFFFF;--p9tx:#111827;--p9mu:#5B6470;--p9ln:#E5E7EB;--p9pill:#F3F4F6;--p9pay:#E7F5EE;--p9payt:#0A6B45;--p9glass:rgba(255,255,255,.9);--p9glass2:#FFFFFF;--p9acc:#0A7A4E;--p9in:#F6F7F9;--p9sh:rgba(17,24,39,.18);--bg:#FFFFFF;--surface:#FFFFFF;--line:#E5E7EB}:root:not([data-theme="dark"]) .h9 .mesh{display:none}:root:not([data-theme="dark"]) .h9h span{background:none;-webkit-text-fill-color:#0A7A4E;color:#0A7A4E}:root:not([data-theme="dark"]) .sbox:before{background:#D1D5DB}:root:not([data-theme="dark"]) .go9,:root:not([data-theme="dark"]) .j9 .jbtn .btn,:root:not([data-theme="dark"]) .w9 .bt .btn:not(.alt){background:#0A7A4E!important}:root:not([data-theme="dark"]) .ini0,:root:not([data-theme="dark"]) .ini1,:root:not([data-theme="dark"]) .ini2,:root:not([data-theme="dark"]) .ini3{background:#F3F4F6!important;color:#0A7A4E!important;border-color:#E5E7EB!important}:root:not([data-theme="dark"]) .j9 .lbl.u{color:#B42318}:root:not([data-theme="dark"]) .card.job.j9,:root:not([data-theme="dark"]) .card.wkc.w9{box-shadow:none!important}:root:not([data-theme="dark"]) .h9 .wchip[aria-pressed="true"],:root:not([data-theme="dark"]) .nh-cats .catchip[aria-pressed="true"]{background:#0A7A4E!important;border-color:#0A7A4E!important}}
-:root[data-theme="light"]{--p9bg:#FFFFFF;--p9card:#FFFFFF;--p9tx:#111827;--p9mu:#5B6470;--p9ln:#E5E7EB;--p9pill:#F3F4F6;--p9pay:#E7F5EE;--p9payt:#0A6B45;--p9glass:rgba(255,255,255,.9);--p9glass2:#FFFFFF;--p9acc:#0A7A4E;--p9in:#F6F7F9;--p9sh:rgba(17,24,39,.18);--bg:#FFFFFF;--surface:#FFFFFF;--line:#E5E7EB}:root[data-theme="light"] .h9 .mesh{display:none}:root[data-theme="light"] .h9h span{background:none;-webkit-text-fill-color:#0A7A4E;color:#0A7A4E}:root[data-theme="light"] .sbox:before{background:#D1D5DB}:root[data-theme="light"] .go9,:root[data-theme="light"] .j9 .jbtn .btn,:root[data-theme="light"] .w9 .bt .btn:not(.alt){background:#0A7A4E!important}:root[data-theme="light"] .ini0,:root[data-theme="light"] .ini1,:root[data-theme="light"] .ini2,:root[data-theme="light"] .ini3{background:#F3F4F6!important;color:#0A7A4E!important;border-color:#E5E7EB!important}:root[data-theme="light"] .j9 .lbl.u{color:#B42318}:root[data-theme="light"] .card.job.j9,:root[data-theme="light"] .card.wkc.w9{box-shadow:none!important}:root[data-theme="light"] .h9 .wchip[aria-pressed="true"],:root[data-theme="light"] .nh-cats .catchip[aria-pressed="true"]{background:#0A7A4E!important;border-color:#0A7A4E!important}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--p9bg:#FFFFFF;--p9card:#FFFFFF;--p9tx:#111827;--p9mu:#5B6470;--p9ln:#E5E7EB;--p9pill:#F3F4F6;--p9pay:#E7F5EE;--p9payt:#0A6B45;--p9glass:rgba(255,255,255,.9);--p9glass2:#FFFFFF;--p9acc:#0A7A4E;--p9in:#F6F7F9;--p9sh:rgba(17,24,39,.18);--bg:#FFFFFF;--surface:#FFFFFF;--line:#E5E7EB}:root:not([data-theme="dark"]) .h9 .mesh{display:none}:root:not([data-theme="dark"]) .h9h span{background:none;-webkit-text-fill-color:#0A7A4E;color:#0A7A4E}:root:not([data-theme="dark"]) .sbox:before{background:#D1D5DB}:root:not([data-theme="dark"]) .go9,:root:not([data-theme="dark"]) .j9 .jbtn .btn,:root:not([data-theme="dark"]) .w9 .bt .btn:not(.alt){background:#0A7A4E!important}:root:not([data-theme="dark"]) .ini0,:root:not([data-theme="dark"]) .ini1,:root:not([data-theme="dark"]) .ini2,:root:not([data-theme="dark"]) .ini3{background:#F3F4F6!important;color:#0A7A4E!important;border-color:#E5E7EB!important}:root:not([data-theme="dark"]) .j9 .lbl.u{color:#B42318}:root:not([data-theme="dark"]) .card.job.j9,:root:not([data-theme="dark"]) .card.wkc.w9{box-shadow:none!important}:root:not([data-theme="dark"]) :is(.h9,.mrow9) .wchip[aria-pressed="true"],:root:not([data-theme="dark"]) .nh-cats .catchip[aria-pressed="true"]{background:#0A7A4E!important;border-color:#0A7A4E!important}}
+:root[data-theme="light"]{--p9bg:#FFFFFF;--p9card:#FFFFFF;--p9tx:#111827;--p9mu:#5B6470;--p9ln:#E5E7EB;--p9pill:#F3F4F6;--p9pay:#E7F5EE;--p9payt:#0A6B45;--p9glass:rgba(255,255,255,.9);--p9glass2:#FFFFFF;--p9acc:#0A7A4E;--p9in:#F6F7F9;--p9sh:rgba(17,24,39,.18);--bg:#FFFFFF;--surface:#FFFFFF;--line:#E5E7EB}:root[data-theme="light"] .h9 .mesh{display:none}:root[data-theme="light"] .h9h span{background:none;-webkit-text-fill-color:#0A7A4E;color:#0A7A4E}:root[data-theme="light"] .sbox:before{background:#D1D5DB}:root[data-theme="light"] .go9,:root[data-theme="light"] .j9 .jbtn .btn,:root[data-theme="light"] .w9 .bt .btn:not(.alt){background:#0A7A4E!important}:root[data-theme="light"] .ini0,:root[data-theme="light"] .ini1,:root[data-theme="light"] .ini2,:root[data-theme="light"] .ini3{background:#F3F4F6!important;color:#0A7A4E!important;border-color:#E5E7EB!important}:root[data-theme="light"] .j9 .lbl.u{color:#B42318}:root[data-theme="light"] .card.job.j9,:root[data-theme="light"] .card.wkc.w9{box-shadow:none!important}:root[data-theme="light"] :is(.h9,.mrow9) .wchip[aria-pressed="true"],:root[data-theme="light"] .nh-cats .catchip[aria-pressed="true"]{background:#0A7A4E!important;border-color:#0A7A4E!important}
 
 /* Lart me kompakte */
 .h9{padding-top:8px}
@@ -599,7 +599,7 @@ body{padding-bottom:0!important}.wrap{padding-bottom:0!important}#foot{margin-bo
  :root:not([data-theme="light"]) .go9,:root:not([data-theme="light"]) .j9 .jbtn .btn,:root:not([data-theme="light"]) .w9 .bt .btn:not(.alt){background:#0A7A4E!important}
  :root:not([data-theme="light"]) .card.job.j9,:root:not([data-theme="light"]) .card.wkc.w9{box-shadow:none!important}
  :root:not([data-theme="light"]) .ini0,:root:not([data-theme="light"]) .ini1,:root:not([data-theme="light"]) .ini2,:root:not([data-theme="light"]) .ini3{background:#222A26!important;color:#6FD3A4!important;border-color:#2A322E!important}
- :root:not([data-theme="light"]) .h9 .wchip[aria-pressed="true"],:root:not([data-theme="light"]) .nh-cats .catchip[aria-pressed="true"]{background:#0A7A4E!important;border-color:#0A7A4E!important}}
+ :root:not([data-theme="light"]) :is(.h9,.mrow9) .wchip[aria-pressed="true"],:root:not([data-theme="light"]) .nh-cats .catchip[aria-pressed="true"]{background:#0A7A4E!important;border-color:#0A7A4E!important}}
 :root[data-theme="dark"]{--p9bg:#0F1412;--p9card:#171D1A;--p9tx:#F2F4F3;--p9mu:#A3ACA7;--p9ln:#2A322E;--p9pill:#222A26;--p9pay:#123D2B;--p9payt:#6FD3A4;--p9glass:rgba(15,20,18,.88);--p9glass2:#171D1A;--p9acc:#34C38A;--p9in:#1E2522;--p9sh:rgba(0,0,0,.6);--bg:#0F1412;--surface:#171D1A;--line:#2A322E}
 :root[data-theme="dark"] .h9 .mesh{display:none}
 :root[data-theme="dark"] .h9h span{background:none!important;-webkit-text-fill-color:#6FD3A4;color:#6FD3A4}
@@ -706,7 +706,7 @@ dialog#dlg{padding-top:0}
 @media(min-width:900px){.ftBcols{grid-template-columns:repeat(4,1fr)!important}.ftBcta p{display:block;margin:0;font-size:14px}}
 /*603010: jeshile vetem te butonat kryesore dhe statuset*/
 html body .h9h span{background:none!important;-webkit-text-fill-color:#111827!important;color:#111827!important}
-html body .h9 .wchip:not([aria-pressed="true"]) b,html body .nh-cats .catchip:not([aria-pressed="true"]) .cnt{color:#5B6470!important}
+html body :is(.h9,.mrow9) .wchip:not([aria-pressed="true"]) b,html body .nh-cats .catchip:not([aria-pressed="true"]) .cnt{color:#5B6470!important}
 html body .nh-cats .catchip:not([aria-pressed="true"]) svg{stroke:#374151!important}
 html body .lang button[aria-pressed="true"]{background:#111827!important;border-color:#111827!important;color:#fff!important}
 html body .j9 .role,html body .rname,html body .mj9 .person .dmore{color:#374151!important}
@@ -935,6 +935,10 @@ html body .cf9 .cf-y{background:#0A7A4E;color:#fff;border:1px solid #0A7A4E}html
 /*nen 18*/
 .mn9{display:inline-flex;align-items:center;background:#F3F4F6;color:#111827;border:1px solid #E5E7EB;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;white-space:nowrap}
 .mn9.kd{margin:8px 6px 0 0}
+/*nje rresht per filtrat*/
+.nh-cats .mrow9{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;scrollbar-width:none;margin:0}.nh-cats .mrow9::-webkit-scrollbar{display:none}
+.mrow9>#whenrow,.mrow9>#tiles{display:contents}
+.mrow9 .wchip{flex:none;white-space:nowrap}
 /*kryefaqja e firmes*/
 .fh9{padding:6px 0 0}.fh9+div[hidden]+.instslot:empty{display:none}.fh9 .fh-hi{display:inline-flex;align-items:center;gap:6px;background:#E7F5EE;color:#0A6B45;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin:0}.fh9 .fh-hi>i{width:7px;height:7px;border-radius:50%;background:#0A7A4E;flex:none;animation:fhp 1.6s ease-in-out infinite}@keyframes fhp{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.fh9 .fh-hi>i{animation:none}}
 .fh9 h1{font-size:26px;line-height:1.15;margin:8px 0 12px;color:#111827;font-weight:800;letter-spacing:-.02em}
@@ -1720,8 +1724,8 @@ async function renderHome(){
      '<label class="f9">'+SRCH+'<input id="hq" type="search" aria-label="'+esc(t("hs_what"))+'" placeholder="'+esc(t("h9_q"))+'" value="'+esc(fQ)+'"></label>'+
      '<div class="h9row"><label class="f9">'+PIN.replace(/width="15" height="15"/,'width="20" height="20"')+'<select id="hc" aria-label="'+esc(t("hs_where"))+'">'+cityOpts()+'</select></label>'+
      '<button class="btn go9" type="submit">'+esc(t("h9_go2"))+'</button></div></form>'+
-   '<div class="chips whenrow" id="whenrow"></div>'+NHWK+h9Vis()+'</section>'+
-   '<section class="nh-cats"><div class="chips catrow" id="tiles"></div></section><div class="instslot"></div><div class="pushslot home"></div>')+
+   NHWK+h9Vis()+'</section>'+
+   '<section class="nh-cats"><div class="chips catrow mrow9"><div class="whenrow" id="whenrow"></div><div id="tiles"></div></div></section><div class="instslot"></div><div class="pushslot home"></div>')+
    '<section id="board"><h2 class="bhead">'+esc(t("board_h"))+'<span id="jcount"></span></h2><div id="fbar"></div><div id="catbar"></div><div id="list">'+skel(3)+'</div></section><section class="hx" id="hx"></section>';
   if(isF){ fhWorkers(); fhLive(); fhMine(); drawHx(); showInst(); drawPush(); await loadJobs(); renderBoard(); return; }
   el("tiles").innerHTML=stuBtn()+TILES.map(function(c){ return '<button type="button" class="chip catchip" data-cat="'+c+'" title="'+esc(L(CAT[c]))+'">'+illus(c,true)+'<span>'+esc(L(SHORT[c]||CAT[c]))+'</span><span class="cnt"></span></button>'; }).join("");
@@ -1729,9 +1733,9 @@ async function renderHome(){
 }
 /* Lexon punët me logon e firmës. Nëse baza nuk e ka ende kolonën e logos, i lexon pa të, që lista të mos mbetet bosh. */
 async function jobsQuery(build){
-  var r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified,logo_url,about,nui)"));
+  var r=await build(db.from("jobs").select("*, firm:profiles!owner(name,role,verified,logo_url,about,nui)"));
   /* Seanca e vjetër (telefoni ishte në gjumë): rifresko hyrjen dhe provo sërish */
-  if(r.error&&(r.status===401||/JWT/i.test(r.error.message||""))){ try{ await db.auth.refreshSession(); }catch(_){} r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified,logo_url,about,nui)")); }
+  if(r.error&&(r.status===401||/JWT/i.test(r.error.message||""))){ try{ await db.auth.refreshSession(); }catch(_){} r=await build(db.from("jobs").select("*, firm:profiles!owner(name,role,verified,logo_url,about,nui)")); }
   if(r.error) r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified,logo_url)"));
   if(r.error) r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified)"));
   if(r.error) r=await build(db.from("jobs").select("*"));
@@ -2115,7 +2119,7 @@ function storyJob(j){
   else { var amt=String(Number(j.pay)).replace(".",",")+" €"; var s2=fitText(c,amt,900,300,"900"); c.font="900 "+s2+"px "+f; c.fillStyle="#0A7A4E"; y+=s2*0.85; c.fillText(amt,80,y);
     c.fillStyle="#06140F"; c.font="800 64px "+f; y+=90; c.fillText(t("sd_per")+" "+String(L(UNIT[j.unit])||"").replace("€/",""),90,y); }
   y+=110; c.fillStyle="#06140F"; var role=L(ROLE[j.job_role])||j.job_role||""; var s3=fitText(c,role,900,110,"900"); c.font="900 "+s3+"px "+f; c.fillText(role,90,y);
-  var firm=(j.firm&&j.firm.name)||j.on_behalf_name||""; if(firm){ y+=80; c.fillStyle="#0A7A4E"; c.font="800 56px "+f; fitText(c,firm,900,56,"800"); c.fillText(firm,90,y); }
+  var firm=(j.firm&&j.firm.role==="private")?"":((j.firm&&j.firm.name)||j.on_behalf_name||""); if(firm){ y+=80; c.fillStyle="#0A7A4E"; c.font="800 56px "+f; fitText(c,firm,900,56,"800"); c.fillText(firm,90,y); }
   y+=70; c.font="600 50px "+f; c.fillStyle="#5B6470";
   var rows=[fmtPlace(j), fmtWhen(j), L(TYPE[j.job_type])+(j.spots?" · "+t("sd_need").replace("{n}",spots(j.spots)):"")].filter(Boolean);
   rows.forEach(function(r){ wrapLines(c,r,900).slice(0,2).forEach(function(l){ y+=72; c.fillText(l,90,y); }); });
@@ -2129,7 +2133,7 @@ function storyDay(list){
   y+=50; var shown=list.slice(0,6);
   shown.forEach(function(j){ y+=24; rrect(c,90,y,900,150,28); c.fillStyle="#fff"; c.fill();
     var role=L(ROLE[j.job_role])||j.job_role||""; c.fillStyle="#06140F"; var s=fitText(c,role,560,50,"900"); c.font="900 "+s+"px "+f; c.fillText(role,124,y+66);
-    c.fillStyle="#5B6470"; c.font="600 34px "+f; var sub=(L(CITY[j.city])||j.city||"")+(((j.firm&&j.firm.name)||j.on_behalf_name)?" · "+((j.firm&&j.firm.name)||j.on_behalf_name):""); fitText(c,sub,560,34,"600"); c.fillText(sub,124,y+116);
+    c.fillStyle="#5B6470"; c.font="600 34px "+f; var fnm=(j.firm&&j.firm.role==="private")?"":((j.firm&&j.firm.name)||j.on_behalf_name||""), sub=(L(CITY[j.city])||j.city||"")+(fnm?" · "+fnm:""); fitText(c,sub,560,34,"600"); c.fillText(sub,124,y+116);
     var p=payNeg(j)?t("pay_neg_s"):String(Number(j.pay)).replace(".",",")+" "+(L(UNIT[j.unit])||""); c.fillStyle="#0A7A4E"; var ps=fitText(c,p,300,48,"900"); c.font="900 "+ps+"px "+f; c.textAlign="right"; c.fillText(p,956,y+92); c.textAlign="left";
     if(isUrg(j)){ rrect(c,90,y,12,150,6); c.fillStyle="#E5322D"; c.fill(); }
     y+=150; });
@@ -2178,7 +2182,7 @@ function jobEnded(j){
 }
 function whenStr(d,a,b,lg){ var p=String(d).split("-"), dt=new Date(+p[0],+p[1]-1,+p[2]); return DAYS[lg==="en"?"en":"sq"][dt.getDay()]+", "+p[2]+"."+p[1]+"."+p[0]+(a?" · "+a+(b?"–"+b+(hmMin(b)<=hmMin(a)?T.next_day[lg==="en"?1:0]:""):""):""); }
 function fmtWhen(j){ j=j||{}; return j.work_date?whenStr(j.work_date,String(j.time_from||"").slice(0,5),String(j.time_to||"").slice(0,5),lang):(j.when_text||""); }
-function fmtPlace(j){ j=j||{}; var c=L(CITY[j.city])||j.city||"", pl=String(j.place||"").trim(); var same=pl&&c&&pl.toLowerCase().replace(/[ëe]/g,"e")===c.toLowerCase().replace(/[ëe]/g,"e"); return c+(pl&&!same?", "+pl:""); }
+function fmtPlace(j){ j=j||{}; var c=L(CITY[j.city])||j.city||"", pl=String(j.place||"").trim(); var nz=function(x){ return x.toLowerCase().replace(/ë/g,"e").replace(/sh/g,"s").replace(/[^a-zçšž]/g,"").slice(0,6); }, same=pl&&c&&nz(pl)===nz(c); return c+(pl&&!same?", "+pl:""); }
 function names(map,arr){ return (arr||[]).map(function(k){ return L(map[k]); }).filter(Boolean).join(", "); }
 function boxes(map,name,sel){ return '<div class="skills">'+Object.keys(map).map(function(k){ return '<label><input type="checkbox" name="'+name+'" value="'+k+'"'+((sel||[]).indexOf(k)>=0?" checked":"")+'> '+esc(L(map[k]))+'</label>'; }).join("")+'</div>'; }
 function roleBoxes(sel){ sel=sel||[]; return '<div class="rgwrap">'+Object.keys(CAT).map(function(c){ var n=CAT[c].roles.filter(function(k){ return sel.indexOf(k)>=0; }).length; return '<details class="rgrp" name="rg"><summary><span>'+esc(L(CAT[c]))+'</span><span class="rgc">'+(n||"")+'</span></summary><div class="skills">'+CAT[c].roles.map(function(k){ return '<label><input type="checkbox" name="sk" value="'+k+'"'+(sel.indexOf(k)>=0?" checked":"")+'> '+esc(L(ROLE[k]))+'</label>'; }).join("")+'</div></details>'; }).join("")+'</div>'; }
@@ -2217,9 +2221,9 @@ function jobCard(j){
     (!own&&canSave()?'<button type="button" class="heart bm9'+(sv?" on":"")+'" data-act="save" data-id="'+j.id+'" aria-pressed="'+sv+'" aria-label="'+esc(t(sv?"unsave_job":"save_job"))+'">'+BM9+'</button>':'')+
     '<div class="jtop">'+jobAv(j,f)+'<div class="jmain">'+
       (isUrg(j)?'<span class="lbl u">'+esc(t("urgent"))+'</span>':'')+
-      (f.name?'<div class="co"><span class="rfirm">'+esc(f.name)+'</span>'+(f.verified?'<span class="vf" title="'+esc(t("verified"))+'">✓</span>':'')+rate(RT[j.owner])+'</div>':'')+
+      (f.name?'<div class="co"><span class="rfirm">'+esc(f.role==="private"?t("ob_pv"):f.name)+'</span>'+(f.verified?'<span class="vf" title="'+esc(t("verified"))+'">✓</span>':'')+rate(RT[j.owner])+'</div>':'')+
       '<h3 class="role"><span class="rname">'+esc(L(ROLE[j.job_role])||j.job_role)+'</span></h3>'+
-      '<div class="lc">'+esc(fmtPlace(j))+'</div></div></div>'+
+      '<div class="lc">'+esc(f.role==="private"?(L(CITY[j.city])||j.city||""):fmtPlace(j))+'</div></div></div>'+
     '<div class="pl">'+pills+'</div>'+
     '<div class="ft"><div class="fl">'+(ps?'<span>'+esc(ps)+'</span>':'')+(cd?'<span class="cd"><i></i>'+esc(cd)+'</span>':'')+'</div><div class="jbtn">'+shareBtn(j,1)+btn+'</div></div></article>'; }
 var SAVED={};
