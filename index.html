@@ -2193,7 +2193,10 @@ async function resizeImage(file){
     x.fillStyle="#fff"; x.fillRect(0,0,S,S);
     var sc=Math.max(S/img.naturalWidth,S/img.naturalHeight), w=img.naturalWidth*sc, h=img.naturalHeight*sc;
     x.drawImage(img,(S-w)/2,(S-h)/2,w,h);
-    return await new Promise(function(ok){ c.toBlob(ok,"image/jpeg",0.85); });
+    var bl=await new Promise(function(ok){ try{ c.toBlob(ok,"image/jpeg",0.85); }catch(e){ ok(null); } });
+    /* Disa shfletues brenda aplikacioneve (TikTok, Instagram) s'e kthejnë foton: e marrim ndryshe */
+    if(!bl){ var d=c.toDataURL("image/jpeg",0.85), bs=atob(d.split(",")[1]), ar=new Uint8Array(bs.length); for(var i=0;i<bs.length;i++) ar[i]=bs.charCodeAt(i); bl=new Blob([ar],{type:"image/jpeg"}); }
+    return bl;
   } finally { URL.revokeObjectURL(url); }
 }
 async function uploadLogo(file){
@@ -2201,7 +2204,7 @@ async function uploadLogo(file){
   if(!file||!/^image\//.test(file.type)){ msg(m,t("logo_bad")); return; }
   var blob; try{ blob=await resizeImage(file); }catch(e){ msg(m,t("logo_bad")); return; }
   var path=me.id+"/logo.jpg";
-  var up=await db.storage.from("logos").upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
+  var up=await upFresh("logos",path,blob);
   if(up.error){ msg(m,errText(up.error)); return; }
   var pub=db.storage.from("logos").getPublicUrl(path).data.publicUrl+"?v="+Date.now();
   var r=await db.from("profiles").update({logo_url:pub}).eq("id",me.id).select().single();
@@ -2918,12 +2921,17 @@ function pfBlock(){
     '<label>'+esc(t("pf_cities"))+'</label><div class="skills cmp">'+BIG.map(function(c){ return '<label><input type="checkbox" name="wc" value="'+c+'"'+((myDet.work_cities||[]).indexOf(c)>=0?" checked":"")+'> '+esc(L(CITY[c]))+'</label>'; }).join("")+'</div>'+
     '<p class="muted small" style="margin:8px 0 0">'+esc(t("pf_complete_tip"))+'</p></div>';
 }
+/* Ngarkim fotoje: nëse hyrja ka skaduar (telefoni ishte në gjumë), rifreskohet dhe provohet edhe një herë */
+async function upFresh(bucket,path,blob){ var o={upsert:true,contentType:"image/jpeg",cacheControl:"3600"};
+  var up=await db.storage.from(bucket).upload(path,blob,o);
+  if(up.error){ try{ await db.auth.refreshSession(); }catch(_){} up=await db.storage.from(bucket).upload(path,blob,o); }
+  return up; }
 async function uploadPhoto(file){
   var m=el("mPh");
   if(!file||!/^image\//.test(file.type)){ msg(m,t("logo_bad")); return; }
   var blob; try{ blob=await resizeImage(file); }catch(e){ msg(m,t("logo_bad")); return; }
   var path=me.id+"/p-"+Math.random().toString(36).slice(2,12)+".jpg";
-  var up=await db.storage.from("photos").upload(path,blob,{upsert:true,contentType:"image/jpeg",cacheControl:"3600"});
+  var up=await upFresh("photos",path,blob);
   if(up.error){ msg(m,/bucket|not found/i.test(up.error.message||"")?t("pf_photo_off"):errText(up.error)); return; }
   PHOTO_URL=db.storage.from("photos").getPublicUrl(path).data.publicUrl;
   el("phPrev").innerHTML='<img class="logo-lg" src="'+esc(PHOTO_URL)+'" alt="">'; el("phDel").hidden=false; msg(m,t("pf_photo_ok"),true);
