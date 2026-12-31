@@ -947,9 +947,20 @@ html body .fh9 .fh-all{background:none;border:0;box-shadow:none;color:#0A7A4E;fo
 .fh9 .fh-c.sk{height:118px;background:#F3F4F6;border-color:#F3F4F6;box-shadow:none}
 .fh9 .fh-t{display:flex;gap:10px;align-items:center;min-width:0}.fh9 .fh-t>div{min-width:0}.fh9 .fh-t b{display:block;font-size:14px;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fh9 .fh-t small{font-size:12px;color:#5B6470}
 .fh9 .fh-av{width:32px;height:32px;font-size:14px;border-radius:50%;object-fit:cover;flex:none}
-.fh9 .fh-p{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;min-height:22px}.fh9 .fh-p>*{flex:none}.fh9 .fh-p .st{display:inline-flex;align-items:center;gap:5px;background:#E7F5EE;color:#0A6B45;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+.fh9 .fh-p{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;min-height:22px}.fh9 .fh-p>*{flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fh9 .fh-p .st{display:inline-flex;align-items:center;gap:5px;background:#E7F5EE;color:#0A6B45;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
 .fh9 .fh-p .st i{width:6px;height:6px;border-radius:50%;background:#0A7A4E}.fh9 .fh-p .rl{background:#F3F4F6;color:#374151;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
 html body .fh9 .fh-c .btn{width:100%;border-radius:999px;min-height:36px;padding:6px 10px;font-size:13px}.fh9 .fh-none{margin:0;color:#5B6470;font-size:14px}
+/*kryefaqja e firmes: pamja*/
+.fh9 .fh-top{background:radial-gradient(120% 90% at 100% 0,#1E5A3F 0,rgba(30,90,63,0) 60%),linear-gradient(160deg,#0F3424,#06140F);border-radius:20px;padding:12px 14px;margin-top:4px;box-shadow:0 18px 34px -22px rgba(6,20,15,.9)}
+.fh9 .fh-top .fh-hi{background:rgba(111,211,164,.14);color:#6FD3A4}.fh9 .fh-top .fh-hi>i{background:#6FD3A4}
+.fh9 .fh-top h1{color:#fff;margin:6px 0 10px;font-size:22px}
+html body .fh9 .fh-top .fh-post{background:#fff;color:#0A6B45;box-shadow:none;min-height:44px;padding:10px}.fh9 .fh-top .fh-post svg{stroke:#0A7A4E}
+.fh9 .fh-st{display:flex;gap:14px;font-size:13px;color:#CFE6D8}.fh9 .fh-st:empty{display:none}.fh9 .fh-st b{color:#fff;font-size:15px;font-weight:800;margin-right:2px}
+.fm9 .fm-ic{width:32px;height:32px;border-radius:12px;background:#E7F5EE;color:#0A6B45;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.fm9 .fm-n b{display:inline-block;background:#F3F4F6;border-radius:999px;padding:2px 9px;font-size:13px}
+html body .fm9 .fm-r{padding:7px 0;min-height:48px}
+.fh9 .fh-c{border:0;box-shadow:0 1px 0 #E5E7EB,0 10px 22px -16px rgba(10,70,45,.45)}
+.fh9 .fh-av{box-shadow:0 0 0 2px #fff,0 0 0 4px #CFE6D8}
 /*shpalljet e tua*/
 .fm9{background:#fff;border:1px solid #E5E7EB;border-radius:18px;padding:12px 14px 2px;margin-top:12px;box-shadow:0 6px 16px -12px rgba(10,70,45,.35)}
 .fm9 .fm-h{display:flex;justify-content:space-between;align-items:center}.fm9 .fm-h b{font-size:16px;color:#111827}
@@ -1697,8 +1708,8 @@ async function renderHome(){
   NHWK=isW?'':'<div class="act9"><button type="button" data-go="hire"><span class="ic9">'+NV.plus+'</span><span><b>'+esc(t("h9_post"))+'</b><small>'+esc(t("h9_free_s"))+'</small></span></button>'+
     '<button type="button" data-act="workers"><span class="ic9">'+NV9.users+'</span><span><b>'+esc(t("h9_rdy0"))+'</b><small id="nhW2">'+esc(nW?t("h9_rdyn").replace("{n}",nW):t("h9_rdyp"))+'</small></span></button></div>';
   el("main").innerHTML=(isF?
-   '<section class="fh9"><span class="fh-hi"><i></i><span id="fhLive" style="transition:opacity .2s">'+esc(t("fh_hi").replace("{n}",String(profile.name||"").trim().split(/\s+/).slice(0,3).join(" ")||t("firm")))+'</span></span>'+
-   '<h1>'+esc(t("fh_h"))+'</h1><button type="button" class="fh-post" data-go="hire">'+NV.plus+'<span>'+esc(t("fh_post"))+'</span></button><div id="fhMine"></div>'+
+   '<section class="fh9"><div class="fh-top"><div class="fh-st" id="fhStat"></div><span class="fh-hi"><i></i><span id="fhLive" style="transition:opacity .2s">'+esc(t("fh_hi").replace("{n}",String(profile.name||"").trim().split(/\s+/).slice(0,3).join(" ")||t("firm")))+'</span></span>'+
+   '<h1>'+esc(t("fh_h"))+'</h1><button type="button" class="fh-post" data-go="hire">'+NV.plus+'<span>'+esc(t("fh_post"))+'</span></button></div><div id="fhMine"></div>'+
    '<div class="fh-row"><b>'+esc(t("fh_wk"))+'</b><button type="button" class="fh-all" data-act="workers" id="fhAll"></button></div>'+
    '<div class="fh-list" id="fhList"><div class="fh-c sk"></div><div class="fh-c sk"></div></div></section>'+
    '<div hidden><div id="whenrow"></div><div id="tiles">'+stuBtn()+'</div></div><div class="instslot"></div><div class="pushslot home"></div>':
@@ -2874,7 +2885,8 @@ var HIRES=null, FHT=null;
 async function fhLive(){
   try{ if(WKN===null){ var r=await db.rpc("public_worker_count"); WKN=(r&&!r.error&&typeof r.data==="number")?r.data:0; } }catch(_){ WKN=WKN||0; }
   try{ if(HIRES===null){ var q=await db.rpc("public_hires"); HIRES=(q&&!q.error&&typeof q.data==="number")?q.data:0; } }catch(_){ HIRES=HIRES||0; }
-  drawHx(); var e=el("fhLive"); if(!e) return;
+  drawHx(); var st=el("fhStat"); if(st){ var sp=[]; if(WKN>0) sp.push('<span><b>'+WKN+'</b> '+esc(t("h9v_wk"))+'</span>'); if(HIRES>0) sp.push('<span><b>'+HIRES+'</b> '+esc(t("hx_hires"))+'</span>'); if(sp.length){ st.innerHTML=sp.join(""); var hi=st.parentNode.querySelector(".fh-hi"); if(hi) hi.style.display="none"; } return; }
+  var e=el("fhLive"); if(!e) return;
   var msgs=[e.textContent]; if(WKN>0) msgs.push(t("fh_live_w").replace("{n}",WKN)); if(HIRES>0) msgs.push(t("fh_live_h").replace("{n}",HIRES));
   if(FHT) clearInterval(FHT); if(msgs.length<2) return; var i=0;
   FHT=setInterval(function(){ var x=el("fhLive"); if(!x){ clearInterval(FHT); FHT=null; return; } i=(i+1)%msgs.length; x.style.opacity=0; setTimeout(function(){ x.textContent=msgs[i]; x.style.opacity=1; },220); },3500);
@@ -2889,8 +2901,8 @@ async function fhMine(){
   jobs.sort(function(a,b){ return (b._p-a._p)||0; });
   box.innerHTML='<div class="fm9"><div class="fm-h"><b>'+esc(t("fm_h"))+'</b><button type="button" data-act="acc9" data-tab="jobs">'+esc(t("fm_all"))+'</button></div>'+
     (wait?'<p class="fm-w"><i></i>'+esc(wait===1?t("fm_wait1"):t("fm_wait").replace("{n}",wait))+'</p>':'')+
-    jobs.slice(0,3).map(function(j){ var meta=fmtWhen(j)||L(CITY[j.city])||"";
-      return '<button type="button" class="fm-r" data-act="acc9" data-tab="jobs"><span class="fm-l"><b>'+esc(L(ROLE[j.job_role])||j.job_role||"")+'</b><small>'+esc(meta)+'</small></span>'+
+    jobs.slice(0,3).map(function(j){ var meta=(j.job_type==="d"?fmtWhen(j):L(TYPE[j.job_type]))+(L(CITY[j.city])?" · "+L(CITY[j.city]):"");
+      return '<button type="button" class="fm-r" data-act="acc9" data-tab="jobs"><span class="fm-ic">'+esc((L(ROLE[j.job_role])||j.job_role||"?").charAt(0).toUpperCase())+'</span><span class="fm-l"><b>'+esc(L(ROLE[j.job_role])||j.job_role||"")+'</b><small>'+esc(meta)+'</small></span>'+
         '<span class="fm-n"><b>'+esc(j._a===1?t("fm_app1"):t("fm_apps").replace("{n}",j._a))+'</b><small class="'+(j._p?"on":"")+'">'+esc(j._p?(j._p===1?t("fm_pend1"):t("fm_pend").replace("{n}",j._p)):(j._a?"":t("fm_none")))+'</small></span><span class="fm-c">›</span></button>'; }).join("")+'</div>';
 }
 /* Kryefaqja e firmës: deri në 8 punëtorë të lirë, së pari nga qyteti i firmës */
@@ -2903,14 +2915,14 @@ async function fhWorkers(){
   var a=el("fhAll"); if(a) a.textContent=t("fh_all").replace("{n}",all.length);
   /* Renditja: së pari profilet më të plota, pastaj nga qyteti i firmës */
   var pct=function(w){ return pfPct({photo_url:w.photo_url,about_me:w.about_me,skills:w.skills,avail_days:w.avail_days,edu_level:w.edu_level,languages:w.languages,birth_year:w.age?new Date().getFullYear()-w.age:null}); };
-  var list=all.map(function(w,i){ return [w,i,pct(w),(w.city===city?0:1)]; }).sort(function(x,y){ return (y[2]-x[2])||(x[3]-y[3])||(x[1]-y[1]); }).slice(0,8).map(function(x){ return x[0]; });
+  var list=all.map(function(w,i){ return [w,i,pct(w),(w.city===city?0:1)]; }).sort(function(x,y){ return ((x[0].age&&x[0].age<18?1:0)-(y[0].age&&y[0].age<18?1:0))||(y[2]-x[2])||(x[3]-y[3])||(x[1]-y[1]); }).slice(0,8).map(function(x){ return x[0]; });
   if(!list.length){ box.innerHTML='<p class="fh-none">'+esc(t("fh_none"))+'</p>'; return; }
   box.innerHTML=list.map(function(w){
     var meta=[w.age?w.age+" "+t("years"):"",L(CITY[w.city])||""].filter(Boolean).join(" · ");
     var rl=(w.skills||[]).filter(function(c){ return ROLE[c]; })[0];
     var av=w.avail_type&&AVT[w.avail_type];
     return '<article class="fh-c" data-act="wkopen" data-id="'+w.id+'"><div class="fh-t">'+wkPhoto(w,"fh-av")+'<div><b>'+esc(w.name)+'</b><small>'+esc(meta)+'</small></div></div>'+
-      '<div class="fh-p">'+(w.age&&w.age<18?'<span class="mn9">'+esc(t("mn_tag"))+'</span>':'')+(av?'<span class="st"><i></i>'+esc(L(AVT[w.avail_type]))+'</span>':'')+(rl?'<span class="rl">'+esc(L(ROLE[rl]))+'</span>':'')+'</div>'+
+      '<div class="fh-p">'+(w.age&&w.age<18?'<span class="mn9">'+esc(t("mn_tag"))+'</span>':(rl?'<span class="rl">'+esc(L(ROLE[rl]))+'</span>':(av?'<span class="st"><i></i>'+esc(L(AVT[w.avail_type]))+'</span>':'')))+'</div>'+
       '<button type="button" class="btn sm" data-act="wkoffer" data-id="'+w.id+'">'+esc(t("wk_offer"))+'</button></article>'; }).join("");
 }
 function wkPhoto(w,cls){ return w.photo_url?'<img class="'+cls+'" src="'+esc(w.photo_url)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':avatar(w.name,null,cls); }
