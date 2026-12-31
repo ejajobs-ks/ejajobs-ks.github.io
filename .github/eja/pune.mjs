@@ -92,19 +92,19 @@ function poster(j, mode) {
   if (j.on_behalf_name) return j.on_behalf_name;
   const f = j.firm || {};
   if (mode === 'role') return f.role === 'private' ? '' : (f.name || '');
-  return (f.verified || f.nui) ? (f.name || '') : ''; // pa rolin: emri vetem per firma te verifikuara
+  return (f.verified || f.has_nui || f.nui) ? (f.name || '') : ''; // pa rolin: emri vetem per firma te verifikuara
 }
 
 // Vendi i punes fshihet per personat private. Kur nuk dihet lloji i llogarise, shfaqet vetem per firma te verifikuara.
 function hidePlace(j, mode) {
   if (j.on_behalf_name) return false;
   const f = j.firm || {};
-  return mode === 'role' ? f.role === 'private' : !(f.verified || f.nui);
+  return mode === 'role' ? f.role === 'private' : !(f.verified || f.has_nui || f.nui);
 }
 
 async function load() {
   if (process.env.JOBS_FILE) return { jobs: JSON.parse(fs.readFileSync(process.env.JOBS_FILE, 'utf8')), mode: 'role' };
-  const tries = [['*,firm:profiles!owner(name,verified,nui,role)', 'role'], ['*,firm:profiles!owner(name,verified,nui)', 'safe'], ['*', 'none']];
+  const tries = [['*,firm:profiles!owner(name,verified,has_nui,role)', 'role'], ['*,firm:profiles!owner(name,verified,has_nui)', 'safe'], ['*', 'none']];
   for (const [sel, mode] of tries) {
     const r = await fetch(`${API}?select=${encodeURIComponent(sel)}&active=eq.true&order=created_at.desc&limit=1000`, { headers: { apikey: KEY } });
     if (r.ok) return { jobs: await r.json(), mode };

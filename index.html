@@ -1375,20 +1375,22 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&el("skShee
 function ejAuthWatch(){ db.auth.onAuthStateChange(function(ev,session){
   if(!manual&&ev==="SIGNED_IN"&&session&&(!me||me.id!==session.user.id)){ setTimeout(function(){ boot(); },0); }
 }); }
+var PCOLS="id,role,name,city,created_at,about,verified,logo_url,notify_jobs,blocked,phone_ok,has_nui";
 /* Të dhënat e llogarisë lexohen njëherësh (paralelisht), jo njëra pas tjetrës, që faqja të hapet më shpejt. */
 async function loadProfile(){
   var q=await Promise.all([
-    db.from("profiles").select("*").eq("id",me.id).maybeSingle(),
+    db.from("profiles").select(PCOLS).eq("id",me.id).maybeSingle(),
     db.from("contacts").select("*").eq("id",me.id).maybeSingle(),
     db.from("worker_details").select("*").eq("id",me.id).maybeSingle(),
     db.rpc("is_admin").then(function(x){ return x; },function(){ return {}; }),
     Promise.resolve(notifQuery()).catch(function(){ return {error:true}; }),
-    Promise.resolve(db.from("terms_acceptance").select("accepted_at").eq("user_id",me.id).maybeSingle()).catch(function(){ return {error:true}; })
+    Promise.resolve(db.from("terms_acceptance").select("accepted_at").eq("user_id",me.id).maybeSingle()).catch(function(){ return {error:true}; }),
+    Promise.resolve(db.rpc("my_nui")).catch(function(){ return {error:true}; })
   ]);
   /* Nëse tabela e pranimit ende nuk ekziston, askush nuk bllokohet. */
   TERMS_OK=!q[5]||!!q[5].error||!!q[5].data;
   NT_OK=!!q[4]&&!q[4].error; NOTIF=(NT_OK&&q[4].data)||[];
-  profile=q[0].data||null; myPhone=null; myCon={}; myDet={}; isAdmin=false;
+  profile=q[0].data||null; if(profile&&q[6]&&!q[6].error) profile.nui=q[6].data||null; myPhone=null; myCon={}; myDet={}; isAdmin=false;
   if(profile){
     myCon=q[1].data||{}; myPhone=myCon.phone||null;
     if(profile.role==="worker") myDet=q[2].data||{};
@@ -1733,9 +1735,9 @@ async function renderHome(){
 }
 /* Lexon punët me logon e firmës. Nëse baza nuk e ka ende kolonën e logos, i lexon pa të, që lista të mos mbetet bosh. */
 async function jobsQuery(build){
-  var r=await build(db.from("jobs").select("*, firm:profiles!owner(name,role,verified,logo_url,about,nui)"));
+  var r=await build(db.from("jobs").select("*, firm:profiles!owner(name,role,verified,logo_url,about,has_nui)"));
   /* Seanca e vjetër (telefoni ishte në gjumë): rifresko hyrjen dhe provo sërish */
-  if(r.error&&(r.status===401||/JWT/i.test(r.error.message||""))){ try{ await db.auth.refreshSession(); }catch(_){} r=await build(db.from("jobs").select("*, firm:profiles!owner(name,role,verified,logo_url,about,nui)")); }
+  if(r.error&&(r.status===401||/JWT/i.test(r.error.message||""))){ try{ await db.auth.refreshSession(); }catch(_){} r=await build(db.from("jobs").select("*, firm:profiles!owner(name,role,verified,logo_url,about,has_nui)")); }
   if(r.error) r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified,logo_url)"));
   if(r.error) r=await build(db.from("jobs").select("*, firm:profiles!owner(name,verified)"));
   if(r.error) r=await build(db.from("jobs").select("*"));
@@ -2347,10 +2349,10 @@ async function saveProfile(btn){
   if(!edit&&el("tchk")&&!el("tchk").checked){ msg(el("m2"),t("terms_need")); el("tchk").focus(); return; }
   if(role==="worker"&&!(by>=1930&&by<=maxBirth())){ msg(el("m2"),t(by>maxBirth()?"age_min":"age_need")); if(el("fb")) el("fb").focus(); return; }
   btn.disabled=true;
-  var r=edit?await db.from("profiles").update(base).eq("id",me.id).select().single()
-           :await db.from("profiles").insert(Object.assign({id:me.id,role:role},base)).select().single();
+  var r=edit?await db.from("profiles").update(base).eq("id",me.id).select(PCOLS).single()
+           :await db.from("profiles").insert(Object.assign({id:me.id,role:role},base)).select(PCOLS).single();
   if(r.error){ btn.disabled=false; msg(el("m2"),errText(r.error)); return; }
-  profile=r.data;
+  profile=r.data; if(profile) profile.nui=base.nui;
   if(!edit){ obRole=null; try{ localStorage.removeItem("eja-intent"); }catch(e){} try{ await db.rpc("accept_terms"); }catch(e){} TERMS_OK=true;
     /* Punëtorët e rinj marrin vetvetiu njoftime për punë të reja në qytetin e tyre; mund t'i fikin te Njoftimet. */
     if(role==="worker"){ try{ var nu=await db.from("profiles").update({notify_jobs:true}).eq("id",me.id); if(!nu.error) profile.notify_jobs=true; }catch(e){} } }
@@ -2815,7 +2817,7 @@ var SHIFT={m:{sq:"Mëngjes",en:"Morning"},e:{sq:"Mbrëmje",en:"Evening"},n:{sq:"
 var AVT={today:{sq:"Sot",en:"Today"},week:{sq:"Këtë javë",en:"This week"},month:{sq:"Me muaj",en:"Monthly"},long:{sq:"Punë e përhershme",en:"Permanent job"}};
 var ADULT_CAT=Object.keys(CAT).filter(function(c){ var r=CAT[c].roles||[]; return r.length&&r.every(function(x){ return ADULT.indexOf(x)>=0; }); });
 function canHire(){ return !!(me&&profile&&!profile.blocked&&(profile.role==="firm"||profile.role==="private"||isAdmin)); }
-function firmComplete(f){ return !!(f&&f.logo_url&&String(f.about||"").trim()&&String(f.nui||"").trim()); }
+function firmComplete(f){ return !!(f&&f.logo_url&&String(f.about||"").trim()&&(f.has_nui||String(f.nui||"").trim())); }
 function workerComplete(d){ d=d||{}; var mn=d.birth_year&&(new Date().getFullYear()-d.birth_year)<18; return !!((d.photo_url||mn)&&String(d.about_me||"").trim()&&(d.skills||[]).length&&(d.avail_days||[]).length&&d.edu_level&&(d.languages||[]).length); }
 function pfMiss(d){ d=d||{}; var mn=d.birth_year&&(new Date().getFullYear()-d.birth_year)<18, m=[];
   if(!(d.photo_url||mn)) m.push("photo"); if(!String(d.about_me||"").trim()) m.push("about"); if(!(d.skills||[]).length) m.push("skills");
