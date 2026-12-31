@@ -936,8 +936,8 @@ html body .cf9 .cf-y{background:#0A7A4E;color:#fff;border:1px solid #0A7A4E}html
 .mn9{display:inline-flex;align-items:center;background:#F3F4F6;color:#111827;border:1px solid #E5E7EB;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:800;white-space:nowrap}
 .mn9.kd{margin:8px 6px 0 0}
 /*kryefaqja e firmes*/
-.fh9{padding:6px 0 0}.fh9+div[hidden]+.instslot:empty+.pushslot{margin-top:4px}.fh9 .fh-hi{display:inline-flex;background:#E7F5EE;color:#0A6B45;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
-.fh9 h1{font-size:26px;line-height:1.15;margin:8px 0 12px;color:#111827;font-weight:800;letter-spacing:-.02em}
+.fh9{padding:6px 0 0}.fh9+div[hidden]+.instslot:empty{display:none}.fh9 .fh-hi{display:inline-flex;background:#E7F5EE;color:#0A6B45;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.fh9 h1{font-size:26px;line-height:1.15;margin:8px 0 0;color:#111827;font-weight:800;letter-spacing:-.02em}
 html body .fh9 .fh-post{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;background:#0A7A4E;color:#fff;border:0;border-radius:999px;padding:14px;font-family:inherit;font-weight:800;font-size:16px;min-height:52px;box-shadow:0 10px 22px -14px rgba(10,122,78,.8);cursor:pointer}
 .fh9 .fh-post svg{width:20px;height:20px;stroke:#fff}
 .fh9 .fh-row{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;gap:8px}.fh9 .fh-row b{font-size:16px;color:#111827}
@@ -1689,7 +1689,7 @@ async function renderHome(){
     '<button type="button" data-act="workers"><span class="ic9">'+NV9.users+'</span><span><b>'+esc(t("h9_rdy0"))+'</b><small id="nhW2">'+esc(nW?t("h9_rdyn").replace("{n}",nW):t("h9_rdyp"))+'</small></span></button></div>';
   el("main").innerHTML=(isF?
    '<section class="fh9"><span class="fh-hi">'+esc(t("fh_hi").replace("{n}",String(profile.name||"").trim().split(/\s+/).slice(0,3).join(" ")||t("firm")))+'</span>'+
-   '<h1>'+esc(t("fh_h"))+'</h1><button type="button" class="fh-post" data-go="hire">'+NV.plus+'<span>'+esc(t("fh_post"))+'</span></button>'+
+   '<h1>'+esc(t("fh_h"))+'</h1>'+
    '<div class="fh-row"><b>'+esc(t("fh_wk"))+'</b><button type="button" class="fh-all" data-act="workers" id="fhAll"></button></div>'+
    '<div class="fh-list" id="fhList"><div class="fh-c sk"></div><div class="fh-c sk"></div></div></section>'+
    '<div hidden><div id="whenrow"></div><div id="tiles">'+stuBtn()+'</div></div><div class="instslot"></div><div class="pushslot home"></div>':
