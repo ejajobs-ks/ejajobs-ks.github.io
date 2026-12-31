@@ -133,10 +133,10 @@ ${STYLE}
 .ask .seg label{margin:0;text-align:center;padding:10px 0;border-radius:12px;color:#E7F5EE;font-size:15px;cursor:pointer}
 .ask .seg input:checked+label{background:#6FD3A4;color:#111827}
 .ask .seg input:focus-visible+label{outline:2px solid #FFFFFF}
-.ask button{margin-top:18px;width:100%;font:inherit;font-weight:800;font-size:17px;padding:15px;border:0;border-radius:999px;background:#FFFFFF;color:#0A7A4E;cursor:pointer}
+.ask button{margin-top:18px;width:100%;font:inherit;font-weight:800;font-size:18px;padding:15px;border:0;border-radius:999px;background:#FFFFFF;color:#0A7A4E;cursor:pointer}
 .ask button[disabled]{opacity:.6}
 .ask .err{color:#FFFFFF;background:#0A6B45;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14px}
-.ask .priv{margin:12px 0 0;color:#E7F5EE;opacity:.75;font-size:12.5px}
+.ask .priv{margin:12px 0 0;color:#E7F5EE;opacity:.75;font-size:13px}
 .res{background:#FFFFFF;border:1px solid #E5E7EB;border-radius:24px;padding:20px 18px;margin:4px 0 24px}
 .res .ok{display:inline-block;background:#F3F4F6;color:#111827;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px}
 .res h2{margin:12px 0 2px;font-size:24px;color:#111827}.res .me{margin:0;color:#5B6470;font-size:15px}
@@ -144,8 +144,8 @@ ${STYLE}
 .scale .rg{position:absolute;top:0;bottom:0;background:#6FD3A4;border-radius:999px}
 .scale .mk{position:absolute;top:-34px;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:800;color:#111827;white-space:nowrap}
 .scale .mk:after{content:"";display:block;width:4px;height:26px;background:#111827;border-radius:2px;margin:3px auto 0}
-.scale-l{display:flex;justify-content:space-between;font-size:12.5px;color:#5B6470}
-.res .verdict{font-size:17px;font-weight:800;color:#111827;margin:16px 0 4px}
+.scale-l{display:flex;justify-content:space-between;font-size:13px;color:#5B6470}
+.res .verdict{font-size:18px;font-weight:800;color:#111827;margin:16px 0 4px}
 .res .src{font-size:13px;color:#5B6470;margin:0}
 .res .acts{display:grid;gap:10px;margin-top:18px}
 .res .acts a,.res .acts button{display:flex;justify-content:center;align-items:center;font:inherit;font-weight:800;font-size:16px;padding:14px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
