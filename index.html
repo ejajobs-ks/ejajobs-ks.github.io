@@ -1692,7 +1692,7 @@ async function renderHome(){
    '<h1>'+esc(t("fh_h"))+'</h1><button type="button" class="fh-post" data-go="hire">'+NV.plus+'<span>'+esc(t("fh_post"))+'</span></button>'+
    '<div class="fh-row"><b>'+esc(t("fh_wk"))+'</b><button type="button" class="fh-all" data-act="workers" id="fhAll"></button></div>'+
    '<div class="fh-list" id="fhList"><div class="fh-c sk"></div><div class="fh-c sk"></div></div></section>'+
-   '<div class="instslot"></div><div class="pushslot home"></div>':
+   '<div hidden><div id="whenrow"></div><div id="tiles">'+stuBtn()+'</div></div><div class="instslot"></div><div class="pushslot home"></div>':
    '<section class="h9"><div class="mesh" aria-hidden="true"></div>'+
    '<p class="live"><i></i><span id="h9now" style="transition:opacity .2s">'+esc(t("h9_now0").replace("{j}","…"))+'</span></p>'+
    '<h1 class="h9h">'+esc(H9[0])+' <span>'+esc(H9[1]||"")+'</span></h1>'+
