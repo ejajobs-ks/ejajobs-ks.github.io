@@ -978,6 +978,18 @@ html body #main .j9 .pl span.nw9{background:#0A7A4E!important;color:#fff!importa
 #simS .sim-x{display:block;margin:10px auto 0}
 .al9{display:flex;align-items:center;gap:8px;width:100%;margin:12px 0 0;padding:10px 12px;border:1px solid #CFE6D8;background:#E7F5EE;color:#0A6B45;border-radius:12px;font:inherit;font-weight:700;font-size:14px;text-align:left;cursor:pointer}
 .al9.on{background:#fff;border-color:#E5E7EB;color:#374151;font-weight:600}
+/*punetoret lart*/
+html body #main .wkhero.wk9{background:linear-gradient(160deg,#0F3424,#06140F)!important;border-radius:20px!important;padding:14px 12px 12px!important;margin:4px 0 0!important;overflow:hidden!important}
+html body #main .wkhero.wk9 .wkh{color:#fff!important;font:800 22px/1.15 var(--fd)!important;margin:0 0 10px!important}
+html body #main .wkhero.wk9 .wkh span,html body #main .wkhero.wk9 .wkh b{color:#fff!important;font-weight:800}
+html body #main .wkhero.wk9 .wkfil{margin-top:0!important}
+html body #main .wkhero.wk9 .wkfil>div{border:0!important;background:#fff!important}
+html body #main .wkhero.wk9 .wkchips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px;margin:10px -12px 0!important;padding:0 12px!important}
+html body #main .wkhero.wk9 .wkchips::-webkit-scrollbar{display:none}
+html body #main .wkhero.wk9 .chip{flex:0 0 auto;background:rgba(255,255,255,.1)!important;color:#fff!important;border-color:rgba(255,255,255,.18)!important}
+html body #main .wkhero.wk9 .chip[aria-pressed="true"]{background:#fff!important;color:#0A6B45!important;border-color:#fff!important}
+html body #main #wkcount:empty{display:none}
+html body #main #wklist{margin-top:10px}
 /*hapesira me te vogla*/
 @media(max-width:899px){.ftBcols>div:nth-child(1){grid-column:1;grid-row:1}.ftBcols>div:nth-child(2){grid-column:2;grid-row:1/3}.ftBcols>div:nth-child(4){grid-column:1;grid-row:2}
 .ftBcols>div:nth-child(3){grid-column:1/3;grid-row:3;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.ftBcols>div:nth-child(3) h4{grid-column:1/3}}
@@ -2977,7 +2989,7 @@ function goWorkers(){ if(!me){ setIntent("hire"); openLogin(); return; } if(!can
 async function renderWorkers(){
   if(!canHire()){ view="home"; return render(); }
   var cats=Object.keys(CAT);
-  el("main").innerHTML='<section class="wkhero nwk"><h1 class="wkh">'+esc(t("wk_h1"))+' <span>'+esc(t("wk_h2"))+'</span></h1><p>'+esc(t("wk_p"))+'</p>'+
+  el("main").innerHTML='<section class="wkhero nwk wk9"><h1 class="wkh">'+esc(t("wk_h1"))+' <span>'+esc(t("wk_h2"))+'</span><b id="wkn"></b></h1>'+
     '<div class="two wkfil"><div><label for="wkc">'+esc(t("what"))+'</label><select id="wkc"><option value="">'+esc(t("wk_all_cat"))+'</option>'+cats.map(function(c){ return '<optgroup label="'+esc(L(CAT[c]))+'"><option value="c:'+c+'"'+(WKF.sel==="c:"+c?" selected":"")+'>'+esc(t("wk_all_in").replace("{c}",L(CAT[c])))+'</option>'+(CAT[c].roles||[]).filter(function(r){ return ROLE[r]; }).map(function(r){ return '<option value="r:'+r+'"'+(WKF.sel==="r:"+r?" selected":"")+'>'+esc(L(ROLE[r]))+'</option>'; }).join("")+'</optgroup>'; }).join("")+'</select></div>'+
     '<div><label for="wkcity">'+esc(t("city"))+'</label><select id="wkcity"><option value="">'+esc(t("all_kos"))+'</option>'+Object.keys(CITY).sort(function(a,b){ return L(CITY[a]).localeCompare(L(CITY[b])); }).map(function(c){ return '<option value="'+c+'"'+(WKF.city===c?" selected":"")+'>'+esc(L(CITY[c]))+'</option>'; }).join("")+'</select></div></div>'+
     '<div class="chips wkchips">'+["today","week","month","long"].map(function(x){ return '<button type="button" class="chip" aria-pressed="'+(WKF.type===x)+'" data-act="wkt" data-id="'+x+'">'+esc(L(AVT[x]))+'</button>'; }).join("")+'<button type="button" class="chip" aria-pressed="'+!!WKF.stu+'" data-act="wkstu">'+esc(t("wk_stu"))+'</button></div></section>'+
@@ -2990,7 +3002,7 @@ async function loadWorkers(){
   if(!el("wklist")) return;
   if(r.error){ box.innerHTML='<div class="msg err">'+esc(/not allowed|function|schema/i.test(r.error.message)?t("wk_err"):errText(r.error))+'</div>'; return; }
   WKL=(r.data||[]).filter(function(w){ if(!WKF.cat&&!WKF.role) return true; var sk=w.skills||[]; if(WKF.role) return sk.indexOf(WKF.role)>=0||sk.indexOf(WKF.cat)>=0; return sk.some(function(s){ return s===WKF.cat||ROLECAT[s]===WKF.cat; }); }).filter(function(w){ return !(w.age<18&&((WKF.cat&&ADULT_CAT.indexOf(WKF.cat)>=0)||(WKF.role&&ADULT.indexOf(WKF.role)>=0))); }); WKMAP={}; WKL.forEach(function(w){ WKMAP[w.id]=w; });
-  el("wkcount").textContent=(WKL.length===1?t("wk_av1"):t("wk_avn").replace("{n}",WKL.length));
+  el("wkcount").textContent=""; if(el("wkn")) el("wkn").textContent=" · "+WKL.length;
   box.classList.remove("wkgrid"); var wkT=function(w){ var pc=pfPct({photo_url:w.photo_url,about_me:w.about_me,skills:w.skills,avail_days:w.avail_days,edu_level:w.edu_level,languages:w.languages,birth_year:w.age?new Date().getFullYear()-w.age:null}); return pc>=80?3:(pc>=50?2:1); }; WKL=WKL.map(function(w,i){ return [w,i,wkT(w)]; }).sort(function(a,b){ return (b[2]-a[2])||(a[1]-b[1]); }).map(function(x){ return x[0]; });
   box.innerHTML=WKL.length?WKL.map(wkCard).join(""):'<div class="card"><p class="muted" style="margin:0">'+esc(t("wk_none"))+'</p></div>';
 }
