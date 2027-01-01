@@ -2378,6 +2378,11 @@ function openLogin(){
     pwLoginHTML()+(hireI?'<div class="qprow"><span>'+esc(t("qp_box_h"))+'</span><button class="link" type="button" data-act="quickpost">'+esc(t("qp_link"))+'</button></div>':'');
   el("dlg").showModal();
 }
+/* Rrjeta e sigurise: nese nje buton mbetet i bllokuar (p.sh. interneti u pre ose u kthye nga nje faqe tjeter), zhbllokohet vete pas 20 sekondash kur kthehesh te faqja */
+var BUSY=new WeakMap(), BUSYL=[];
+try{ new MutationObserver(function(ms){ ms.forEach(function(m){ var b=m.target; if(b.tagName!=="BUTTON") return; if(b.disabled){ BUSY.set(b,Date.now()); BUSYL.push(b); } else BUSY.delete(b); }); }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["disabled"]}); }catch(_){}
+function busyFree(){ var now=Date.now(); BUSYL=BUSYL.filter(function(b){ var t0=BUSY.get(b); if(!t0||!b.isConnected||!b.disabled) return false; if(now-t0>20000){ b.disabled=false; b.classList.remove("busy"); BUSY.delete(b); return false; } return true; }); }
+window.addEventListener("pageshow",busyFree); document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") busyFree(); }); setInterval(busyFree,10000);
 /* Kur kthehesh nga Google pa u kyçur (gabim, anulim, "mbrapa"), butoni duhet të punojë përsëri */
 function gReset(){ document.querySelectorAll(".gbtn").forEach(function(b){ b.disabled=false; }); }
 window.addEventListener("pageshow",gReset);
