@@ -968,6 +968,15 @@ html body .fh9 .fh-av{width:28px!important;height:28px!important;box-shadow:none
 html body .fh9 .fh-t small{font-size:11px!important}
 html body .fh9 .fh-c .btn{min-height:30px!important;padding:3px 8px!important}
 html body #main .j9 .pl span.nw9{background:#0A7A4E!important;color:#fff!important;font-weight:800}
+#simS{position:fixed;inset:0;background:rgba(6,20,15,.45);z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+#simS .cel-b{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:14px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#simS .cel-g{width:40px;height:4px;border-radius:4px;background:#E5E7EB;margin:0 auto 12px}
+#simS b#simH{display:block;font-size:20px;color:#111827}
+#simS p{margin:4px 0 10px;font-size:14px;color:#5B6470}
+#simS .sim-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #E5E7EB}
+#simS .sim-r b{display:block;font-size:15px;color:#111827}#simS .sim-r small{font-size:13px;color:#5B6470}
+#simS .sim-x{display:block;margin:10px auto 0}
+.cityh9{margin:14px 2px 8px;font-weight:800;font-size:15px;color:#111827}
 /*kryefaqja e firmes*/
 .fh9{padding:6px 0 0}.fh9+div[hidden]+.instslot:empty{display:none}.fh9 .fh-hi{display:inline-flex;align-items:center;gap:6px;background:#E7F5EE;color:#0A6B45;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin:0}.fh9 .fh-hi>i{width:7px;height:7px;border-radius:50%;background:#0A7A4E;flex:none;animation:fhp 1.6s ease-in-out infinite}@keyframes fhp{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.fh9 .fh-hi>i{animation:none}}
 .fh9 h1{font-size:26px;line-height:1.15;margin:8px 0 12px;color:#111827;font-weight:800;letter-spacing:-.02em}
@@ -1148,7 +1157,7 @@ var T={
  f_nui:["Numri i biznesit (NUI)","Business number (NUI)"],f_addr:["Adresa","Address"],f_addr_p:["Lagjja ose adresa","Neighbourhood or address"],f_contact:["Personi kontaktues","Contact person"],f_about:["Përshkrim i shkurtër","Short description"],
  addr_note:["E sheh vetëm pala tjetër, pasi pranohet aplikimi.","Only the other party sees it, after the application is accepted."],
  years:["vjeç","years old"],student:["Student/e","Student"],verified:["E verifikuar","Verified"],
- who_h:["Kush je ti?","Who are you?"],ob_h:["Edhe një hap.","One more step."],ob_p:["Çfarë po kërkon?","What are you looking for?"],ob_f:["Firmë ose biznes","Company or business"],ob_f_s:["Posto punë për firmën, dyqanin, restorantin ose lokalin tënd","Post jobs for your company, shop, restaurant or venue"],ob_pv:["Person privat","Private person"],ob_pv_s:["Më duhet ndihmë në shtëpi: pastrim, kopsht, lëvizje mobiljesh","I need help at home: cleaning, garden, moving furniture"],ob_go:["Vazhdo","Continue"],ob_time:["Zgjat më pak se 1 minutë.","Takes less than a minute."],ob_nt:["Do të marrësh njoftim sa del punë e re në qytetin tënd. Mund ta fikësh kur të duash te Njoftimet.","You’ll get an alert when a new job is posted in your city. You can turn it off anytime in Alerts."],ob_change:["Ndrysho","Change"],more_w:["Më shumë për ty (opsionale)","More about you (optional)"],apply_first:["Apliko i pari","Be first to apply"],new_tag:["E re","New"],apn:["{n} kanë aplikuar","{n} applied"],apn1:["1 ka aplikuar","1 applied"],jmore:["Më shumë (sipas dëshirës): adresa, përshkrimi, studentë, urgjente","More (optional): address, description, students, urgent"],pf_later:["Foto, ditët dhe oraret (mund t'i plotësosh më vonë)","Photo, days and hours (you can fill these in later)"],more_f:["Të dhëna shtesë (opsionale)","More details (optional)"],iam:["Unë jam","I am"],city:["Qyteti","City"],phone:["Numri i telefonit","Phone number"],
+ who_h:["Kush je ti?","Who are you?"],ob_h:["Edhe një hap.","One more step."],ob_p:["Çfarë po kërkon?","What are you looking for?"],ob_f:["Firmë ose biznes","Company or business"],ob_f_s:["Posto punë për firmën, dyqanin, restorantin ose lokalin tënd","Post jobs for your company, shop, restaurant or venue"],ob_pv:["Person privat","Private person"],ob_pv_s:["Më duhet ndihmë në shtëpi: pastrim, kopsht, lëvizje mobiljesh","I need help at home: cleaning, garden, moving furniture"],ob_go:["Vazhdo","Continue"],ob_time:["Zgjat më pak se 1 minutë.","Takes less than a minute."],ob_nt:["Do të marrësh njoftim sa del punë e re në qytetin tënd. Mund ta fikësh kur të duash te Njoftimet.","You’ll get an alert when a new job is posted in your city. You can turn it off anytime in Alerts."],ob_change:["Ndrysho","Change"],more_w:["Më shumë për ty (opsionale)","More about you (optional)"],sim_h:["Apliko edhe këtu","Apply here too"],sim_p:["Punë të ngjashme që mund të të përshtaten.","Similar jobs that may suit you."],sim_no:["Jo tani","Not now"],my_city_h:["Punë në {c} · {n}","Jobs in {c} · {n}"],oth_city_h:["Punë në qytete të tjera","Jobs in other cities"],apply_first:["Apliko i pari","Be first to apply"],new_tag:["E re","New"],apn:["{n} kanë aplikuar","{n} applied"],apn1:["1 ka aplikuar","1 applied"],jmore:["Më shumë (sipas dëshirës): adresa, përshkrimi, studentë, urgjente","More (optional): address, description, students, urgent"],pf_later:["Foto, ditët dhe oraret (mund t'i plotësosh më vonë)","Photo, days and hours (you can fill these in later)"],more_f:["Të dhëna shtesë (opsionale)","More details (optional)"],iam:["Unë jam","I am"],city:["Qyteti","City"],phone:["Numri i telefonit","Phone number"],
  phone_note:["E sheh vetëm pala tjetër, pasi pranohet aplikimi.","Only the other party sees it, after the application is accepted."],save_go:["Ruaj dhe vazhdo","Save and continue"],save:["Ruaj","Save"],
  acc:["Llogaria","Account"],back:["Faqja kryesore","Home page"],your_phone:["Telefoni yt","Your phone"],add_phone:["Shto numrin e telefonit","Add your phone number"],
  post_h:["Posto një punë","Post a job"],what:["Çfarë pune","What job"],date:["Data","Date"],date_start:["Dita e fillimit","Start day"],t_from:["Nga ora","From"],t_to:["Deri në orën","Until"],date_bad:["Zgjidh një datë nga sot e tutje.","Pick a date from today onward."],place:["Fshati ose lagjja","Village or district"],place_ph:["Kijevë ose Lagjja Dardania","Kijeve or Dardania district"],place_hint:["Shihet nga të gjithë, bashkë me qytetin.","Visible to everyone, together with the city."],exact_f:["Lokacioni i saktë (sipas dëshirës)","Exact location (optional)"],exact_ph:["Rruga e Shkollës nr. 12, kati 2","School Street 12, 2nd floor"],exact_hint:["Këtë e sheh vetëm punëtori që e pranon.","Only the worker you accept sees this."],exact:["Lokacioni i saktë","Exact location"],exact_own:["Lokacioni i saktë (e shohin vetëm të pranuarit)","Exact location (only accepted workers see it)"],my_acc:["Llogaria ime","My account"],save_job:["Ruaj punën","Save job"],unsave_job:["Hiqe nga të ruajturat","Remove from saved"],saved_h:["Punët e ruajtura","Saved jobs"],saved_none:["Ende nuk ke ruajtur asnjë punë. Shtyp shenjën e ruajtjes te një punë.","You haven't saved any jobs yet. Tap the bookmark on a job to save it."],
@@ -1900,8 +1909,10 @@ function renderBoard0(){
   if(JOBERR&&JOBERR.slow){ el("list").innerHTML=slowHTML(); return; }
   if(JOBERR){ el("list").innerHTML='<div class="msg err">'+esc(errText(JOBERR))+'</div>'; return; }
   if(!rows.length){ el("list").innerHTML=mnote+emptyHTML(); return; }
+  var myc=(me&&profile&&profile.role==="worker"&&fCity==="all"&&profile.city)?profile.city:null, nMy=0;
+  if(myc){ var r1=rows.filter(function(j){ return j.city===myc; }), r2=rows.filter(function(j){ return j.city!==myc; }); nMy=r1.length; if(nMy&&r2.length) rows=r1.concat(r2); else myc=null; }
   var LIM=8, vis=showAll?rows:rows.slice(0,LIM);
-  el("list").innerHTML=mnote+vis.map(jobCard).join("")+(rows.length>vis.length?'<button class="btn alt" data-act="more" style="width:100%">'+esc(t("more").replace("{n}",rows.length-vis.length))+'</button>':'');
+  el("list").innerHTML=mnote+vis.map(function(j,i){ return (myc&&i===0?'<p class="cityh9">'+esc(t("my_city_h").replace("{c}",L(CITY[myc])).replace("{n}",nMy))+'</p>':'')+(myc&&i===nMy?'<p class="cityh9">'+esc(t("oth_city_h"))+'</p>':'')+jobCard(j); }).join("")+(rows.length>vis.length?'<button class="btn alt" data-act="more" style="width:100%">'+esc(t("more").replace("{n}",rows.length-vis.length))+'</button>':'');
   openDeep();
 }
 /* Kur s'ka punë: punëtorit i ofron njoftimet, punëdhënësit postimin falas. Me filtra aktivë, i ofron t'i heqë. */
@@ -2459,8 +2470,22 @@ async function apply(id,btn){
   if(r.error&&/age_required/.test(r.error.message)){ pendingApply=id; savePending(); notice=t("age_first"); editing=true; render(); toTop(); return; }
   if(r.error&&!/duplicate key/i.test(r.error.message)){ alertBox(errText(r.error)); render(); return; }
   if(btn&&btn.isConnected){ btn.classList.remove("busy"); btn.classList.add("done"); btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>'+esc(t("ap_done"))+'</span>'; await new Promise(function(r){ setTimeout(r,900); }); }
-  await render(); ejToast(t("ts_applied")); return true;
+  await render(); ejToast(t("ts_applied")); simAsk(id); return true;
 }
+/* Pas aplikimit: 2-3 punë të ngjashme, që punëtori të aplikojë edhe aty */
+var SIM_N=0;
+function simAsk(id){ try{
+  if(!profile||profile.role!=="worker"||el("simS")||SIM_N>=2) return; var j0=JOBMAP[id]||JOBS.filter(function(x){ return x.id===id; })[0]; if(!j0) return;
+  var minor=isMinor(), pc=profile.city;
+  var list=JOBS.filter(function(j){ return j.id!==id&&!MINE[j.id]&&!jobEnded(j)&&j.owner!==me.id&&!(minor&&ADULT.indexOf(j.job_role)>=0)&&(j.job_role===j0.job_role||j.city===j0.city||j.city===pc); })
+    .map(function(j){ return [j,(j.job_role===j0.job_role?2:0)+(ROLECAT[j.job_role]===ROLECAT[j0.job_role]?1:0)+(j.city===j0.city||j.city===pc?1:0)]; })
+    .sort(function(a,b){ return b[1]-a[1]; }).slice(0,3).map(function(x){ return x[0]; });
+  if(!list.length) return; SIM_N++;
+  var rows=list.map(function(j){ var pay=payNeg(j)?t("pay_neg_s"):(Number(j.pay)+" "+(L(UNIT[j.unit])||"€")); return '<div class="sim-r"><div><b>'+esc(L(ROLE[j.job_role])||j.job_role)+'</b><small>'+esc([L(CITY[j.city]),pay].filter(Boolean).join(" · "))+'</small></div><button type="button" class="btn sm" data-act="apply" data-id="'+j.id+'">'+esc(t("apply"))+'</button></div>'; }).join("");
+  document.body.insertAdjacentHTML("beforeend",'<div id="simS" role="dialog" aria-modal="true" aria-labelledby="simH"><div class="cel-b"><div class="cel-g" aria-hidden="true"></div><b id="simH">'+esc(t("sim_h"))+'</b><p>'+esc(t("sim_p"))+'</p>'+rows+'<button type="button" class="link sim-x" data-act="simno">'+esc(t("sim_no"))+'</button></div></div>');
+}catch(_){} }
+document.addEventListener("click",function(e){ var s=el("simS"); if(!s) return; var b=e.target&&e.target.closest&&e.target.closest('[data-act="simno"]'); if(b||e.target===s){ s.remove(); return; }
+  var ap=e.target&&e.target.closest&&e.target.closest('#simS [data-act="apply"]'); if(ap) setTimeout(function(){ var x=el("simS"); if(x) x.remove(); },50); },true);
 
 /* ---------- Llogaria ---------- */
 function phoneBox(){
