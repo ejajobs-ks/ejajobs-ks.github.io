@@ -1136,7 +1136,7 @@ var T={
  f_nui:["Numri i biznesit (NUI)","Business number (NUI)"],f_addr:["Adresa","Address"],f_addr_p:["Lagjja ose adresa","Neighbourhood or address"],f_contact:["Personi kontaktues","Contact person"],f_about:["Përshkrim i shkurtër","Short description"],
  addr_note:["E sheh vetëm pala tjetër, pasi pranohet aplikimi.","Only the other party sees it, after the application is accepted."],
  years:["vjeç","years old"],student:["Student/e","Student"],verified:["E verifikuar","Verified"],
- who_h:["Kush je ti?","Who are you?"],ob_h:["Edhe një hap.","One more step."],ob_p:["Çfarë po kërkon?","What are you looking for?"],ob_f:["Firmë ose biznes","Company or business"],ob_f_s:["Posto punë për firmën, dyqanin, restorantin ose lokalin tënd","Post jobs for your company, shop, restaurant or venue"],ob_pv:["Person privat","Private person"],ob_pv_s:["Më duhet ndihmë në shtëpi: pastrim, kopsht, lëvizje mobiljesh","I need help at home: cleaning, garden, moving furniture"],ob_go:["Vazhdo","Continue"],ob_time:["Zgjat më pak se 1 minutë.","Takes less than a minute."],ob_nt:["Do të marrësh njoftim sa del punë e re në qytetin tënd. Mund ta fikësh kur të duash te Njoftimet.","You’ll get an alert when a new job is posted in your city. You can turn it off anytime in Alerts."],ob_change:["Ndrysho","Change"],more_w:["Më shumë për ty (opsionale)","More about you (optional)"],more_f:["Të dhëna shtesë (opsionale)","More details (optional)"],iam:["Unë jam","I am"],city:["Qyteti","City"],phone:["Numri i telefonit","Phone number"],
+ who_h:["Kush je ti?","Who are you?"],ob_h:["Edhe një hap.","One more step."],ob_p:["Çfarë po kërkon?","What are you looking for?"],ob_f:["Firmë ose biznes","Company or business"],ob_f_s:["Posto punë për firmën, dyqanin, restorantin ose lokalin tënd","Post jobs for your company, shop, restaurant or venue"],ob_pv:["Person privat","Private person"],ob_pv_s:["Më duhet ndihmë në shtëpi: pastrim, kopsht, lëvizje mobiljesh","I need help at home: cleaning, garden, moving furniture"],ob_go:["Vazhdo","Continue"],ob_time:["Zgjat më pak se 1 minutë.","Takes less than a minute."],ob_nt:["Do të marrësh njoftim sa del punë e re në qytetin tënd. Mund ta fikësh kur të duash te Njoftimet.","You’ll get an alert when a new job is posted in your city. You can turn it off anytime in Alerts."],ob_change:["Ndrysho","Change"],more_w:["Më shumë për ty (opsionale)","More about you (optional)"],jmore:["Më shumë (sipas dëshirës): adresa, përshkrimi, studentë, urgjente","More (optional): address, description, students, urgent"],pf_later:["Foto, ditët dhe oraret (mund t'i plotësosh më vonë)","Photo, days and hours (you can fill these in later)"],more_f:["Të dhëna shtesë (opsionale)","More details (optional)"],iam:["Unë jam","I am"],city:["Qyteti","City"],phone:["Numri i telefonit","Phone number"],
  phone_note:["E sheh vetëm pala tjetër, pasi pranohet aplikimi.","Only the other party sees it, after the application is accepted."],save_go:["Ruaj dhe vazhdo","Save and continue"],save:["Ruaj","Save"],
  acc:["Llogaria","Account"],back:["Faqja kryesore","Home page"],your_phone:["Telefoni yt","Your phone"],add_phone:["Shto numrin e telefonit","Add your phone number"],
  post_h:["Posto një punë","Post a job"],what:["Çfarë pune","What job"],date:["Data","Date"],date_start:["Dita e fillimit","Start day"],t_from:["Nga ora","From"],t_to:["Deri në orën","Until"],date_bad:["Zgjidh një datë nga sot e tutje.","Pick a date from today onward."],place:["Fshati ose lagjja","Village or district"],place_ph:["Kijevë ose Lagjja Dardania","Kijeve or Dardania district"],place_hint:["Shihet nga të gjithë, bashkë me qytetin.","Visible to everyone, together with the city."],exact_f:["Lokacioni i saktë (sipas dëshirës)","Exact location (optional)"],exact_ph:["Rruga e Shkollës nr. 12, kati 2","School Street 12, 2nd floor"],exact_hint:["Këtë e sheh vetëm punëtori që e pranon.","Only the worker you accept sees this."],exact:["Lokacioni i saktë","Exact location"],exact_own:["Lokacioni i saktë (e shohin vetëm të pranuarit)","Exact location (only accepted workers see it)"],my_acc:["Llogaria ime","My account"],save_job:["Ruaj punën","Save job"],unsave_job:["Hiqe nga të ruajturat","Remove from saved"],saved_h:["Punët e ruajtura","Saved jobs"],saved_none:["Ende nuk ke ruajtur asnjë punë. Shtyp shenjën e ruajtjes te një punë.","You haven't saved any jobs yet. Tap the bookmark on a job to save it."],
@@ -1552,7 +1552,7 @@ if(location.hash==="#llogaria"||location.hash==="#punetore"||location.hash==="#p
 window.addEventListener("hashchange",onRoute); window.addEventListener("popstate",onRoute);
 
 /* ---------- Pranimi i kushteve (për llogaritë e vjetra) ---------- */
-function termsBox(){ return '<label class="chk terms"><input type="checkbox" id="tchk" required> <span>'+esc(t("terms_txt"))+'</span></label>'; }
+function termsBox(){ return '<label class="chk terms"><input type="checkbox" id="tchk" required> <span>'+esc(t("terms_txt"))+' <a href="kushtet.html" target="_blank" rel="noopener">'+esc(t("terms"))+'</a> · <a href="privatesia.html" target="_blank" rel="noopener">'+esc(t("privacy"))+'</a></span></label>'; }
 function renderTermsGate(){
   el("main").innerHTML='<h1 style="font-size:clamp(28px,5vw,40px)">'+esc(t("terms_h"))+'</h1><form id="fTerms" class="card" style="max-width:560px"><p class="muted">'+esc(t("terms_p"))+'</p>'+termsBox()+
     '<p class="small" style="margin:12px 0 0"><a href="kushtet.html" target="_blank" rel="noopener">'+esc(t("terms"))+'</a></p><div id="m7"></div><div class="row" style="margin-top:16px;justify-content:flex-start"><button class="btn" type="submit">'+esc(t("terms_ok"))+'</button><button class="link" type="button" data-act="logout">'+esc(t("logout"))+'</button></div></form>';
@@ -2340,7 +2340,7 @@ function isMinor(){ return !!(profile&&profile.role==="worker"&&myDet.birth_year
 function roleFields(role){
   var v=function(x){ return esc(x==null?"":x); };
   if(role==="worker") return '<label for="fb">'+esc(t("f_birth"))+'</label><input id="fb" type="number" inputmode="numeric" required min="1930" max="'+maxBirth()+'" placeholder="2001" value="'+v(myDet.birth_year)+'">'+
-    '<p class="muted fhint">'+esc(t("f_birth_hint"))+'</p>'+pfBlock()+
+    '<p class="muted fhint">'+esc(t("f_birth_hint"))+'</p>'+(profile?pfBlock():'<label>'+esc(t("f_skills"))+'</label>'+roleBoxes(myDet.skills)+'<details class="more pfl"><summary>'+esc(t("pf_later"))+'</summary>'+pfBlock(true))+
     '<details class="more"><summary>'+esc(t("more_w"))+'</summary>'+
     '<label for="fe">'+esc(t("f_edu"))+'</label><select id="fe"><option value="">'+esc(t("f_edu_none"))+'</option>'+opts(EDU,myDet.edu_level||"")+'</select>'+
     '<label for="ff">'+esc(t("f_edu_field"))+'</label><input id="ff" maxlength="100" placeholder="'+esc(t("f_edu_ph"))+'" value="'+v(myDet.edu_field)+'">'+
@@ -2348,7 +2348,7 @@ function roleFields(role){
     '<label for="fx">'+esc(t("f_exp"))+'</label><input id="fx" maxlength="120" placeholder="'+esc(t("f_exp_ph"))+'" value="'+v(myDet.experience)+'">'+
     '<label>'+esc(t("f_langs"))+'</label>'+boxes(LANGS,"lg",myDet.languages)+
     '<label>'+esc(t("f_abil"))+'</label>'+boxes(ABIL,"ab",myDet.abilities)+
-    '<label for="fo2">'+esc(t("f_other"))+'</label><input id="fo2" maxlength="120" placeholder="'+esc(t("f_other_ph"))+'" value="'+v(myDet.other_skills)+'"></details>';
+    '<label for="fo2">'+esc(t("f_other"))+'</label><input id="fo2" maxlength="120" placeholder="'+esc(t("f_other_ph"))+'" value="'+v(myDet.other_skills)+'"></details>'+(profile?'':'</details>');
   var h='<details class="more"><summary>'+esc(t("more_f"))+'</summary>';
   if(role==="firm") h+='<label for="fn">'+esc(t("f_nui"))+'</label><input id="fn" inputmode="numeric" maxlength="12" value="'+v(profile&&profile.nui)+'">'+
     '<label for="fc">'+esc(t("f_contact"))+'</label><input id="fc" maxlength="60" value="'+v(myCon.contact_person)+'">';
@@ -2379,7 +2379,7 @@ function renderProfileForm(edit){
   el("foot").hidden=false;
   if(!edit){ var ir=getIntent(); if(!obRole&&pendingApply) obRole="worker"; if(!obRole&&ir&&ROLENAME[ir]) obRole=ir; if(!obRole) return renderRolePick(); }
   var r0=edit?profile.role:obRole;
-  el("main").innerHTML='<h1 style="font-size:clamp(28px,5vw,44px)">'+esc(t(edit?"edit_h":"who_h"))+'</h1>'+(edit?'':'<p class="obsel"><span>'+esc(t("iam"))+': <b>'+esc(L(ROLENAME[r0]))+'</b></span><button type="button" class="link" data-act="rolechange">'+esc(t("ob_change"))+'</button></p>'+(r0==="worker"?'<p class="muted small" style="margin:0 0 12px">'+BELL_I+' '+esc(t("ob_nt"))+'</p>':''))+'<form id="fProf" class="card" style="max-width:560px" data-edit="'+(edit?1:0)+'">'+
+  el("main").innerHTML='<h1 style="font-size:clamp(28px,5vw,44px)">'+esc(t(edit?"edit_h":"who_h"))+'</h1>'+(edit?'':'<p class="obsel"><span>'+esc(t("iam"))+': <b>'+esc(L(ROLENAME[r0]))+'</b></span><button type="button" class="link" data-act="rolechange">'+esc(t("ob_change"))+'</button></p>'+'')+'<form id="fProf" class="card" style="max-width:560px" data-edit="'+(edit?1:0)+'">'+
     (edit?'<label for="pr">'+esc(t("iam"))+'</label><select id="pr" disabled>'+opts(ROLENAME,r0)+'</select>':'<input type="hidden" id="pr" value="'+r0+'">')+
     '<label for="pn" id="pnl">'+esc(L(NAMELBL[r0]))+'</label><input id="pn" required maxlength="60" autocomplete="name" value="'+esc(edit?profile.name:"")+'">'+(r0==="worker"?'<p class="muted fhint">'+esc(t("nm_hint"))+'</p>':'')+'<div id="mName"></div>'+
     '<label for="pc">'+esc(t("city"))+'</label><select id="pc">'+opts(CITY,edit?(profile.city||"pr"):"pr")+'</select>'+
@@ -2388,7 +2388,7 @@ function renderProfileForm(edit){
     (edit&&r0==="firm"?'<label>'+esc(t("logo"))+'</label><div class="logorow"><span id="logoPrev">'+avatar(profile.name,profile.logo_url,"logo-lg")+'</span><div><label class="btn alt sm filebtn">'+esc(t("logo_pick"))+'<input type="file" id="logoIn" accept="image/jpeg,image/png,image/webp"></label> <button type="button" class="link" id="logoDel" data-act="logodel"'+(profile.logo_url?'':' hidden')+'>'+esc(t("logo_del"))+'</button></div></div><div id="mLogo"></div>':'')+
     '<div id="rf">'+roleFields(r0)+'</div>'+
     '<div id="m2"></div><div class="row" style="margin-top:16px;justify-content:flex-start"><button class="btn" type="submit">'+esc(t(edit?"save":"save_go"))+'</button>'+(edit?'<button class="link" type="button" data-act="canceledit">'+esc(t("cancel"))+'</button>':'')+'</div>'+
-    (edit?'':'<p class="muted small" style="margin:12px 0 0">'+esc(t("agree"))+' <a href="kushtet.html" target="_blank" rel="noopener">'+esc(t("terms"))+'</a> · <a href="privatesia.html" target="_blank" rel="noopener">'+esc(t("privacy"))+'</a></p>')+'</form>'+(edit?'<p style="margin-top:40px;border-top:1px solid var(--line);padding-top:16px"><button class="link rep" data-act="delacc">'+esc(t("delacc"))+'</button></p>':'');
+    '</form>'+(edit?'<p style="margin-top:40px;border-top:1px solid var(--line);padding-top:16px"><button class="link rep" data-act="delacc">'+esc(t("delacc"))+'</button></p>':'');
   if(!edit){ var sb=el("fProf").querySelector('button[type="submit"]').parentNode; sb.insertAdjacentHTML("beforebegin",termsBox()); }
   if(notice){ msg(el("m2"),notice); notice=""; }
 }
@@ -2489,11 +2489,12 @@ async function renderAccount(){
     '<div class="two"><div><label for="jc">'+esc(t("city"))+'</label><select id="jc">'+opts(CITY,profile.city||"pr")+'</select></div><div><label for="js">'+esc(t("people"))+'</label><input id="js" type="number" min="1" max="50" required value="1"></div></div>'+
     '<label for="jl">'+esc(t("place"))+'</label><input id="jl" required maxlength="60" placeholder="'+esc(t("place_ph"))+'">'+
     '<p class="muted small" style="margin:6px 0 0">'+esc(t("place_hint"))+'</p>'+
+    '<details class="more jmore"><summary>'+esc(t("jmore"))+'</summary>'+
     '<label for="jx">'+esc(t("exact_f"))+'</label><input id="jx" maxlength="160" placeholder="'+esc(t("exact_ph"))+'">'+
     '<p class="muted small" style="margin:6px 0 0">'+esc(t("exact_hint"))+'</p>'+
     '<label for="jab">'+esc(t("f_jabout"))+'</label><textarea id="jab" maxlength="500" rows="3" placeholder="'+esc(t("f_jabout_ph"))+'"></textarea>'+
     '<label class="chk"><input type="checkbox" id="jst"> '+esc(t("for_stu"))+'</label>'+
-    '<label class="chk"><input type="checkbox" id="jug"> '+esc(t("urg_lbl"))+'</label>'+
+    '<label class="chk"><input type="checkbox" id="jug"> '+esc(t("urg_lbl"))+'</label></details>'+
     '<div id="m3"></div><button class="btn" type="submit" style="margin-top:16px">'+esc(t("post"))+'</button></form>'+(isAdmin?'</div></details>':'<div class="card wacard" style="max-width:640px;margin-top:14px"><b>'+esc(t("wa_help_h"))+'</b><p class="muted small" style="margin:6px 0 12px">'+esc(t("wa_help_p"))+'</p>'+waBiz(t("wa_post"))+'</div>');
   var list;
   if(r.error) list='<div class="msg err">'+esc(errText(r.error))+'</div>';
@@ -2664,7 +2665,7 @@ function repostJob(id){
   payHint();
   set("jc",j.city); set("js",j.spots||1);
   if(el("jl")) el("jl").value=j.place||""; if(el("jx")) el("jx").value=MYLOCS[id]||""; if(el("jab")) el("jab").value=j.about||"";
-  if(el("jst")) el("jst").checked=!!j.student; if(el("jug")) el("jug").checked=false;
+  if(el("jst")) el("jst").checked=!!j.student; if(el("jug")) el("jug").checked=false; var jm9=document.querySelector(".jmore"); if(jm9&&((el("jx")&&el("jx").value)||(el("jab")&&el("jab").value)||j.student)) jm9.open=true;
   var old=el("rpnote"); if(old) old.remove();
   var nt=document.createElement("div"); nt.id="rpnote"; nt.className="msg ok"; nt.style.marginTop="0"; nt.textContent=t("repost_note"); f.insertBefore(nt,f.firstChild);
   window.scrollTo({top:Math.max(0,f.getBoundingClientRect().top+window.scrollY-120),behavior:"smooth"});
@@ -3102,14 +3103,14 @@ async function saveAvail(on,ty){
   var was=!!myDet.avail; Object.assign(myDet,upd); render(); if(on&&!was) ejToast(t("ts_avail"));
   if(on&&!was&&!workerComplete(myDet)) setTimeout(pfNudge,400);
 }
-function pfBlock(){
+function pfBlock(noSk){
   var minor=myDet.birth_year&&(new Date().getFullYear()-myDet.birth_year)<18;
   if(PHOTO_URL===undefined) PHOTO_URL=myDet.photo_url||null;
   var days=myDet.avail_days||[], sh=myDet.avail_shifts||[];
   return '<div class="pfb"><h3 style="margin:18px 0 4px">'+esc(t("pf_h"))+'</h3><p class="muted small" style="margin:0 0 6px">'+esc(t("pf_p"))+'</p>'+
     (minor?'<p class="muted small">'+esc(t("pf_photo_min"))+'</p>':'<label>'+esc(t("pf_photo"))+'</label><div class="logorow"><span id="phPrev">'+(PHOTO_URL?'<img class="logo-lg" src="'+esc(PHOTO_URL)+'" alt="">':avatar(profile?profile.name:"?",null,"logo-lg"))+'</span><div><label class="btn alt sm filebtn">'+esc(t("logo_pick"))+'<input type="file" id="phIn" accept="image/jpeg,image/png,image/webp"></label> <button type="button" class="link" data-act="phdel" id="phDel"'+(PHOTO_URL?'':' hidden')+'>'+esc(t("logo_del"))+'</button></div></div><p class="muted small" style="margin:6px 0 0">'+esc(t("pf_photo_hint"))+'</p><div id="mPh"></div>')+
     '<label for="fam">'+esc(t("pf_about"))+'</label><textarea id="fam" rows="3" maxlength="400" placeholder="'+esc(t("pf_about_ph"))+'">'+esc(myDet.about_me||"")+'</textarea>'+
-    '<label>'+esc(t("f_skills"))+'</label>'+roleBoxes(myDet.skills)+
+    (noSk?'':'<label>'+esc(t("f_skills"))+'</label>'+roleBoxes(myDet.skills))+
     '<label class="chk"><input type="checkbox" id="fav"'+(myDet.avail?" checked":"")+'> '+esc(t("av_h"))+'</label>'+
     '<label for="favt">'+esc(t("av_type"))+'</label><select id="favt">'+opts(AVT,myDet.avail_type||"week")+'</select>'+
     '<label>'+esc(t("pf_days"))+'</label><div class="skills dayb cmp">'+[1,2,3,4,5,6,7].map(function(d){ return '<label title="'+esc(WDAY_L[lang][d-1])+'"><input type="checkbox" name="wd" value="'+d+'"'+(days.indexOf(d)>=0?" checked":"")+'>'+esc(WDAY_S[lang][d-1])+'</label>'; }).join("")+'</div>'+
