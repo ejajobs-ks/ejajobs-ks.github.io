@@ -954,6 +954,7 @@ html body .h9dk .dk9 .go9{color:#fff!important}
 html body .h9dk .dk9 .sbox::before,html body .h9dk .dk9 .sbox::after{display:none!important;content:none!important}
 html body .h9dk .alt9{display:block;width:100%;background:none!important;border:0!important;box-shadow:none!important;text-align:center;margin:10px 0 0;padding:4px;min-height:0;font:700 14px var(--fb);color:#CFE6D8!important;cursor:pointer}.h9dk .alt9 b{color:#fff}
 .ts9{display:flex;justify-content:center;margin:6px 0}.ts9:empty{display:none}
+html body .ftB .ftBtag{margin-bottom:22px}
 /*kryefaqja e firmes*/
 .fh9{padding:6px 0 0}.fh9+div[hidden]+.instslot:empty{display:none}.fh9 .fh-hi{display:inline-flex;align-items:center;gap:6px;background:#E7F5EE;color:#0A6B45;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin:0}.fh9 .fh-hi>i{width:7px;height:7px;border-radius:50%;background:#0A7A4E;flex:none;animation:fhp 1.6s ease-in-out infinite}@keyframes fhp{50%{opacity:.35}}@media (prefers-reduced-motion:reduce){.fh9 .fh-hi>i{animation:none}}
 .fh9 h1{font-size:26px;line-height:1.15;margin:8px 0 12px;color:#111827;font-weight:800;letter-spacing:-.02em}
@@ -1436,7 +1437,6 @@ function renderAuth(){
   var FA=function(h,t2){ return '<a href="'+h+'">'+esc(t2)+'</a>'; };
   el("foot").innerHTML='<div class="ftB">'+
     '<div class="ftBlogo">'+(LG||"").replace(/role="img"/,'')+'</div><p class="ftBtag">'+esc(t("f10_tag"))+'</p>'+
-    ((profile&&profile.role==="worker")?'':'<div class="ftBcta"><b>'+esc(t("f10_cta_h"))+'</b><p>'+esc(t("f10_cta_p"))+'</p><button type="button" data-act="chpost">'+esc(t("h9_post"))+'</button></div>')+
     '<div class="ftBcols">'+
       '<div><h4>'+esc(t("f10_cities"))+'</h4>'+FA("pune-prishtine.html",L(CITY.pr))+FA("pune-prizren.html",L(CITY.pz))+FA("pune-peje.html",L(CITY.pe))+FA("pune-gjakove.html",L(CITY.gk))+FA("pune-ferizaj.html",L(CITY.fz))+FA("pune-gjilan.html",L(CITY.gj))+FA("pune-mitrovice.html",L(CITY.mt))+'</div>'+
       '<div><h4>'+esc(t("f10_cats"))+'</h4>'+FA("pune-gastronomi.html",L(CAT.food))+FA("pune-dasma-evente.html",L(CAT.events))+FA("pune-ndertim.html",L(CAT.build))+FA("pune-ne-shtepi.html",L(CAT.home))+FA("pune-pastrim.html",L(CAT.clean))+FA("pune-mjekesi.html",L(CAT.health))+FA("pune-tregti-siguri.html",L(CAT.retail))+FA("pune-transport-magazina.html",L(CAT.logi))+FA("pune-zyre.html",L(CAT.office))+FA("pune-bujqesi.html",L(CAT.farm))+'</div>'+
