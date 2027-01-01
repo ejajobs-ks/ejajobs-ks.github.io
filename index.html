@@ -2003,7 +2003,7 @@ function renderBoard0(){
   if(!rows.length){ el("list").innerHTML=mnote+emptyHTML(); return; }
   var myc=(me&&profile&&profile.role==="worker"&&fCity==="all"&&profile.city)?profile.city:null, nMy=0;
   if(myc){ var r1=rows.filter(function(j){ return j.city===myc; }), r2=rows.filter(function(j){ return j.city!==myc; }); nMy=r1.length; if(nMy&&r2.length) rows=r1.concat(r2); else myc=null; }
-  var bh=document.querySelector("#board .bhead"); if(bh) bh.hidden=!!myc;
+  var bh=document.querySelector("#board .bhead"); if(bh) bh.hidden=!!myc||(!me&&!fQ.trim()&&fCity==="all"&&fCat==="all"&&!fStu&&(!fWhen||fWhen==="all"));
   var LIM=8, vis=showAll?rows:rows.slice(0,LIM);
   el("list").innerHTML=mnote+vis.map(function(j,i){ return (myc&&i===0?'<p class="cityh9">'+esc(t("my_city_h").replace("{c}",L(CITY[myc])).replace("{n}",nMy))+'</p>':'')+(myc&&i===nMy?'<p class="cityh9">'+esc(t("oth_city_h"))+'</p>':'')+jobCard(j); }).join("")+(rows.length>vis.length?'<button class="btn alt" data-act="more" style="width:100%">'+esc(t("more").replace("{n}",rows.length-vis.length))+'</button>':'');
   openDeep();
@@ -2603,6 +2603,9 @@ async function renderAccount(){
   /* Email-i per cdo aplikim dergohet automatikisht te cdo firme; s'ka karte per ta zgjedhur. */
   var r=await db.from("jobs").select("*, applications(id,status,worker_id,worker:profiles(name,city))").eq("owner",me.id).order("created_at",{ascending:false});
   var jobs=r.data||[], wAll=[], wAcc=[];
+  /* Shpalljet ku dikush pret pergjigje dalin te parat; pastaj aktivet; ne fund te mbyllurat. Brenda grupit mbetet radha e vjeter. */
+  var jpw=function(j){ var on=!(j.active===false||jobEnded(j)), pn=(j.applications||[]).some(function(a){ return a.status==="pending"; }); return on&&pn?0:(on?1:2); };
+  jobs=jobs.map(function(j,i){ return [j,i]; }).sort(function(x,y){ return (jpw(x[0])-jpw(y[0]))||(x[1]-y[1]); }).map(function(x){ return x[0]; });
   jobs.forEach(function(j){ (j.applications||[]).forEach(function(a){ wAll.push(a.worker_id); if(a.status==="accepted"){ wAcc.push(a.worker_id); } }); });
   var q1=await Promise.all([phonesFor(wAcc),detailsFor(wAll),ratingsFor(wAll),myReviews(),locsFor(jobs.map(function(j){ return j.id; })),cfLoad()]);
   var ph=q1[0], det=q1[1], rt=q1[2], mine=q1[3], loc=q1[4];
