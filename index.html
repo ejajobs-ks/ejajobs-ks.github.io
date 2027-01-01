@@ -3107,7 +3107,7 @@ async function loadWorkers(){
   if(r.error){ box.innerHTML='<div class="msg err">'+esc(/not allowed|function|schema/i.test(r.error.message)?t("wk_err"):errText(r.error))+'</div>'; return; }
   WKL=(r.data||[]).filter(function(w){ if(!WKF.cat&&!WKF.role) return true; var sk=w.skills||[]; if(WKF.role) return sk.indexOf(WKF.role)>=0||sk.indexOf(WKF.cat)>=0; return sk.some(function(s){ return s===WKF.cat||ROLECAT[s]===WKF.cat; }); }).filter(function(w){ return !(w.age<18&&((WKF.cat&&ADULT_CAT.indexOf(WKF.cat)>=0)||(WKF.role&&ADULT.indexOf(WKF.role)>=0))); }); WKMAP={}; WKL.forEach(function(w){ WKMAP[w.id]=w; });
   el("wkcount").textContent=""; if(el("wkn")) el("wkn").textContent=" · "+WKL.length;
-  box.classList.remove("wkgrid"); var wkT=function(w){ var pc=pfPct({photo_url:w.photo_url,about_me:w.about_me,skills:w.skills,avail_days:w.avail_days,edu_level:w.edu_level,languages:w.languages,birth_year:w.age?new Date().getFullYear()-w.age:null}); return pc>=80?3:(pc>=50?2:1); }; WKL=WKL.map(function(w,i){ return [w,i,wkT(w)]; }).sort(function(a,b){ return (b[2]-a[2])||(a[1]-b[1]); }).map(function(x){ return x[0]; });
+  box.classList.remove("wkgrid"); var wkT=function(w){ var pc=pfPct({photo_url:w.photo_url,about_me:w.about_me,skills:w.skills,avail_days:w.avail_days,edu_level:w.edu_level,languages:w.languages,birth_year:w.age?new Date().getFullYear()-w.age:null}); return pc>=80?3:(pc>=50?2:1); }; var hsk=function(w){ return (w.skills||[]).length?1:0; }; WKL=WKL.map(function(w,i){ return [w,i,wkT(w)]; }).sort(function(a,b){ return (hsk(b[0])-hsk(a[0]))||(b[2]-a[2])||(a[1]-b[1]); }).map(function(x){ return x[0]; });
   box.innerHTML=WKL.length?WKL.map(wkCard).join(""):'<div class="card"><p class="muted" style="margin:0">'+esc(t("wk_none"))+'</p></div>';
 }
 /* Rreshti "live" te kryefaqja e firmës: përshëndetja, numri i punëtorëve dhe i punësimeve, me radhë */
@@ -3151,7 +3151,7 @@ async function fhWorkers(){
   var a=el("fhAll"); if(a) a.textContent=t("fh_all").replace("{n}",all.length);
   /* Renditja: së pari profilet më të plota, pastaj nga qyteti i firmës */
   var pct=function(w){ return pfPct({photo_url:w.photo_url,about_me:w.about_me,skills:w.skills,avail_days:w.avail_days,edu_level:w.edu_level,languages:w.languages,birth_year:w.age?new Date().getFullYear()-w.age:null}); };
-  var list=all.map(function(w,i){ return [w,i,pct(w),(w.city===city?0:1)]; }).sort(function(x,y){ return ((x[0].age&&x[0].age<18?1:0)-(y[0].age&&y[0].age<18?1:0))||(y[2]-x[2])||(x[3]-y[3])||(x[1]-y[1]); }).slice(0,8).map(function(x){ return x[0]; });
+  var list=all.map(function(w,i){ return [w,i,pct(w),(w.city===city?0:1)]; }).sort(function(x,y){ return (((y[0].skills||[]).length?1:0)-((x[0].skills||[]).length?1:0))||((x[0].age&&x[0].age<18?1:0)-(y[0].age&&y[0].age<18?1:0))||(y[2]-x[2])||(x[3]-y[3])||(x[1]-y[1]); }).slice(0,8).map(function(x){ return x[0]; });
   if(!list.length){ box.innerHTML='<p class="fh-none">'+esc(t("fh_none"))+'</p>'; return; }
   box.innerHTML=list.map(function(w){
     var meta=[w.age?w.age+" "+t("years"):"",L(CITY[w.city])||""].filter(Boolean).join(" · ");
