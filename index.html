@@ -2388,7 +2388,7 @@ function renderProfileForm(edit){
     (edit&&r0==="firm"?'<label>'+esc(t("logo"))+'</label><div class="logorow"><span id="logoPrev">'+avatar(profile.name,profile.logo_url,"logo-lg")+'</span><div><label class="btn alt sm filebtn">'+esc(t("logo_pick"))+'<input type="file" id="logoIn" accept="image/jpeg,image/png,image/webp"></label> <button type="button" class="link" id="logoDel" data-act="logodel"'+(profile.logo_url?'':' hidden')+'>'+esc(t("logo_del"))+'</button></div></div><div id="mLogo"></div>':'')+
     '<div id="rf">'+roleFields(r0)+'</div>'+
     '<div id="m2"></div><div class="row" style="margin-top:16px;justify-content:flex-start"><button class="btn" type="submit">'+esc(t(edit?"save":"save_go"))+'</button>'+(edit?'<button class="link" type="button" data-act="canceledit">'+esc(t("cancel"))+'</button>':'')+'</div>'+
-    (edit?'':'<p class="muted small" style="margin:12px 0 0">'+esc(t("agree"))+' <a href="kushtet.html" target="_blank" rel="noopener">'+esc(t("terms"))+'</a> · <a href="privatesia.html" target="_blank" rel="noopener">'+esc(t("privacy"))+'</a></p>')+'</form>';
+    (edit?'':'<p class="muted small" style="margin:12px 0 0">'+esc(t("agree"))+' <a href="kushtet.html" target="_blank" rel="noopener">'+esc(t("terms"))+'</a> · <a href="privatesia.html" target="_blank" rel="noopener">'+esc(t("privacy"))+'</a></p>')+'</form>'+(edit?'<p style="margin-top:40px;border-top:1px solid var(--line);padding-top:16px"><button class="link rep" data-act="delacc">'+esc(t("delacc"))+'</button></p>':'');
   if(!edit){ var sb=el("fProf").querySelector('button[type="submit"]').parentNode; sb.insertAdjacentHTML("beforebegin",termsBox()); }
   if(notice){ msg(el("m2"),notice); notice=""; }
 }
@@ -2582,7 +2582,7 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ var s=el(
 /* Paneli i adminit: del i mbyllur ne fund te Llogarise dhe ngarkohet vetem kur hapet. */
 function admSlot(){ return isAdmin?'<details class="admx" id="admWrap" style="margin-top:32px"><summary class="btn alt">'+esc(t("adm_panel"))+'</summary><div id="admIn" style="margin-top:12px">'+skel(2,true)+'</div></details>':''; }
 document.addEventListener("toggle",function(e){ if(e.target&&e.target.id==="admWrap"&&e.target.open&&!e.target.dataset.ld){ e.target.dataset.ld="1"; adminBox(); } },true);
-function accFoot(){ return '<div class="instslot acc"></div><p style="margin-top:40px;border-top:1px solid var(--line);padding-top:16px"><button class="link rep" data-act="delacc">'+esc(t("delacc"))+'</button></p>'; }
+function accFoot(){ return '<div class="instslot acc"></div>'; }
 async function adminBox(){
   if(!isAdmin) return;
   var gen=(adminBox.g=(adminBox.g||0)+1);
@@ -2921,7 +2921,7 @@ function goWorkers(){ if(!me){ setIntent("hire"); openLogin(); return; } if(!can
 async function renderWorkers(){
   if(!canHire()){ view="home"; return render(); }
   var cats=Object.keys(CAT);
-  el("main").innerHTML='<button type="button" class="backbtn" data-act="home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>'+esc(t("back"))+'</button><section class="wkhero nwk"><h1 class="wkh">'+esc(t("wk_h1"))+' <span>'+esc(t("wk_h2"))+'</span></h1><p>'+esc(t("wk_p"))+'</p>'+
+  el("main").innerHTML='<section class="wkhero nwk"><h1 class="wkh">'+esc(t("wk_h1"))+' <span>'+esc(t("wk_h2"))+'</span></h1><p>'+esc(t("wk_p"))+'</p>'+
     '<div class="two wkfil"><div><label for="wkc">'+esc(t("what"))+'</label><select id="wkc"><option value="">'+esc(t("wk_all_cat"))+'</option>'+cats.map(function(c){ return '<optgroup label="'+esc(L(CAT[c]))+'"><option value="c:'+c+'"'+(WKF.sel==="c:"+c?" selected":"")+'>'+esc(t("wk_all_in").replace("{c}",L(CAT[c])))+'</option>'+(CAT[c].roles||[]).filter(function(r){ return ROLE[r]; }).map(function(r){ return '<option value="r:'+r+'"'+(WKF.sel==="r:"+r?" selected":"")+'>'+esc(L(ROLE[r]))+'</option>'; }).join("")+'</optgroup>'; }).join("")+'</select></div>'+
     '<div><label for="wkcity">'+esc(t("city"))+'</label><select id="wkcity"><option value="">'+esc(t("all_kos"))+'</option>'+Object.keys(CITY).sort(function(a,b){ return L(CITY[a]).localeCompare(L(CITY[b])); }).map(function(c){ return '<option value="'+c+'"'+(WKF.city===c?" selected":"")+'>'+esc(L(CITY[c]))+'</option>'; }).join("")+'</select></div></div>'+
     '<div class="chips wkchips">'+["today","week","month","long"].map(function(x){ return '<button type="button" class="chip" aria-pressed="'+(WKF.type===x)+'" data-act="wkt" data-id="'+x+'">'+esc(L(AVT[x]))+'</button>'; }).join("")+'<button type="button" class="chip" aria-pressed="'+!!WKF.stu+'" data-act="wkstu">'+esc(t("wk_stu"))+'</button></div></section>'+
