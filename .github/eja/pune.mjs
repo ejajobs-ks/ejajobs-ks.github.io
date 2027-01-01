@@ -37,7 +37,7 @@ const FTB_IN = '<div class="w"><a class="lg" href="/">eja<small>JOBS</small></a>
   + '<div><h4>Më shumë</h4><a href="/pune/">Të gjitha punët</a><a href="/#punetore">Punëtorë të lirë</a><a href="/paga.html">Paga në Kosovë</a><a href="/siguria.html">Siguria</a><a href="/rreth-nesh.html">Kush jemi</a></div>'
   + '<div><h4>Kontakti</h4><a href="https://wa.me/38344197556" rel="noopener">+383 44 197 556</a><a href="mailto:info@ejajobs.com">info@ejajobs.com</a></div></div>'
   + '<div class="so"><a href="https://wa.me/38344197556" rel="noopener" aria-label="WhatsApp">' + FI('<path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.4A9 9 0 1 1 21 12z"/>') + '</a><a href="https://instagram.com/eja.jobs" rel="noopener" aria-label="Instagram">' + FI('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/>') + '</a><a href="https://www.tiktok.com/@eja.jobs" rel="noopener" aria-label="TikTok">' + FI('<path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/>') + '</a></div>'
-  + '<div class="le"><p><a href="/kushtet.html">Kushtet e përdorimit</a><a href="/privatesia.html">Politika e privatësisë</a></p><p>© 2026 Eja Jobs &amp; SBBB L.L.C. Pagesa për punën bëhet drejtpërdrejt mes palëve.</p></div></div>';
+  + '<div class="le"><p><a href="/kushtet.html">Kushtet e përdorimit</a><a href="/privatesia.html">Politika e privatësisë</a></p><p>© ' + new Date().getFullYear() + ' Eja Jobs &amp; SBBB L.L.C. Pagesa për punën bëhet drejtpërdrejt mes palëve.</p></div></div>';
 for (const f of fs.readdirSync(ROOT).filter(x => x.endsWith('.html') && x !== 'index.html')) {
   const o = rd(f);
   if (!o.includes('<header class="top">')) continue;
@@ -118,7 +118,9 @@ function page(j, mode, file) {
   const city = CITY[j.city] || '';
   const who = poster(j, mode);
   const priv = hidePlace(j, mode);
-  const where = city + (j.place && !priv ? ', ' + j.place : '');
+  const nzP = x => String(x).toLowerCase().replace(/ë/g, 'e').replace(/sh/g, 's').replace(/[^a-zçšž]/g, '').slice(0, 6);
+  const plC = priv ? '' : String(j.place || '').replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ').split(',').map(x => x.trim()).filter(x => x && nzP(x) !== nzP(city)).join(', ');
+  const where = city + (plC ? ', ' + plC : '');
   const pay = Number(j.pay) > 0 ? `${Number(j.pay)} ${UNIT[j.unit] || '€'}` : 'Paga me marrëveshje';
   const when = j.job_type === 'd' && j.work_date ? fmtDay(j.work_date) + (j.start_time ? `, ${String(j.start_time).slice(0, 5)}${j.end_time ? '–' + String(j.end_time).slice(0, 5) : ''}` : '') : '';
   const title = `${role}${city ? ' në ' + city : ''}${who ? ' – ' + who : ''} | Eja Jobs`;

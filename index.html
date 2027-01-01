@@ -1444,7 +1444,7 @@ function renderAuth(){
       '<div><h4>'+esc(t("f9_contact"))+'</h4><a href="https://wa.me/'+WA_BIZ+'" target="_blank" rel="noopener">+383 44 197 556</a><a href="mailto:info@ejajobs.com">info@ejajobs.com</a></div>'+
     '</div>'+
     '<div class="ftBso"><a href="https://wa.me/'+WA_BIZ+'" target="_blank" rel="noopener" aria-label="WhatsApp">'+FI_WA+'</a><a href="https://instagram.com/eja.jobs" target="_blank" rel="noopener" aria-label="Instagram">'+FI_IG+'</a><a href="https://www.tiktok.com/@eja.jobs" target="_blank" rel="noopener" aria-label="TikTok">'+FI_TT+'</a></div>'+
-    '<div class="ftBlg"><p>'+FA("kushtet.html",t("terms"))+FA("privatesia.html",t("privacy"))+'</p><p>© 2026 Eja Jobs &amp; SBBB L.L.C. '+esc(t("foot_pay"))+'</p></div></div>';
+    '<div class="ftBlg"><p>'+FA("kushtet.html",t("terms"))+FA("privatesia.html",t("privacy"))+'</p><p>© '+new Date().getFullYear()+' Eja Jobs &amp; SBBB L.L.C. '+esc(t("foot_pay"))+'</p></div></div>';
 }
 var FI_TT='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg>';
 var FI_ATTR=' width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
@@ -2236,7 +2236,7 @@ function jobEnded(j){
 }
 function whenStr(d,a,b,lg){ var p=String(d).split("-"), dt=new Date(+p[0],+p[1]-1,+p[2]); return DAYS[lg==="en"?"en":"sq"][dt.getDay()]+", "+p[2]+"."+p[1]+"."+p[0]+(a?" · "+a+(b?"–"+b+(hmMin(b)<=hmMin(a)?T.next_day[lg==="en"?1:0]:""):""):""); }
 function fmtWhen(j){ j=j||{}; return j.work_date?whenStr(j.work_date,String(j.time_from||"").slice(0,5),String(j.time_to||"").slice(0,5),lang):(j.when_text||""); }
-function fmtPlace(j){ j=j||{}; var c=L(CITY[j.city])||j.city||"", pl=String(j.place||"").trim(); var nz=function(x){ return x.toLowerCase().replace(/ë/g,"e").replace(/sh/g,"s").replace(/[^a-zçšž]/g,"").slice(0,6); }, same=pl&&c&&nz(pl)===nz(c); return c+(pl&&!same?", "+pl:""); }
+function fmtPlace(j){ j=j||{}; var c=L(CITY[j.city])||j.city||"", pl=String(j.place||"").trim(); var nz=function(x){ return x.toLowerCase().replace(/ë/g,"e").replace(/sh/g,"s").replace(/[^a-zçšž]/g,"").slice(0,6); }, same=pl&&c&&nz(pl)===nz(c); if(same) pl=""; if(pl&&c){ pl=pl.replace(/\s+,/g,",").replace(/\s{2,}/g," ").split(",").map(function(x){ return x.trim(); }).filter(function(x){ return x&&nz(x)!==nz(c); }).join(", "); } return c+(pl?", "+pl:""); }
 function names(map,arr){ return (arr||[]).map(function(k){ return L(map[k]); }).filter(Boolean).join(", "); }
 function boxes(map,name,sel){ return '<div class="skills">'+Object.keys(map).map(function(k){ return '<label><input type="checkbox" name="'+name+'" value="'+k+'"'+((sel||[]).indexOf(k)>=0?" checked":"")+'> '+esc(L(map[k]))+'</label>'; }).join("")+'</div>'; }
 function roleBoxes(sel){ sel=sel||[]; return '<div class="rgwrap">'+Object.keys(CAT).map(function(c){ var n=CAT[c].roles.filter(function(k){ return sel.indexOf(k)>=0; }).length; return '<details class="rgrp" name="rg"><summary><span>'+esc(L(CAT[c]))+'</span><span class="rgc">'+(n||"")+'</span></summary><div class="skills">'+CAT[c].roles.map(function(k){ return '<label><input type="checkbox" name="sk" value="'+k+'"'+(sel.indexOf(k)>=0?" checked":"")+'> '+esc(L(ROLE[k]))+'</label>'; }).join("")+'</div></details>'; }).join("")+'</div>'; }
