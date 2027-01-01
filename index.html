@@ -997,7 +997,7 @@ html body #main .wkc.w10 .ph9,html body #main .wkc.w10 .ph9 .wkav{width:52px!imp
 html body #main .wkc.w10 .ph9.on:after{right:-3px;bottom:-3px;border-color:#fff}
 html body #main .wkc.w10 .tx{flex:1;min-width:0}
 html body #main .wkc.w10 .h10{display:flex;align-items:center;justify-content:space-between;gap:8px}
-html body #main .wkc.w10 h3{margin:0;font:800 17px/1.2 var(--fd);color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body #main .wkc.w10 h3{margin:0;padding:0!important;min-width:0;font:800 17px/1.2 var(--fd);color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #main .wkc.w10 .sk10{margin-top:2px;font-weight:700;font-size:14px;color:#0A6B45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body #main .wkc.w10 .m{margin-top:1px;font-size:13px;color:#5B6470}
 html body #main .wkc.w10 .sc10{flex:none;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F3F4F6;color:#374151}
@@ -1024,6 +1024,10 @@ html body .kd3 .kd3-ph .wkav{width:96px!important;height:120px!important;border-
 .kd3-mt{margin-top:4px;font-size:13px;color:#CFE6D8}
 .kd3 .mn9{margin-top:6px;display:inline-block}
 .kd3-ft{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.kd3.lite{background:#fff;color:#111827;border:1px solid #E5E7EB;box-shadow:none}.kd3.lite:before{display:none}.kd3.lite .kd3-b{margin-top:0}
+.kd3.lite .kd3-tx h2{color:#111827}.kd3.lite .kd3-rl{color:#0A6B45}.kd3.lite .kd3-mt{color:#5B6470}.kd3.lite .kd3-st{background:#E7F5EE;color:#0A6B45}.kd3.lite .kd3-st i{background:#0A7A4E}
+html body .kd3.lite .kd3-ph .wkav{background:#F3F4F6!important;color:#374151!important;border:1px solid #E5E7EB!important}
+.kd3.lite .kd3-ft span{background:#F3F4F6;color:#374151}
 .kd3-ft span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.10);color:#fff}
 .kcl9{position:relative;border-radius:16px;overflow:hidden}.kcl9 img{display:block;width:100%;filter:blur(7px) saturate(.6);opacity:.75}
 .kcl9 span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;color:#111827;box-shadow:0 8px 24px rgba(0,0,0,.15);white-space:nowrap}
@@ -2955,6 +2959,7 @@ async function kcDraw(ST,d,name,city,code){
   return o;
 }
 
+function hasExp(e){ e=String(e||"").trim(); return !!e&&!/^(0+|jo\b|nuk|s'?\s*kam|asnj|pa p[eë]rvoj|no\b|none)/i.test(e); }
 function kcStyle(){ try{ return localStorage.getItem("ej_kst")==="b"?"b":"a"; }catch(e){ return "a"; } }
 async function makeCard(){
   var d=myDet||{}, pc=pfPct(d), T=pc>=80?3:(pc>=50?2:1);
@@ -3173,9 +3178,9 @@ function openWorker(id){
   var wpc=pfPct({photo_url:w.photo_url,about_me:w.about_me,skills:w.skills,avail_days:w.avail_days,edu_level:w.edu_level,languages:w.languages,birth_year:w.age?new Date().getFullYear()-w.age:null}), wT=wpc>=80?3:(wpc>=50?2:1);
   var tg=t(wT===3?"kc_full":"kd_card"); tg=tg.charAt(0)+tg.slice(1).toLowerCase();
   var kmeta=[w.age?w.age+" "+t("years"):"",L(CITY[w.city])||"",w.student?t("student"):""].filter(Boolean).join(" · ");
-  var kst=[]; if(w.reviews>0) kst.push(["★ "+Number(w.stars).toFixed(1),w.reviews+" "+t(w.reviews==1?"wk_rev1":"wk_rev")]); if(w.jobs_done>0) kst.push([String(w.jobs_done),t("wk_done")]); if(w.experience) kst.push(["✓",t("wk_exp")]); if(!(w.jobs_done>0)&&!(w.reviews>0)) kst.push([t("wk_new_b"),t("wk_new_s")]);
-  var kf=[]; if(w.reviews>0) kf.push("★ "+Number(w.stars).toFixed(1)+" ("+w.reviews+")"); if(w.jobs_done>0) kf.push("✓ "+(w.jobs_done==1?t("wk_job1"):t("wk_jobs").replace("{n}",w.jobs_done))); if(w.experience) kf.push("✓ "+t("wk_exp_c")); if(!kf.length) kf.push(t("wk_new"));
-  el("dlgBody").innerHTML='<div class="wkp"><div class="kd kd3"><div class="kd3-hd"><span class="kd-lg">eja<small>JOBS</small></span><span class="kd3-tg">'+esc(t("kd_card"))+'</span></div>'+
+  var kst=[]; if(w.reviews>0) kst.push(["★ "+Number(w.stars).toFixed(1),w.reviews+" "+t(w.reviews==1?"wk_rev1":"wk_rev")]); if(w.jobs_done>0) kst.push([String(w.jobs_done),t("wk_done")]); if(hasExp(w.experience)) kst.push(["✓",t("wk_exp")]); if(!(w.jobs_done>0)&&!(w.reviews>0)) kst.push([t("wk_new_b"),t("wk_new_s")]);
+  var kf=[]; if(w.reviews>0) kf.push("★ "+Number(w.stars).toFixed(1)+" ("+w.reviews+")"); if(w.jobs_done>0) kf.push("✓ "+(w.jobs_done==1?t("wk_job1"):t("wk_jobs").replace("{n}",w.jobs_done))); if(hasExp(w.experience)) kf.push("✓ "+t("wk_exp_c")); if(!kf.length) kf.push(t("wk_new"));
+  el("dlgBody").innerHTML='<div class="wkp"><div class="kd kd3'+(wpc>=80?'':' lite')+'">'+(wpc>=80?'<div class="kd3-hd"><span class="kd-lg">eja<small>JOBS</small></span><span class="kd3-tg">'+esc(t("kd_card"))+'</span></div>':'')+
     '<div class="kd3-b"><div class="kd3-ph">'+wkPhoto(w,"wkav lg")+'</div>'+
     '<div class="kd3-tx"><h2>'+esc(w.name)+(w.verified?' <span class="kd2-vf" title="'+esc(t("verified"))+'">✓</span>':'')+'</h2>'+(wsk?'<div class="kd3-rl">'+esc(wsk)+'</div>':'')+(kmeta?'<div class="kd3-mt">'+esc(kmeta)+'</div>':'')+
     (w.avail_type&&AVT[w.avail_type]?'<span class="kd3-st"><i></i>'+esc(t("kd_free")+" · "+L(AVT[w.avail_type]))+'</span>':'')+(w.age&&w.age<18?'<span class="mn9 kd">'+esc(t("mn_tag"))+'</span>':'')+'</div></div>'+
