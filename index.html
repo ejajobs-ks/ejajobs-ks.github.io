@@ -3471,7 +3471,7 @@ document.addEventListener("click",async function(e){
   if(!a){ var jc=e.target.closest("article.job[data-job]"); if(jc&&!e.target.closest("a,button,input,select,textarea,label")) openJob(jc.getAttribute("data-job")); return; }
   var k=a.getAttribute("data-act"), id=a.getAttribute("data-id");
   if(k==="share") return;
-  if(k==="detmore"){ var df=a.nextElementSibling; if(df){ df.hidden=!df.hidden; a.setAttribute("aria-expanded",df.hidden?"false":"true"); a.textContent=df.hidden?t("dt_more"):t("close"); } return; }
+  if(k==="detmore"){ var df=a.nextElementSibling; if(!(df&&df.classList.contains("dfull"))){ var pm=a.closest(".p10m"); df=pm&&pm.nextElementSibling; } if(df&&df.classList.contains("dfull")){ df.hidden=!df.hidden; a.setAttribute("aria-expanded",df.hidden?"false":"true"); a.textContent=df.hidden?t(a.closest(".p10m")?"dt_more10":"dt_more"):t("close"); } return; }
   if(k==="story"){ if(JD_CUR) shareCanvas(storyJob(JD_CUR),"eja-jobs-"+(JD_CUR.job_role||"pune")+".png"); return; }
   if(k==="storyday"){ (async function(){ var rj=await fetchJobs(); var arr=((rj&&rj.data)||[]).filter(function(j){ return !jobEnded(j); }).sort(function(a,b){ return (isUrg(b)-isUrg(a))||(new Date(b.created_at)-new Date(a.created_at)); }); shareCanvas(storyDay(arr),"eja-jobs-punet-e-sotme.png"); })(); return; }
   if(k==="retry"){ location.reload(); return; }
