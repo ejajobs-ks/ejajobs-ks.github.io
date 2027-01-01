@@ -2378,10 +2378,16 @@ function openLogin(){
     pwLoginHTML()+(hireI?'<div class="qprow"><span>'+esc(t("qp_box_h"))+'</span><button class="link" type="button" data-act="quickpost">'+esc(t("qp_link"))+'</button></div>':'');
   el("dlg").showModal();
 }
+/* Kur kthehesh nga Google pa u kyçur (gabim, anulim, "mbrapa"), butoni duhet të punojë përsëri */
+function gReset(){ document.querySelectorAll(".gbtn").forEach(function(b){ b.disabled=false; }); }
+window.addEventListener("pageshow",gReset);
+document.addEventListener("visibilitychange",function(){ if(document.visibilityState==="visible") setTimeout(gReset,400); });
 async function googleIn(btn){
-  btn.disabled=true; savePending();
-  var r=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});
-  if(r.error){ btn.disabled=false; msg(el("m0"),errText(r.error)); }
+  btn.disabled=true; savePending(); setTimeout(function(){ if(btn.isConnected) btn.disabled=false; },6000);
+  var to=location.origin+location.pathname, r=null;
+  try{ r=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:to}}); }catch(e){ r={error:e}; }
+  /* Nëse diçka ngec (p.sh. pas daljes nga llogaria), hapet Google drejtpërdrejt */
+  if(r&&r.error){ try{ location.assign(SUPABASE_URL+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(to)); }catch(_){ btn.disabled=false; msg(el("m0"),errText(r.error)); } }
 }
 
 /* ---------- Profili ---------- */
