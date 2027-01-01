@@ -2071,7 +2071,7 @@ function instGo(){ if(INSTEV){ var ev=INSTEV; ev.prompt(); (ev.userChoice||Promi
 var PUSH_FN=SUPABASE_URL+"/functions/v1/dynamic-service", PUSH_ON=false;
 function pushOk(){ return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&location.protocol==="https:"; }
 function b64u(s){ s=String(s).replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var r=atob(s), a=new Uint8Array(r.length); for(var i=0;i<r.length;i++) a[i]=r.charCodeAt(i); return a; }
-async function pushSub(){ if(!pushOk()) return null; try{ var reg=await navigator.serviceWorker.ready; return await reg.pushManager.getSubscription(); }catch(_){ return null; } }
+async function pushSub(){ if(!pushOk()) return null; try{ /* "ready" nuk mbaron kurre kur service worker-i mungon: mos e blloko daljen ose faqen */ var reg=await Promise.race([navigator.serviceWorker.ready,new Promise(function(r){ setTimeout(function(){ r(null); },2500); })]); if(!reg) return null; return await reg.pushManager.getSubscription(); }catch(_){ return null; } }
 async function pushSave(sub){ var j=sub.toJSON(); var r=await db.rpc("save_push_sub",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth}); return !r.error; }
 async function pushEnable(btn){
   if(INAPP){ alertBox(t("push_inapp")); return; }
@@ -2081,7 +2081,7 @@ async function pushEnable(btn){
   try{
     var perm=await Notification.requestPermission();
     if(perm!=="granted"){ alertBox(t(perm==="denied"?"push_denied":"push_later")); return; }
-    var reg=await navigator.serviceWorker.ready, sub=await reg.pushManager.getSubscription();
+    var reg=await Promise.race([navigator.serviceWorker.ready,new Promise(function(r){ setTimeout(function(){ r(null); },8000); })]); if(!reg) throw new Error("sw"); var sub=await reg.pushManager.getSubscription();
     if(!sub){ var kr=await fetch(PUSH_FN,{headers:{apikey:SUPABASE_KEY}}); var kj=await kr.json(); if(!kj||!kj.key) throw new Error("key"); sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(kj.key)}); }
     if(!(await pushSave(sub))) throw new Error("save");
     PUSH_ON=true; try{ localStorage.setItem("ej_push_u",me.id); }catch(_){} ejToast(t("push_ok_t")); drawPush();
